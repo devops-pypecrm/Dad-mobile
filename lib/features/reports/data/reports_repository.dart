@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/dio_provider.dart';
 import '../domain/audit_log_entry.dart';
+import '../domain/call_breakdown.dart';
 import '../domain/call_report_row.dart';
 import '../domain/campaign_report_row.dart';
 import '../domain/daily_report.dart';
@@ -131,6 +132,31 @@ class ReportsRepository {
   /// direction summary, same data the web `/reports/daily` page renders.
   /// [startDate]/[endDate] are `yyyy-MM-dd` strings; a single-day report
   /// just passes the same value for both.
+  /// `GET /api/calls/reports/user-breakdown` — per-user call counts and
+  /// exact talk time for an IST date range (`yyyy-MM-dd`, inclusive). Pass
+  /// [userId] to scope to one rep and get a day-by-day breakdown too.
+  Future<CallBreakdownReport> getCallBreakdown({
+    required String startDate,
+    required String endDate,
+    String? branchId,
+    String? userId,
+  }) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/calls/reports/user-breakdown',
+        queryParameters: {
+          'startDate': startDate,
+          'endDate': endDate,
+          if (branchId != null) 'branchId': branchId,
+          if (userId != null) 'userId': userId,
+        },
+      );
+      return CallBreakdownReport.fromJson(response.data!);
+    } on DioException catch (e) {
+      throw ApiException.fromDioException(e);
+    }
+  }
+
   Future<DailyReport> getDailyReport({
     String? branchId,
     required String startDate,

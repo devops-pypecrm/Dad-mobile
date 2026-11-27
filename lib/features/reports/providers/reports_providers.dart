@@ -5,6 +5,7 @@ import '../../auth/providers/session_provider.dart';
 import '../../dashboard/domain/dashboard_date_range.dart';
 import '../data/reports_repository.dart';
 import '../domain/audit_log_entry.dart';
+import '../domain/call_breakdown.dart';
 import '../domain/call_report_row.dart';
 import '../domain/campaign_report_row.dart';
 import '../domain/daily_report.dart';
@@ -176,3 +177,17 @@ Future<AuditLogsReport> auditLogsReport(
 Future<List<CampaignReportRow>> campaignsReport(AutoDisposeFutureProviderRef<List<CampaignReportRow>> ref) {
   return ref.watch(reportsRepositoryProvider).getCampaigns();
 }
+
+/// Backs the Call Analytics screens (team list + per-user detail).
+/// Written as a plain family provider (no codegen) — keyed by a record.
+typedef CallBreakdownQuery = ({String startDate, String endDate, String? branchId, String? userId});
+
+final callBreakdownProvider =
+    FutureProvider.autoDispose.family<CallBreakdownReport, CallBreakdownQuery>((ref, q) {
+  return ref.watch(reportsRepositoryProvider).getCallBreakdown(
+        startDate: q.startDate,
+        endDate: q.endDate,
+        branchId: q.branchId,
+        userId: q.userId,
+      );
+});

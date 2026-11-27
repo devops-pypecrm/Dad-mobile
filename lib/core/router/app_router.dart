@@ -36,6 +36,8 @@ import '../../features/payments/presentation/screens/payments_list_screen.dart';
 import '../../features/products/presentation/screens/products_list_screen.dart';
 import '../../features/reports/presentation/screens/reports_screen.dart';
 import '../../features/reports/presentation/screens/call_report_screen.dart';
+import '../../features/reports/presentation/screens/call_analytics_screen.dart';
+import '../../features/reports/presentation/screens/call_analytics_user_screen.dart';
 import '../../features/reports/presentation/screens/expected_revenue_screen.dart';
 import '../../features/reports/presentation/screens/top_performers_screen.dart';
 import '../../features/search/presentation/screens/search_screen.dart';
@@ -68,6 +70,8 @@ class AppRoutes {
   static const reports = '/reports';
   static const topPerformers = '/reports/leaderboard';
   static const callReport = '/reports/call-analytics';
+  static const callAnalytics = '/reports/call-durations';
+  static const callAnalyticsUser = '/reports/call-durations/user';
   static const expectedRevenue = '/reports/expected-revenue';
   static const leadDistributionReport = '/reports/lead-distribution';
   static const auditLogsReport = '/reports/audit-logs';
@@ -255,6 +259,16 @@ GoRouter goRouter(ProviderRef<GoRouter> ref) {
       GoRoute(path: AppRoutes.payments, builder: (context, state) => const PaymentsListScreen()),
       GoRoute(path: AppRoutes.topPerformers, builder: (context, state) => const TopPerformersScreen()),
       GoRoute(path: AppRoutes.callReport, builder: (context, state) => const CallReportScreen()),
+      GoRoute(path: AppRoutes.callAnalytics, builder: (context, state) => const CallAnalyticsScreen()),
+      GoRoute(
+        path: AppRoutes.callAnalyticsUser,
+        builder: (context, state) => CallAnalyticsUserScreen(
+          userId: state.uri.queryParameters['userId'] ?? '',
+          userName: state.uri.queryParameters['name'] ?? 'User',
+          start: state.uri.queryParameters['start'],
+          end: state.uri.queryParameters['end'],
+        ),
+      ),
       // Carries the Dashboard's "Exp. Revenue" tile's currently-selected
       // branch/date filter through, same convention as the routes above.
       GoRoute(

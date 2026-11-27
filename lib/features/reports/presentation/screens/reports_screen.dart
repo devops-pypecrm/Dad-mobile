@@ -491,6 +491,13 @@ class _MyPerformanceTab extends ConsumerWidget {
           const _CallReportEntry(),
           const SizedBox(height: 10),
           const _ReportEntry(
+            icon: Icons.timer_outlined,
+            title: 'Call Analytics',
+            subtitle: 'Call count and exact talk time per user, any date range',
+            route: AppRoutes.callAnalytics,
+          ),
+          const SizedBox(height: 10),
+          const _ReportEntry(
             icon: Icons.calendar_view_week_outlined,
             title: 'Lead Distribution',
             subtitle: 'Leads created per day and per rep',

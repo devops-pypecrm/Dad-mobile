@@ -4,7 +4,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -22,6 +21,94 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val DIALER_PACKAGE = "com.pypecrm.dialer"
+    }
+
+    // Self-update install result, held across the async PackageInstaller
+    // session flow (see installApkViaSession's doc comment for why this
+    // replaced the old ACTION_VIEW install path).
+    private var installSessionResult: MethodChannel.Result? = null
+    private val installSessionAction by lazy { "$packageName.INSTALL_SESSION_RESULT" }
+    private val installSessionReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: android.content.Context, intent: Intent) {
+            val status = intent.getIntExtra(
+                android.content.pm.PackageInstaller.EXTRA_STATUS,
+                android.content.pm.PackageInstaller.STATUS_FAILURE,
+            )
+            when (status) {
+                android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION -> {
+                    @Suppress("DEPRECATION")
+                    val confirmIntent = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+                    confirmIntent?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    if (confirmIntent != null) startActivity(confirmIntent)
+                }
+                android.content.pm.PackageInstaller.STATUS_SUCCESS -> {
+                    installSessionResult?.success(true)
+                    installSessionResult = null
+                }
+                else -> {
+                    val message = intent.getStringExtra(android.content.pm.PackageInstaller.EXTRA_STATUS_MESSAGE)
+                    installSessionResult?.error("install_failed", message, null)
+                    installSessionResult = null
+                }
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        val filter = android.content.IntentFilter(installSessionAction)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(installSessionReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            registerReceiver(installSessionReceiver, filter)
+        }
+    }
+
+    override fun onDestroy() {
+        try {
+            unregisterReceiver(installSessionReceiver)
+        } catch (_: IllegalArgumentException) {
+            // Never registered — fine to ignore.
+        }
+        super.onDestroy()
+    }
+
+    /**
+     * Installs via Android's session-based PackageInstaller API instead of
+     * the old `ACTION_VIEW` + package-archive-URI approach — see
+     * Dad-dialer's MainActivity.kt for the full rationale (Android's
+     * "Restricted settings" feature flags ACTION_VIEW-style installs as
+     * sideloaded, which can block later sensitive-permission/role grants;
+     * session-based installs are exempt, the same mechanism Play Store
+     * itself uses).
+     */
+    private fun installApkViaSession(filePath: String, result: MethodChannel.Result) {
+        try {
+            installSessionResult = result
+            val installer = packageManager.packageInstaller
+            val params = android.content.pm.PackageInstaller.SessionParams(
+                android.content.pm.PackageInstaller.SessionParams.MODE_FULL_INSTALL,
+            )
+            val sessionId = installer.createSession(params)
+            val session = installer.openSession(sessionId)
+            session.use {
+                File(filePath).inputStream().use { input ->
+                    it.openWrite("package", 0, -1).use { output ->
+                        input.copyTo(output)
+                        it.fsync(output)
+                    }
+                }
+                val intent = Intent(installSessionAction).apply { setPackage(packageName) }
+                val flags = android.app.PendingIntent.FLAG_UPDATE_CURRENT or
+                    (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) android.app.PendingIntent.FLAG_MUTABLE else 0)
+                val pendingIntent = android.app.PendingIntent.getBroadcast(this, sessionId, intent, flags)
+                it.commit(pendingIntent.intentSender)
+            }
+        } catch (e: Exception) {
+            installSessionResult = null
+            result.error("install_failed", e.message, null)
+        }
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -59,19 +146,7 @@ class MainActivity : FlutterActivity() {
                         result.error("bad_args", "filePath is required", null)
                         return@setMethodCallHandler
                     }
-                    try {
-                        val file = File(filePath)
-                        val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
-                        val intent = Intent(Intent.ACTION_VIEW).apply {
-                            setDataAndType(uri, "application/vnd.android.package-archive")
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }
-                        startActivity(intent)
-                        result.success(null)
-                    } catch (e: Exception) {
-                        result.error("install_failed", e.message, null)
-                    }
+                    installApkViaSession(filePath, result)
                 }
 
                 // Pype Dialer companion-app status, for the "set up the
