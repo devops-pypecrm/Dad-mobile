@@ -6,23 +6,53 @@ part of 'followups_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$followUpsRepositoryHash() =>
-    r'aea561c35bf8bdb96bd6c413091cac300062dac1';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [followUpsRepository].
 @ProviderFor(followUpsRepository)
-final followUpsRepositoryProvider = Provider<FollowUpsRepository>.internal(
-  followUpsRepository,
-  name: r'followUpsRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$followUpsRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final followUpsRepositoryProvider = FollowUpsRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef FollowUpsRepositoryRef = ProviderRef<FollowUpsRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class FollowUpsRepositoryProvider
+    extends
+        $FunctionalProvider<
+          FollowUpsRepository,
+          FollowUpsRepository,
+          FollowUpsRepository
+        >
+    with $Provider<FollowUpsRepository> {
+  FollowUpsRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'followUpsRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$followUpsRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<FollowUpsRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  FollowUpsRepository create(Ref ref) {
+    return followUpsRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FollowUpsRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FollowUpsRepository>(value),
+    );
+  }
+}
+
+String _$followUpsRepositoryHash() =>
+    r'93c945329cf5942346fc5873b61b09059c57454e';

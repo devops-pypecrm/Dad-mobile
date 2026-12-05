@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'apk_installer.g.dart';
 
 @Riverpod(keepAlive: true)
-ApkInstaller apkInstaller(ApkInstallerRef ref) => const ApkInstaller();
+ApkInstaller apkInstaller(Ref ref) => const ApkInstaller();
 
 /// Dart-side handle to `MainActivity.kt`'s install MethodChannel — Android
 /// only, since the in-app-download-and-install flow is an Android-specific

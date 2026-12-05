@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -11,7 +12,7 @@ part 'call_stats_provider.g.dart';
 final callStatsPeriodProvider = StateProvider<String>((ref) => 'week');
 
 @riverpod
-Future<CallStats> callStats(FutureProviderRef<CallStats> ref) {
+Future<CallStats> callStats(Ref ref) {
   final period = ref.watch(callStatsPeriodProvider);
   return ref.watch(callsRepositoryProvider).getCallStats(period: period);
 }

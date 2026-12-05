@@ -41,7 +41,7 @@ const _priorityLabels = {
 /// Active/Overdue/Today/Upcoming quick cards) but the backend's `dueDate`
 /// field supports filtering on client-side just as well.
 Future<void> showFollowUpsFilterSheet(BuildContext context, WidgetRef ref) {
-  final current = ref.read(followUpsListControllerProvider).valueOrNull;
+  final current = ref.read(followUpsListControllerProvider).value;
   return showModalBottomSheet<void>(
     context: context,
     // The Follow Ups tab lives inside `AppShell`'s `ShellRoute` — without
@@ -238,8 +238,8 @@ class _FollowUpsFilterSheetState extends ConsumerState<_FollowUpsFilterSheet> {
               ),
               const SizedBox(height: 16),
 
-              if (branchesAsync.valueOrNull != null &&
-                  branchesAsync.valueOrNull!.isNotEmpty) ...[
+              if (branchesAsync.value != null &&
+                  branchesAsync.value!.isNotEmpty) ...[
                 Text('Branch', style: theme.textTheme.labelLarge),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<String?>(

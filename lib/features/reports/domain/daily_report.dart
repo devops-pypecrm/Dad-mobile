@@ -9,7 +9,7 @@ part 'daily_report.g.dart';
 /// visibility (self + subordinates via `getVisibleUserIds`, org-wide for
 /// admins) is entirely server-computed, same as `CallReport`.
 @freezed
-class DailyReport with _$DailyReport {
+abstract class DailyReport with _$DailyReport {
   const factory DailyReport({
     @Default(<DailyReportRow>[]) List<DailyReportRow> table,
     DailyReportSummary? summary,
@@ -19,7 +19,7 @@ class DailyReport with _$DailyReport {
 }
 
 @freezed
-class DailyReportRow with _$DailyReportRow {
+abstract class DailyReportRow with _$DailyReportRow {
   const factory DailyReportRow({
     required String id,
     required String userName,
@@ -37,7 +37,7 @@ class DailyReportRow with _$DailyReportRow {
 /// Org-wide (respecting the same branch filter + visibility as [table]'s
 /// rows) call-direction breakdown — durations in seconds.
 @freezed
-class DailyReportSummary with _$DailyReportSummary {
+abstract class DailyReportSummary with _$DailyReportSummary {
   const factory DailyReportSummary({
     @Default(0) int totalCalls,
     @Default(0) int incoming,

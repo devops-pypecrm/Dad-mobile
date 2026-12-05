@@ -18,7 +18,7 @@ import '../domain/leads_page.dart';
 part 'leads_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-LeadsRepository leadsRepository(ProviderRef<LeadsRepository> ref) =>
+LeadsRepository leadsRepository(Ref ref) =>
     LeadsRepository(ref.watch(dioProvider));
 
 String _isoDate(DateTime date) =>

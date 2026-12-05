@@ -5,7 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'local_notifications_service.g.dart';
 
 @Riverpod(keepAlive: true)
-LocalNotificationsService localNotificationsService(ProviderRef<LocalNotificationsService> ref) =>
+LocalNotificationsService localNotificationsService(Ref ref) =>
     LocalNotificationsService();
 
 const _androidChannel = AndroidNotificationChannel(
@@ -31,7 +31,7 @@ class LocalNotificationsService {
         ?.createNotificationChannel(_androidChannel);
 
     await _plugin.initialize(
-      const InitializationSettings(
+      settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
         iOS: DarwinInitializationSettings(),
       ),
@@ -44,10 +44,10 @@ class LocalNotificationsService {
     if (notification == null) return;
 
     await _plugin.show(
-      notification.hashCode,
-      notification.title,
-      notification.body,
-      NotificationDetails(
+      id: notification.hashCode,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           _androidChannel.id,
           _androidChannel.name,

@@ -8,7 +8,7 @@ part 'products_list_provider.g.dart';
 part 'products_list_provider.freezed.dart';
 
 @freezed
-class ProductsListState with _$ProductsListState {
+abstract class ProductsListState with _$ProductsListState {
   const factory ProductsListState({
     @Default(<Product>[]) List<Product> products,
     @Default(1) int page,
@@ -35,7 +35,7 @@ class ProductsList extends _$ProductsList {
   }
 
   Future<void> loadMore() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || current.isLoadingMore || !current.hasMore) return;
 
     state = AsyncValue.data(current.copyWith(isLoadingMore: true));
@@ -65,7 +65,7 @@ class ProductsList extends _$ProductsList {
   }
 
   Future<void> refresh() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     state = await AsyncValue.guard(() async {
       final repository = ref.read(productsRepositoryProvider);
       final result = await repository.getProducts(page: 1, search: current?.search);

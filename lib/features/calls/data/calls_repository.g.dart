@@ -6,22 +6,47 @@ part of 'calls_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$callsRepositoryHash() => r'2f1935d9bf0f3bb2cf2dce0688ca4b7a26330064';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [callsRepository].
 @ProviderFor(callsRepository)
-final callsRepositoryProvider = Provider<CallsRepository>.internal(
-  callsRepository,
-  name: r'callsRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$callsRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final callsRepositoryProvider = CallsRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef CallsRepositoryRef = ProviderRef<CallsRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class CallsRepositoryProvider
+    extends
+        $FunctionalProvider<CallsRepository, CallsRepository, CallsRepository>
+    with $Provider<CallsRepository> {
+  CallsRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'callsRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$callsRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CallsRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  CallsRepository create(Ref ref) {
+    return callsRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CallsRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CallsRepository>(value),
+    );
+  }
+}
+
+String _$callsRepositoryHash() => r'0ad91bfa23d54ef7d08df76711745666308480cf';

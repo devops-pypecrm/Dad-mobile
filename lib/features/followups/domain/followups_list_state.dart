@@ -12,7 +12,7 @@ part 'followups_list_state.freezed.dart';
 enum FollowUpQuickFilter { overdue, today, upcoming }
 
 @freezed
-class FollowUpsListState with _$FollowUpsListState {
+abstract class FollowUpsListState with _$FollowUpsListState {
   const factory FollowUpsListState({
     @Default(<FollowUp>[]) List<FollowUp> allTasks,
     @Default(FollowUpCounts()) FollowUpCounts counts,

@@ -6,8 +6,8 @@ part of 'pending_checkin.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$PendingCheckInImpl _$$PendingCheckInImplFromJson(Map<String, dynamic> json) =>
-    _$PendingCheckInImpl(
+_PendingCheckIn _$PendingCheckInFromJson(Map<String, dynamic> json) =>
+    _PendingCheckIn(
       localId: json['localId'] as String,
       type: json['type'] as String,
       notes: json['notes'] as String?,
@@ -23,20 +23,19 @@ _$PendingCheckInImpl _$$PendingCheckInImplFromJson(Map<String, dynamic> json) =>
       attempts: (json['attempts'] as num?)?.toInt() ?? 0,
     );
 
-Map<String, dynamic> _$$PendingCheckInImplToJson(
-  _$PendingCheckInImpl instance,
-) => <String, dynamic>{
-  'localId': instance.localId,
-  'type': instance.type,
-  'notes': instance.notes,
-  'leadId': instance.leadId,
-  'contactId': instance.contactId,
-  'accountId': instance.accountId,
-  'latitude': instance.latitude,
-  'longitude': instance.longitude,
-  'address': instance.address,
-  'localPhotoPath': instance.localPhotoPath,
-  'photoUrl': instance.photoUrl,
-  'capturedAt': instance.capturedAt.toIso8601String(),
-  'attempts': instance.attempts,
-};
+Map<String, dynamic> _$PendingCheckInToJson(_PendingCheckIn instance) =>
+    <String, dynamic>{
+      'localId': instance.localId,
+      'type': instance.type,
+      'notes': instance.notes,
+      'leadId': instance.leadId,
+      'contactId': instance.contactId,
+      'accountId': instance.accountId,
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
+      'address': instance.address,
+      'localPhotoPath': instance.localPhotoPath,
+      'photoUrl': instance.photoUrl,
+      'capturedAt': instance.capturedAt.toIso8601String(),
+      'attempts': instance.attempts,
+    };

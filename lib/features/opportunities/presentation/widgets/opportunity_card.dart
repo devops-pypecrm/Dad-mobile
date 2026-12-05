@@ -104,7 +104,9 @@ class OpportunityCard extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
-                                  opportunity.stage,
+                                  opportunity.stage == 'closed_lost' && opportunity.lostApprovalStatus == 'pending'
+                                      ? 'Pending to close as lost'
+                                      : opportunity.stage,
                                   style: theme.textTheme.labelSmall?.copyWith(
                                     color: visual.fg,
                                     fontWeight: FontWeight.w700,

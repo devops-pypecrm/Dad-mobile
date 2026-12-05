@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'location_service.g.dart';
 
 @Riverpod(keepAlive: true)
-LocationService locationService(ProviderRef<LocationService> ref) => LocationService();
+LocationService locationService(Ref ref) => LocationService();
 
 class LocationServicesOffException implements Exception {}
 

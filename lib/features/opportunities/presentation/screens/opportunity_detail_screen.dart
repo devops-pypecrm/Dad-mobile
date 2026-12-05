@@ -51,7 +51,7 @@ class OpportunityDetailScreen extends ConsumerWidget {
     final options =
         (ref
                     .read(sessionControllerProvider)
-                    .valueOrNull
+                    .value
                     ?.organisation
                     .opportunityStages ??
                 const [])
@@ -207,7 +207,7 @@ class OpportunityDetailScreen extends ConsumerWidget {
     WidgetRef ref,
     String? current,
   ) async {
-    final options = ref.read(sessionControllerProvider).valueOrNull?.organisation.leadStatuses;
+    final options = ref.read(sessionControllerProvider).value?.organisation.leadStatuses;
     final statusIds = (options != null && options.isNotEmpty)
         ? options.map((o) => o.label ?? o.id).toList()
         : const ['new', 'contacted', 'qualified', 'converted', 'lost'];
@@ -250,7 +250,7 @@ class OpportunityDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final opportunityAsync = ref.watch(opportunityDetailProvider(opportunityId));
     final actionState = ref.watch(opportunityActionsControllerProvider(opportunityId));
-    final currency = ref.watch(sessionControllerProvider).valueOrNull?.organisation.currency;
+    final currency = ref.watch(sessionControllerProvider).value?.organisation.currency;
     final theme = Theme.of(context);
 
     ref.listen(opportunityActionsControllerProvider(opportunityId), (previous, next) {
@@ -265,7 +265,7 @@ class OpportunityDetailScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            opportunityAsync.valueOrNull?.name ?? 'Opportunity',
+            opportunityAsync.value?.name ?? 'Opportunity',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

@@ -11,7 +11,7 @@ import '../../providers/call_logs_list_provider.dart';
 /// forwarded to the same `GET /api/calls` query params the web `/calls`
 /// page uses. Same staged-until-Apply UX as [showLeadsFilterSheet].
 Future<void> showCallLogsFilterSheet(BuildContext context, WidgetRef ref) {
-  final current = ref.read(callLogsListProvider).valueOrNull;
+  final current = ref.read(callLogsListProvider).value;
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -136,8 +136,8 @@ class _CallLogsFilterSheetState extends ConsumerState<_CallLogsFilterSheet> {
               ),
               const SizedBox(height: 16),
 
-              branchesAsync.valueOrNull != null &&
-                      branchesAsync.valueOrNull!.isNotEmpty
+              branchesAsync.value != null &&
+                      branchesAsync.value!.isNotEmpty
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -172,8 +172,8 @@ class _CallLogsFilterSheetState extends ConsumerState<_CallLogsFilterSheet> {
                     )
                   : const SizedBox.shrink(),
 
-              usersAsync.valueOrNull != null &&
-                      usersAsync.valueOrNull!.length > 1
+              usersAsync.value != null &&
+                      usersAsync.value!.length > 1
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [

@@ -65,7 +65,7 @@ const kSelectableLeadSources = [
 /// backend, not bound enums — see Dad-backend/CLAUDE.md gotchas. `products`
 /// is only populated by `GET /api/leads/:id`, never by the list endpoint.
 @freezed
-class Lead with _$Lead {
+abstract class Lead with _$Lead {
   const Lead._();
 
   const factory Lead({

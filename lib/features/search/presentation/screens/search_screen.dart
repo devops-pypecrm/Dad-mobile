@@ -83,7 +83,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final stateAsync = ref.watch(searchControllerProvider);
     final currency = ref
         .watch(sessionControllerProvider)
-        .valueOrNull
+        .value
         ?.organisation
         .currency;
 

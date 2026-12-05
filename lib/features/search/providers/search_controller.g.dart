@@ -6,7 +6,19 @@ part of 'search_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$searchControllerHash() => r'd117d45f4dade4939b68b891172a0006bc991bf0';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Search Bar -> Debouncer -> API Call, per .claude/skills/search.md. A
+/// 1-character query fetches lightweight string suggestions (200ms
+/// debounce, too broad for a full search); 2+ characters fetches real
+/// matching `SearchResult`s live as the user types (300ms debounce) —
+/// `submit()` (Enter, or tapping a suggestion/recent query) just fetches
+/// immediately without waiting out the debounce. Never filters a
+/// locally-held dataset — every keystroke that reaches the network goes
+/// straight to the backend.
+
+@ProviderFor(SearchController)
+final searchControllerProvider = SearchControllerProvider._();
 
 /// Search Bar -> Debouncer -> API Call, per .claude/skills/search.md. A
 /// 1-character query fetches lightweight string suggestions (200ms
@@ -16,20 +28,60 @@ String _$searchControllerHash() => r'd117d45f4dade4939b68b891172a0006bc991bf0';
 /// immediately without waiting out the debounce. Never filters a
 /// locally-held dataset — every keystroke that reaches the network goes
 /// straight to the backend.
-///
-/// Copied from [SearchController].
-@ProviderFor(SearchController)
-final searchControllerProvider =
-    AutoDisposeAsyncNotifierProvider<SearchController, SearchState>.internal(
-      SearchController.new,
-      name: r'searchControllerProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$searchControllerHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class SearchControllerProvider
+    extends $AsyncNotifierProvider<SearchController, SearchState> {
+  /// Search Bar -> Debouncer -> API Call, per .claude/skills/search.md. A
+  /// 1-character query fetches lightweight string suggestions (200ms
+  /// debounce, too broad for a full search); 2+ characters fetches real
+  /// matching `SearchResult`s live as the user types (300ms debounce) —
+  /// `submit()` (Enter, or tapping a suggestion/recent query) just fetches
+  /// immediately without waiting out the debounce. Never filters a
+  /// locally-held dataset — every keystroke that reaches the network goes
+  /// straight to the backend.
+  SearchControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'searchControllerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$SearchController = AutoDisposeAsyncNotifier<SearchState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$searchControllerHash();
+
+  @$internal
+  @override
+  SearchController create() => SearchController();
+}
+
+String _$searchControllerHash() => r'64873aaa13f8002733f5e337c2d09f6860c7d368';
+
+/// Search Bar -> Debouncer -> API Call, per .claude/skills/search.md. A
+/// 1-character query fetches lightweight string suggestions (200ms
+/// debounce, too broad for a full search); 2+ characters fetches real
+/// matching `SearchResult`s live as the user types (300ms debounce) —
+/// `submit()` (Enter, or tapping a suggestion/recent query) just fetches
+/// immediately without waiting out the debounce. Never filters a
+/// locally-held dataset — every keystroke that reaches the network goes
+/// straight to the backend.
+
+abstract class _$SearchController extends $AsyncNotifier<SearchState> {
+  FutureOr<SearchState> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<SearchState>, SearchState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<SearchState>, SearchState>,
+              AsyncValue<SearchState>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

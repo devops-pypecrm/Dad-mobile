@@ -30,7 +30,7 @@ class TargetsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final role =
-        ref.watch(sessionControllerProvider).valueOrNull?.role.toLowerCase() ??
+        ref.watch(sessionControllerProvider).value?.role.toLowerCase() ??
         '';
     final isManager = _managerRoles.any(role.contains);
 
@@ -300,7 +300,7 @@ class _WonCasesState extends ConsumerState<_WonCases> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final deals = _open ? ref.watch(targetWonDealsProvider(widget.targetId)) : null;
-    final count = deals?.valueOrNull?.length;
+    final count = deals?.value?.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

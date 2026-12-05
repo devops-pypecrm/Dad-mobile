@@ -6,8 +6,8 @@ part of 'call_settings.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$CallSettingsImpl _$$CallSettingsImplFromJson(Map<String, dynamic> json) =>
-    _$CallSettingsImpl(
+_CallSettings _$CallSettingsFromJson(Map<String, dynamic> json) =>
+    _CallSettings(
       autoRecordOutbound: json['autoRecordOutbound'] as bool? ?? false,
       autoRecordInbound: json['autoRecordInbound'] as bool? ?? false,
       recordingQuality: json['recordingQuality'] as String? ?? 'high',
@@ -21,7 +21,7 @@ _$CallSettingsImpl _$$CallSettingsImplFromJson(Map<String, dynamic> json) =>
       syncNonCrmContacts: json['syncNonCrmContacts'] as bool? ?? true,
     );
 
-Map<String, dynamic> _$$CallSettingsImplToJson(_$CallSettingsImpl instance) =>
+Map<String, dynamic> _$CallSettingsToJson(_CallSettings instance) =>
     <String, dynamic>{
       'autoRecordOutbound': instance.autoRecordOutbound,
       'autoRecordInbound': instance.autoRecordInbound,

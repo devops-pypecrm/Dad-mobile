@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'lead_health.dart';
@@ -9,181 +9,280 @@ part of 'lead_health.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-LeadHealth _$LeadHealthFromJson(Map<String, dynamic> json) {
-  return _LeadHealth.fromJson(json);
-}
 
 /// @nodoc
 mixin _$LeadHealth {
-  int get unattendedLeads => throw _privateConstructorUsedError;
-  int get noActivityLeads => throw _privateConstructorUsedError;
+
+ int get unattendedLeads; int get noActivityLeads;
+/// Create a copy of LeadHealth
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LeadHealthCopyWith<LeadHealth> get copyWith => _$LeadHealthCopyWithImpl<LeadHealth>(this as LeadHealth, _$identity);
 
   /// Serializes this LeadHealth to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of LeadHealth
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $LeadHealthCopyWith<LeadHealth> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LeadHealth;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LeadHealth&&(identical(other.unattendedLeads, _this.unattendedLeads) || other.unattendedLeads == _this.unattendedLeads)&&(identical(other.noActivityLeads, _this.noActivityLeads) || other.noActivityLeads == _this.noActivityLeads));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as LeadHealth;
+  return Object.hash(runtimeType,_this.unattendedLeads,_this.noActivityLeads);
+}
+
+@override
+String toString() {
+  final _this = this as LeadHealth;
+  return 'LeadHealth(unattendedLeads: ${_this.unattendedLeads}, noActivityLeads: ${_this.noActivityLeads})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LeadHealthCopyWith<$Res> {
-  factory $LeadHealthCopyWith(
-    LeadHealth value,
-    $Res Function(LeadHealth) then,
-  ) = _$LeadHealthCopyWithImpl<$Res, LeadHealth>;
-  @useResult
-  $Res call({int unattendedLeads, int noActivityLeads});
-}
+abstract mixin class $LeadHealthCopyWith<$Res>  {
+  factory $LeadHealthCopyWith(LeadHealth value, $Res Function(LeadHealth) _then) = _$LeadHealthCopyWithImpl;
+@useResult
+$Res call({
+ int unattendedLeads, int noActivityLeads
+});
 
+
+
+
+}
 /// @nodoc
-class _$LeadHealthCopyWithImpl<$Res, $Val extends LeadHealth>
+class _$LeadHealthCopyWithImpl<$Res>
     implements $LeadHealthCopyWith<$Res> {
-  _$LeadHealthCopyWithImpl(this._value, this._then);
+  _$LeadHealthCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final LeadHealth _self;
+  final $Res Function(LeadHealth) _then;
 
-  /// Create a copy of LeadHealth
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? unattendedLeads = null, Object? noActivityLeads = null}) {
-    return _then(
-      _value.copyWith(
-            unattendedLeads: null == unattendedLeads
-                ? _value.unattendedLeads
-                : unattendedLeads // ignore: cast_nullable_to_non_nullable
-                      as int,
-            noActivityLeads: null == noActivityLeads
-                ? _value.noActivityLeads
-                : noActivityLeads // ignore: cast_nullable_to_non_nullable
-                      as int,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of LeadHealth
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? unattendedLeads = null,Object? noActivityLeads = null,}) {
+  return _then(LeadHealth(
+unattendedLeads: null == unattendedLeads ? _self.unattendedLeads : unattendedLeads // ignore: cast_nullable_to_non_nullable
+as int,noActivityLeads: null == noActivityLeads ? _self.noActivityLeads : noActivityLeads // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
-abstract class _$$LeadHealthImplCopyWith<$Res>
-    implements $LeadHealthCopyWith<$Res> {
-  factory _$$LeadHealthImplCopyWith(
-    _$LeadHealthImpl value,
-    $Res Function(_$LeadHealthImpl) then,
-  ) = __$$LeadHealthImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int unattendedLeads, int noActivityLeads});
 }
 
-/// @nodoc
-class __$$LeadHealthImplCopyWithImpl<$Res>
-    extends _$LeadHealthCopyWithImpl<$Res, _$LeadHealthImpl>
-    implements _$$LeadHealthImplCopyWith<$Res> {
-  __$$LeadHealthImplCopyWithImpl(
-    _$LeadHealthImpl _value,
-    $Res Function(_$LeadHealthImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of LeadHealth
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? unattendedLeads = null, Object? noActivityLeads = null}) {
-    return _then(
-      _$LeadHealthImpl(
-        unattendedLeads: null == unattendedLeads
-            ? _value.unattendedLeads
-            : unattendedLeads // ignore: cast_nullable_to_non_nullable
-                  as int,
-        noActivityLeads: null == noActivityLeads
-            ? _value.noActivityLeads
-            : noActivityLeads // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [LeadHealth].
+extension LeadHealthPatterns on LeadHealth {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LeadHealth value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LeadHealth() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LeadHealth value)  $default,){
+final _that = this;
+switch (_that) {
+case _LeadHealth():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LeadHealth value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LeadHealth() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int unattendedLeads,  int noActivityLeads)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LeadHealth() when $default != null:
+return $default(_that.unattendedLeads,_that.noActivityLeads);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int unattendedLeads,  int noActivityLeads)  $default,) {final _that = this;
+switch (_that) {
+case _LeadHealth():
+return $default(_that.unattendedLeads,_that.noActivityLeads);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int unattendedLeads,  int noActivityLeads)?  $default,) {final _that = this;
+switch (_that) {
+case _LeadHealth() when $default != null:
+return $default(_that.unattendedLeads,_that.noActivityLeads);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LeadHealthImpl implements _LeadHealth {
-  const _$LeadHealthImpl({this.unattendedLeads = 0, this.noActivityLeads = 0});
 
-  factory _$LeadHealthImpl.fromJson(Map<String, dynamic> json) =>
-      _$$LeadHealthImplFromJson(json);
+class _LeadHealth implements LeadHealth {
+  const _LeadHealth({this.unattendedLeads = 0, this.noActivityLeads = 0});
+  factory _LeadHealth.fromJson(Map<String, dynamic> json) => _$LeadHealthFromJson(json);
 
-  @override
-  @JsonKey()
-  final int unattendedLeads;
-  @override
-  @JsonKey()
-  final int noActivityLeads;
+@override@JsonKey() final  int unattendedLeads;
+@override@JsonKey() final  int noActivityLeads;
 
-  @override
-  String toString() {
+/// Create a copy of LeadHealth
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LeadHealthCopyWith<_LeadHealth> get copyWith => __$LeadHealthCopyWithImpl<_LeadHealth>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LeadHealthToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LeadHealth&&(identical(other.unattendedLeads, unattendedLeads) || other.unattendedLeads == unattendedLeads)&&(identical(other.noActivityLeads, noActivityLeads) || other.noActivityLeads == noActivityLeads));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,unattendedLeads,noActivityLeads);
+}
+
+@override
+String toString() {
     return 'LeadHealth(unattendedLeads: $unattendedLeads, noActivityLeads: $noActivityLeads)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LeadHealthImpl &&
-            (identical(other.unattendedLeads, unattendedLeads) ||
-                other.unattendedLeads == unattendedLeads) &&
-            (identical(other.noActivityLeads, noActivityLeads) ||
-                other.noActivityLeads == noActivityLeads));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, unattendedLeads, noActivityLeads);
-
-  /// Create a copy of LeadHealth
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LeadHealthImplCopyWith<_$LeadHealthImpl> get copyWith =>
-      __$$LeadHealthImplCopyWithImpl<_$LeadHealthImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LeadHealthImplToJson(this);
-  }
 }
 
-abstract class _LeadHealth implements LeadHealth {
-  const factory _LeadHealth({
-    final int unattendedLeads,
-    final int noActivityLeads,
-  }) = _$LeadHealthImpl;
 
-  factory _LeadHealth.fromJson(Map<String, dynamic> json) =
-      _$LeadHealthImpl.fromJson;
-
-  @override
-  int get unattendedLeads;
-  @override
-  int get noActivityLeads;
-
-  /// Create a copy of LeadHealth
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$LeadHealthImplCopyWith<_$LeadHealthImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$LeadHealthCopyWith<$Res> implements $LeadHealthCopyWith<$Res> {
+  factory _$LeadHealthCopyWith(_LeadHealth value, $Res Function(_LeadHealth) _then) = __$LeadHealthCopyWithImpl;
+@override @useResult
+$Res call({
+ int unattendedLeads, int noActivityLeads
+});
+
+
+
+
+}
+/// @nodoc
+class __$LeadHealthCopyWithImpl<$Res>
+    implements _$LeadHealthCopyWith<$Res> {
+  __$LeadHealthCopyWithImpl(this._self, this._then);
+
+  final _LeadHealth _self;
+  final $Res Function(_LeadHealth) _then;
+
+/// Create a copy of LeadHealth
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? unattendedLeads = null,Object? noActivityLeads = null,}) {
+  return _then(_LeadHealth(
+unattendedLeads: null == unattendedLeads ? _self.unattendedLeads : unattendedLeads // ignore: cast_nullable_to_non_nullable
+as int,noActivityLeads: null == noActivityLeads ? _self.noActivityLeads : noActivityLeads // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+// dart format on

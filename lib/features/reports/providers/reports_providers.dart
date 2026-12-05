@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -28,8 +29,8 @@ final reportsDateRangeProvider = StateProvider<DashboardDateRange>(
 );
 
 @riverpod
-Future<List<PerformanceEntry>> myPerformance(AutoDisposeFutureProviderRef<List<PerformanceEntry>> ref) {
-  final userId = ref.watch(sessionControllerProvider).valueOrNull?.id;
+Future<List<PerformanceEntry>> myPerformance(Ref ref) {
+  final userId = ref.watch(sessionControllerProvider).value?.id;
   final range = ref.watch(reportsDateRangeProvider);
   return ref.watch(reportsRepositoryProvider).getUserPerformance(
         userId: userId,
@@ -41,7 +42,7 @@ Future<List<PerformanceEntry>> myPerformance(AutoDisposeFutureProviderRef<List<P
 /// Manager view — omitting `userId` makes the backend return the caller's
 /// visible subordinates automatically (see ReportsRepository).
 @riverpod
-Future<List<PerformanceEntry>> teamPerformance(AutoDisposeFutureProviderRef<List<PerformanceEntry>> ref) {
+Future<List<PerformanceEntry>> teamPerformance(Ref ref) {
   final range = ref.watch(reportsDateRangeProvider);
   return ref.watch(reportsRepositoryProvider).getUserPerformance(
         startDate: range.apiStartDate,
@@ -50,8 +51,8 @@ Future<List<PerformanceEntry>> teamPerformance(AutoDisposeFutureProviderRef<List
 }
 
 @riverpod
-Future<LeadsReportSummary> myLeadsFunnel(AutoDisposeFutureProviderRef<LeadsReportSummary> ref) {
-  final userId = ref.watch(sessionControllerProvider).valueOrNull?.id;
+Future<LeadsReportSummary> myLeadsFunnel(Ref ref) {
+  final userId = ref.watch(sessionControllerProvider).value?.id;
   final range = ref.watch(reportsDateRangeProvider);
   return ref.watch(reportsRepositoryProvider).getLeadsReport(
         userId: userId,
@@ -65,7 +66,7 @@ Future<LeadsReportSummary> myLeadsFunnel(AutoDisposeFutureProviderRef<LeadsRepor
 /// follows [reportsDateRangeProvider], since the Reports screen's whole
 /// point here is letting that filter actually apply to what it shows.
 @riverpod
-Future<SalesBookSummary> reportsSalesBook(AutoDisposeFutureProviderRef<SalesBookSummary> ref) {
+Future<SalesBookSummary> reportsSalesBook(Ref ref) {
   final range = ref.watch(reportsDateRangeProvider);
   // "All Time" has no startDate at all — pass period: 'all' explicitly so
   // the backend doesn't fall back to its own default ('month') when both
@@ -81,7 +82,7 @@ Future<SalesBookSummary> reportsSalesBook(AutoDisposeFutureProviderRef<SalesBook
 /// [reportsDateRangeProvider], deliberately kept separate from
 /// [reportsSalesBookProvider] above.
 @riverpod
-Future<SalesBookSummary> salesBookThisMonth(AutoDisposeFutureProviderRef<SalesBookSummary> ref) {
+Future<SalesBookSummary> salesBookThisMonth(Ref ref) {
   return ref.watch(reportsRepositoryProvider).getSalesBook(period: 'month');
 }
 
@@ -89,7 +90,7 @@ Future<SalesBookSummary> salesBookThisMonth(AutoDisposeFutureProviderRef<SalesBo
 /// switching either just re-fetches instead of needing separate providers.
 @riverpod
 Future<CallReport> callReport(
-  AutoDisposeFutureProviderRef<CallReport> ref, {
+  Ref ref, {
   required String period,
   required String direction,
 }) {
@@ -102,7 +103,7 @@ Future<CallReport> callReport(
 /// correctly, plus an optional branch filter.
 @riverpod
 Future<DailyReport> dailyCallReport(
-  AutoDisposeFutureProviderRef<DailyReport> ref, {
+  Ref ref, {
   required String startDate,
   required String endDate,
   String? branchId,
@@ -121,7 +122,7 @@ Future<DailyReport> dailyCallReport(
 /// like [dailyCallReport]'s.
 @riverpod
 Future<ExpectedRevenueReport> expectedRevenueReport(
-  AutoDisposeFutureProviderRef<ExpectedRevenueReport> ref, {
+  Ref ref, {
   String? startDate,
   String? endDate,
   String? branchId,
@@ -136,7 +137,7 @@ Future<ExpectedRevenueReport> expectedRevenueReport(
 /// Backs the Lead Distribution report screen.
 @riverpod
 Future<LeadDistributionReport> leadDistributionReport(
-  AutoDisposeFutureProviderRef<LeadDistributionReport> ref, {
+  Ref ref, {
   String? startDate,
   String? endDate,
   String? branchId,
@@ -154,7 +155,7 @@ Future<LeadDistributionReport> leadDistributionReport(
 /// what the Reports hub already does to decide whether to show the tile).
 @riverpod
 Future<AuditLogsReport> auditLogsReport(
-  AutoDisposeFutureProviderRef<AuditLogsReport> ref, {
+  Ref ref, {
   String? startDate,
   String? endDate,
   String? entity,
@@ -174,7 +175,7 @@ Future<AuditLogsReport> auditLogsReport(
 
 /// Backs the Campaigns report screen — no filters, same as web's page.
 @riverpod
-Future<List<CampaignReportRow>> campaignsReport(AutoDisposeFutureProviderRef<List<CampaignReportRow>> ref) {
+Future<List<CampaignReportRow>> campaignsReport(Ref ref) {
   return ref.watch(reportsRepositoryProvider).getCampaigns();
 }
 

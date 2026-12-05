@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -36,15 +37,15 @@ final dashboardBranchProvider = StateProvider<String?>((ref) => null);
 /// empty). An empty result means the dropdown itself should be hidden,
 /// same as the web app's `branches.length > 0` gate.
 @riverpod
-Future<List<Branch>> dashboardBranches(AutoDisposeFutureProviderRef<List<Branch>> ref) async {
-  final session = ref.watch(sessionControllerProvider).valueOrNull;
+Future<List<Branch>> dashboardBranches(Ref ref) async {
+  final session = ref.watch(sessionControllerProvider).value;
   if (session == null) return const [];
   final repository = ref.watch(dashboardRepositoryProvider);
   return isAdminRole(session.role) ? repository.getBranches() : repository.getManagedBranches();
 }
 
 @riverpod
-Future<DashboardSummary> dashboardSummary(AutoDisposeFutureProviderRef<DashboardSummary> ref) async {
+Future<DashboardSummary> dashboardSummary(Ref ref) async {
   final repository = ref.watch(dashboardRepositoryProvider);
   final range = ref.watch(dashboardDateRangeProvider);
   final branchId = ref.watch(dashboardBranchProvider);
@@ -69,7 +70,7 @@ Future<DashboardSummary> dashboardSummary(AutoDisposeFutureProviderRef<Dashboard
 }
 
 @riverpod
-Future<SalesForecast> dashboardForecast(AutoDisposeFutureProviderRef<SalesForecast> ref) {
+Future<SalesForecast> dashboardForecast(Ref ref) {
   final range = ref.watch(dashboardDateRangeProvider);
   final branchId = ref.watch(dashboardBranchProvider);
   return ref
@@ -82,7 +83,7 @@ Future<SalesForecast> dashboardForecast(AutoDisposeFutureProviderRef<SalesForeca
 /// those tiles automatically respect the dashboard's existing filter, no
 /// separate plumbing needed.
 @riverpod
-Future<LeadHealth> dashboardLeadHealth(AutoDisposeFutureProviderRef<LeadHealth> ref) {
+Future<LeadHealth> dashboardLeadHealth(Ref ref) {
   final range = ref.watch(dashboardDateRangeProvider);
   final branchId = ref.watch(dashboardBranchProvider);
   return ref
@@ -91,13 +92,13 @@ Future<LeadHealth> dashboardLeadHealth(AutoDisposeFutureProviderRef<LeadHealth> 
 }
 
 @riverpod
-Future<List<LeadSourceStat>> leadSources(AutoDisposeFutureProviderRef<List<LeadSourceStat>> ref) {
+Future<List<LeadSourceStat>> leadSources(Ref ref) {
   final branchId = ref.watch(dashboardBranchProvider);
   return ref.watch(dashboardRepositoryProvider).getLeadSources(branchId: branchId);
 }
 
 @riverpod
-Future<List<TopPerformer>> topPerformers(AutoDisposeFutureProviderRef<List<TopPerformer>> ref) {
+Future<List<TopPerformer>> topPerformers(Ref ref) {
   final branchId = ref.watch(dashboardBranchProvider);
   return ref.watch(dashboardRepositoryProvider).getTopPerformers(branchId: branchId);
 }

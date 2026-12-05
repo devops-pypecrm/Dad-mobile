@@ -62,8 +62,8 @@ class _CreateLeadScreenState extends ConsumerState<CreateLeadScreen> {
   }
 
   String? _resolveAssignee() {
-    final session = ref.read(sessionControllerProvider).valueOrNull;
-    final users = ref.read(scopedUsersProvider).valueOrNull ?? const [];
+    final session = ref.read(sessionControllerProvider).value;
+    final users = ref.read(scopedUsersProvider).value ?? const [];
     final canPick = users.length > 1;
     if (!canPick) return session?.id;
     // Only honour a picked assignee that is actually in the current user's list.
@@ -100,7 +100,7 @@ class _CreateLeadScreenState extends ConsumerState<CreateLeadScreen> {
               : _noteController.text.trim(),
         );
 
-    final result = ref.read(createLeadControllerProvider).valueOrNull;
+    final result = ref.read(createLeadControllerProvider).value;
     if (!mounted) return;
 
     if (result != null) {
@@ -117,13 +117,13 @@ class _CreateLeadScreenState extends ConsumerState<CreateLeadScreen> {
   @override
   Widget build(BuildContext context) {
     final createState = ref.watch(createLeadControllerProvider);
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
+    final session = ref.watch(sessionControllerProvider).value;
     final leadStatuses = session?.organisation.leadStatuses;
     // Server-scoped list, matching web's QuickAddLeadDialog assignee field
     // (`getUsers()`) — not `hierarchyUsersProvider`, which is unrestricted
     // and only correct as input to the Assign-lead picker's client-side BFS.
     final usersAsync = ref.watch(scopedUsersProvider);
-    final assignableUsersList = usersAsync.valueOrNull ?? const [];
+    final assignableUsersList = usersAsync.value ?? const [];
     // A plain sales_rep with nobody reporting to them only ever gets
     // themself back from this server-scoped list (self + subordinates,
     // none here) — the same "nothing else to pick" signal already used for

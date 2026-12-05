@@ -10,7 +10,7 @@ import '../domain/products_page.dart';
 part 'products_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-ProductsRepository productsRepository(ProviderRef<ProductsRepository> ref) =>
+ProductsRepository productsRepository(Ref ref) =>
     ProductsRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/products` routes

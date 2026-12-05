@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'opportunity_refs.dart';
@@ -9,1542 +9,2008 @@ part of 'opportunity_refs.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-AccountRef _$AccountRefFromJson(Map<String, dynamic> json) {
-  return _AccountRef.fromJson(json);
-}
 
 /// @nodoc
 mixin _$AccountRef {
-  String? get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  List<AccountProductRef> get accountProducts =>
-      throw _privateConstructorUsedError;
+
+ String? get id; String get name; List<AccountProductRef> get accountProducts;
+/// Create a copy of AccountRef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AccountRefCopyWith<AccountRef> get copyWith => _$AccountRefCopyWithImpl<AccountRef>(this as AccountRef, _$identity);
 
   /// Serializes this AccountRef to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of AccountRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $AccountRefCopyWith<AccountRef> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as AccountRef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccountRef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.accountProducts, _this.accountProducts));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as AccountRef;
+  return Object.hash(runtimeType,_this.id,_this.name,const DeepCollectionEquality().hash(_this.accountProducts));
+}
+
+@override
+String toString() {
+  final _this = this as AccountRef;
+  return 'AccountRef(id: ${_this.id}, name: ${_this.name}, accountProducts: ${_this.accountProducts})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $AccountRefCopyWith<$Res> {
-  factory $AccountRefCopyWith(
-    AccountRef value,
-    $Res Function(AccountRef) then,
-  ) = _$AccountRefCopyWithImpl<$Res, AccountRef>;
-  @useResult
-  $Res call({String? id, String name, List<AccountProductRef> accountProducts});
-}
+abstract mixin class $AccountRefCopyWith<$Res>  {
+  factory $AccountRefCopyWith(AccountRef value, $Res Function(AccountRef) _then) = _$AccountRefCopyWithImpl;
+@useResult
+$Res call({
+ String? id, String name, List<AccountProductRef> accountProducts
+});
 
+
+
+
+}
 /// @nodoc
-class _$AccountRefCopyWithImpl<$Res, $Val extends AccountRef>
+class _$AccountRefCopyWithImpl<$Res>
     implements $AccountRefCopyWith<$Res> {
-  _$AccountRefCopyWithImpl(this._value, this._then);
+  _$AccountRefCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final AccountRef _self;
+  final $Res Function(AccountRef) _then;
 
-  /// Create a copy of AccountRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? name = null,
-    Object? accountProducts = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: freezed == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            accountProducts: null == accountProducts
-                ? _value.accountProducts
-                : accountProducts // ignore: cast_nullable_to_non_nullable
-                      as List<AccountProductRef>,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of AccountRef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? name = null,Object? accountProducts = null,}) {
+  return _then(AccountRef(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,accountProducts: null == accountProducts ? _self.accountProducts : accountProducts // ignore: cast_nullable_to_non_nullable
+as List<AccountProductRef>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$AccountRefImplCopyWith<$Res>
-    implements $AccountRefCopyWith<$Res> {
-  factory _$$AccountRefImplCopyWith(
-    _$AccountRefImpl value,
-    $Res Function(_$AccountRefImpl) then,
-  ) = __$$AccountRefImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String? id, String name, List<AccountProductRef> accountProducts});
 }
 
-/// @nodoc
-class __$$AccountRefImplCopyWithImpl<$Res>
-    extends _$AccountRefCopyWithImpl<$Res, _$AccountRefImpl>
-    implements _$$AccountRefImplCopyWith<$Res> {
-  __$$AccountRefImplCopyWithImpl(
-    _$AccountRefImpl _value,
-    $Res Function(_$AccountRefImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of AccountRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? name = null,
-    Object? accountProducts = null,
-  }) {
-    return _then(
-      _$AccountRefImpl(
-        id: freezed == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        accountProducts: null == accountProducts
-            ? _value._accountProducts
-            : accountProducts // ignore: cast_nullable_to_non_nullable
-                  as List<AccountProductRef>,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [AccountRef].
+extension AccountRefPatterns on AccountRef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AccountRef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AccountRef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AccountRef value)  $default,){
+final _that = this;
+switch (_that) {
+case _AccountRef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AccountRef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AccountRef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String name,  List<AccountProductRef> accountProducts)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AccountRef() when $default != null:
+return $default(_that.id,_that.name,_that.accountProducts);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String name,  List<AccountProductRef> accountProducts)  $default,) {final _that = this;
+switch (_that) {
+case _AccountRef():
+return $default(_that.id,_that.name,_that.accountProducts);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String name,  List<AccountProductRef> accountProducts)?  $default,) {final _that = this;
+switch (_that) {
+case _AccountRef() when $default != null:
+return $default(_that.id,_that.name,_that.accountProducts);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$AccountRefImpl implements _AccountRef {
-  const _$AccountRefImpl({
-    this.id,
-    required this.name,
-    final List<AccountProductRef> accountProducts = const <AccountProductRef>[],
-  }) : _accountProducts = accountProducts;
 
-  factory _$AccountRefImpl.fromJson(Map<String, dynamic> json) =>
-      _$$AccountRefImplFromJson(json);
+class _AccountRef implements AccountRef {
+  const _AccountRef({this.id, required this.name,  List<AccountProductRef> accountProducts = const <AccountProductRef>[]}): _accountProducts = accountProducts;
+  factory _AccountRef.fromJson(Map<String, dynamic> json) => _$AccountRefFromJson(json);
 
-  @override
-  final String? id;
-  @override
-  final String name;
-  final List<AccountProductRef> _accountProducts;
-  @override
-  @JsonKey()
-  List<AccountProductRef> get accountProducts {
-    if (_accountProducts is EqualUnmodifiableListView) return _accountProducts;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_accountProducts);
-  }
+@override final  String? id;
+@override final  String name;
+ final  List<AccountProductRef> _accountProducts;
+@override@JsonKey() List<AccountProductRef> get accountProducts {
+  if (_accountProducts is EqualUnmodifiableListView) return _accountProducts;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_accountProducts);
+}
 
-  @override
-  String toString() {
+
+/// Create a copy of AccountRef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AccountRefCopyWith<_AccountRef> get copyWith => __$AccountRefCopyWithImpl<_AccountRef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AccountRefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AccountRef&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.accountProducts, _accountProducts));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(_accountProducts));
+}
+
+@override
+String toString() {
     return 'AccountRef(id: $id, name: $name, accountProducts: $accountProducts)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AccountRefImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            const DeepCollectionEquality().equals(
-              other._accountProducts,
-              _accountProducts,
-            ));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    name,
-    const DeepCollectionEquality().hash(_accountProducts),
-  );
-
-  /// Create a copy of AccountRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AccountRefImplCopyWith<_$AccountRefImpl> get copyWith =>
-      __$$AccountRefImplCopyWithImpl<_$AccountRefImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$AccountRefImplToJson(this);
-  }
 }
 
-abstract class _AccountRef implements AccountRef {
-  const factory _AccountRef({
-    final String? id,
-    required final String name,
-    final List<AccountProductRef> accountProducts,
-  }) = _$AccountRefImpl;
 
-  factory _AccountRef.fromJson(Map<String, dynamic> json) =
-      _$AccountRefImpl.fromJson;
-
-  @override
-  String? get id;
-  @override
-  String get name;
-  @override
-  List<AccountProductRef> get accountProducts;
-
-  /// Create a copy of AccountRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AccountRefImplCopyWith<_$AccountRefImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-AccountProductRef _$AccountProductRefFromJson(Map<String, dynamic> json) {
-  return _AccountProductRef.fromJson(json);
+/// @nodoc
+abstract mixin class _$AccountRefCopyWith<$Res> implements $AccountRefCopyWith<$Res> {
+  factory _$AccountRefCopyWith(_AccountRef value, $Res Function(_AccountRef) _then) = __$AccountRefCopyWithImpl;
+@override @useResult
+$Res call({
+ String? id, String name, List<AccountProductRef> accountProducts
+});
+
+
+
+
 }
+/// @nodoc
+class __$AccountRefCopyWithImpl<$Res>
+    implements _$AccountRefCopyWith<$Res> {
+  __$AccountRefCopyWithImpl(this._self, this._then);
+
+  final _AccountRef _self;
+  final $Res Function(_AccountRef) _then;
+
+/// Create a copy of AccountRef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? name = null,Object? accountProducts = null,}) {
+  return _then(_AccountRef(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,accountProducts: null == accountProducts ? _self._accountProducts : accountProducts // ignore: cast_nullable_to_non_nullable
+as List<AccountProductRef>,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$AccountProductRef {
-  String get id => throw _privateConstructorUsedError;
-  double get quantity => throw _privateConstructorUsedError;
-  double get price => throw _privateConstructorUsedError;
-  String? get customName => throw _privateConstructorUsedError;
-  ProductRef? get product => throw _privateConstructorUsedError;
+
+ String get id; double get quantity; double get price; String? get customName; ProductRef? get product;
+/// Create a copy of AccountProductRef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AccountProductRefCopyWith<AccountProductRef> get copyWith => _$AccountProductRefCopyWithImpl<AccountProductRef>(this as AccountProductRef, _$identity);
 
   /// Serializes this AccountProductRef to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of AccountProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $AccountProductRefCopyWith<AccountProductRef> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as AccountProductRef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccountProductRef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.customName, _this.customName) || other.customName == _this.customName)&&(identical(other.product, _this.product) || other.product == _this.product));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as AccountProductRef;
+  return Object.hash(runtimeType,_this.id,_this.quantity,_this.price,_this.customName,_this.product);
+}
+
+@override
+String toString() {
+  final _this = this as AccountProductRef;
+  return 'AccountProductRef(id: ${_this.id}, quantity: ${_this.quantity}, price: ${_this.price}, customName: ${_this.customName}, product: ${_this.product})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $AccountProductRefCopyWith<$Res> {
-  factory $AccountProductRefCopyWith(
-    AccountProductRef value,
-    $Res Function(AccountProductRef) then,
-  ) = _$AccountProductRefCopyWithImpl<$Res, AccountProductRef>;
-  @useResult
-  $Res call({
-    String id,
-    double quantity,
-    double price,
-    String? customName,
-    ProductRef? product,
-  });
+abstract mixin class $AccountProductRefCopyWith<$Res>  {
+  factory $AccountProductRefCopyWith(AccountProductRef value, $Res Function(AccountProductRef) _then) = _$AccountProductRefCopyWithImpl;
+@useResult
+$Res call({
+ String id, double quantity, double price, String? customName, ProductRef? product
+});
 
-  $ProductRefCopyWith<$Res>? get product;
+
+$ProductRefCopyWith<$Res>? get product;
+
 }
-
 /// @nodoc
-class _$AccountProductRefCopyWithImpl<$Res, $Val extends AccountProductRef>
+class _$AccountProductRefCopyWithImpl<$Res>
     implements $AccountProductRefCopyWith<$Res> {
-  _$AccountProductRefCopyWithImpl(this._value, this._then);
+  _$AccountProductRefCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final AccountProductRef _self;
+  final $Res Function(AccountProductRef) _then;
 
-  /// Create a copy of AccountProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? quantity = null,
-    Object? price = null,
-    Object? customName = freezed,
-    Object? product = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            quantity: null == quantity
-                ? _value.quantity
-                : quantity // ignore: cast_nullable_to_non_nullable
-                      as double,
-            price: null == price
-                ? _value.price
-                : price // ignore: cast_nullable_to_non_nullable
-                      as double,
-            customName: freezed == customName
-                ? _value.customName
-                : customName // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            product: freezed == product
-                ? _value.product
-                : product // ignore: cast_nullable_to_non_nullable
-                      as ProductRef?,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of AccountProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $ProductRefCopyWith<$Res>? get product {
-    if (_value.product == null) {
-      return null;
-    }
-
-    return $ProductRefCopyWith<$Res>(_value.product!, (value) {
-      return _then(_value.copyWith(product: value) as $Val);
-    });
-  }
+/// Create a copy of AccountProductRef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? quantity = null,Object? price = null,Object? customName = freezed,Object? product = freezed,}) {
+  return _then(AccountProductRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as double,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double,customName: freezed == customName ? _self.customName : customName // ignore: cast_nullable_to_non_nullable
+as String?,product: freezed == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
+as ProductRef?,
+  ));
 }
+/// Create a copy of AccountProductRef
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProductRefCopyWith<$Res>? get product {
+    if (_self.product == null) {
+    return null;
+  }
 
-/// @nodoc
-abstract class _$$AccountProductRefImplCopyWith<$Res>
-    implements $AccountProductRefCopyWith<$Res> {
-  factory _$$AccountProductRefImplCopyWith(
-    _$AccountProductRefImpl value,
-    $Res Function(_$AccountProductRefImpl) then,
-  ) = __$$AccountProductRefImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    double quantity,
-    double price,
-    String? customName,
-    ProductRef? product,
+  return $ProductRefCopyWith<$Res>(_self.product!, (value) {
+    return _then(_self.copyWith(product: value));
   });
-
-  @override
-  $ProductRefCopyWith<$Res>? get product;
+}
 }
 
-/// @nodoc
-class __$$AccountProductRefImplCopyWithImpl<$Res>
-    extends _$AccountProductRefCopyWithImpl<$Res, _$AccountProductRefImpl>
-    implements _$$AccountProductRefImplCopyWith<$Res> {
-  __$$AccountProductRefImplCopyWithImpl(
-    _$AccountProductRefImpl _value,
-    $Res Function(_$AccountProductRefImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of AccountProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? quantity = null,
-    Object? price = null,
-    Object? customName = freezed,
-    Object? product = freezed,
-  }) {
-    return _then(
-      _$AccountProductRefImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        quantity: null == quantity
-            ? _value.quantity
-            : quantity // ignore: cast_nullable_to_non_nullable
-                  as double,
-        price: null == price
-            ? _value.price
-            : price // ignore: cast_nullable_to_non_nullable
-                  as double,
-        customName: freezed == customName
-            ? _value.customName
-            : customName // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        product: freezed == product
-            ? _value.product
-            : product // ignore: cast_nullable_to_non_nullable
-                  as ProductRef?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [AccountProductRef].
+extension AccountProductRefPatterns on AccountProductRef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AccountProductRef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AccountProductRef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AccountProductRef value)  $default,){
+final _that = this;
+switch (_that) {
+case _AccountProductRef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AccountProductRef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AccountProductRef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  double quantity,  double price,  String? customName,  ProductRef? product)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AccountProductRef() when $default != null:
+return $default(_that.id,_that.quantity,_that.price,_that.customName,_that.product);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  double quantity,  double price,  String? customName,  ProductRef? product)  $default,) {final _that = this;
+switch (_that) {
+case _AccountProductRef():
+return $default(_that.id,_that.quantity,_that.price,_that.customName,_that.product);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  double quantity,  double price,  String? customName,  ProductRef? product)?  $default,) {final _that = this;
+switch (_that) {
+case _AccountProductRef() when $default != null:
+return $default(_that.id,_that.quantity,_that.price,_that.customName,_that.product);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$AccountProductRefImpl implements _AccountProductRef {
-  const _$AccountProductRefImpl({
-    required this.id,
-    this.quantity = 1,
-    this.price = 0,
-    this.customName,
-    this.product,
-  });
 
-  factory _$AccountProductRefImpl.fromJson(Map<String, dynamic> json) =>
-      _$$AccountProductRefImplFromJson(json);
+class _AccountProductRef implements AccountProductRef {
+  const _AccountProductRef({required this.id, this.quantity = 1, this.price = 0, this.customName, this.product});
+  factory _AccountProductRef.fromJson(Map<String, dynamic> json) => _$AccountProductRefFromJson(json);
 
-  @override
-  final String id;
-  @override
-  @JsonKey()
-  final double quantity;
-  @override
-  @JsonKey()
-  final double price;
-  @override
-  final String? customName;
-  @override
-  final ProductRef? product;
+@override final  String id;
+@override@JsonKey() final  double quantity;
+@override@JsonKey() final  double price;
+@override final  String? customName;
+@override final  ProductRef? product;
 
-  @override
-  String toString() {
+/// Create a copy of AccountProductRef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AccountProductRefCopyWith<_AccountProductRef> get copyWith => __$AccountProductRefCopyWithImpl<_AccountProductRef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AccountProductRefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AccountProductRef&&(identical(other.id, id) || other.id == id)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.price, price) || other.price == price)&&(identical(other.customName, customName) || other.customName == customName)&&(identical(other.product, product) || other.product == product));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,quantity,price,customName,product);
+}
+
+@override
+String toString() {
     return 'AccountProductRef(id: $id, quantity: $quantity, price: $price, customName: $customName, product: $product)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AccountProductRefImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.quantity, quantity) ||
-                other.quantity == quantity) &&
-            (identical(other.price, price) || other.price == price) &&
-            (identical(other.customName, customName) ||
-                other.customName == customName) &&
-            (identical(other.product, product) || other.product == product));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, quantity, price, customName, product);
-
-  /// Create a copy of AccountProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AccountProductRefImplCopyWith<_$AccountProductRefImpl> get copyWith =>
-      __$$AccountProductRefImplCopyWithImpl<_$AccountProductRefImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$AccountProductRefImplToJson(this);
-  }
 }
 
-abstract class _AccountProductRef implements AccountProductRef {
-  const factory _AccountProductRef({
-    required final String id,
-    final double quantity,
-    final double price,
-    final String? customName,
-    final ProductRef? product,
-  }) = _$AccountProductRefImpl;
 
-  factory _AccountProductRef.fromJson(Map<String, dynamic> json) =
-      _$AccountProductRefImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  double get quantity;
-  @override
-  double get price;
-  @override
-  String? get customName;
-  @override
-  ProductRef? get product;
-
-  /// Create a copy of AccountProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AccountProductRefImplCopyWith<_$AccountProductRefImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-ProductRef _$ProductRefFromJson(Map<String, dynamic> json) {
-  return _ProductRef.fromJson(json);
+/// @nodoc
+abstract mixin class _$AccountProductRefCopyWith<$Res> implements $AccountProductRefCopyWith<$Res> {
+  factory _$AccountProductRefCopyWith(_AccountProductRef value, $Res Function(_AccountProductRef) _then) = __$AccountProductRefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, double quantity, double price, String? customName, ProductRef? product
+});
+
+
+@override $ProductRefCopyWith<$Res>? get product;
+
 }
+/// @nodoc
+class __$AccountProductRefCopyWithImpl<$Res>
+    implements _$AccountProductRefCopyWith<$Res> {
+  __$AccountProductRefCopyWithImpl(this._self, this._then);
+
+  final _AccountProductRef _self;
+  final $Res Function(_AccountProductRef) _then;
+
+/// Create a copy of AccountProductRef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? quantity = null,Object? price = null,Object? customName = freezed,Object? product = freezed,}) {
+  return _then(_AccountProductRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as double,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double,customName: freezed == customName ? _self.customName : customName // ignore: cast_nullable_to_non_nullable
+as String?,product: freezed == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
+as ProductRef?,
+  ));
+}
+
+/// Create a copy of AccountProductRef
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProductRefCopyWith<$Res>? get product {
+    if (_self.product == null) {
+    return null;
+  }
+
+  return $ProductRefCopyWith<$Res>(_self.product!, (value) {
+    return _then(_self.copyWith(product: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$ProductRef {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  double get basePrice => throw _privateConstructorUsedError;
+
+ String get id; String get name; double get basePrice;
+/// Create a copy of ProductRef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductRefCopyWith<ProductRef> get copyWith => _$ProductRefCopyWithImpl<ProductRef>(this as ProductRef, _$identity);
 
   /// Serializes this ProductRef to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of ProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $ProductRefCopyWith<ProductRef> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProductRef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductRef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.basePrice, _this.basePrice) || other.basePrice == _this.basePrice));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ProductRef;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.basePrice);
+}
+
+@override
+String toString() {
+  final _this = this as ProductRef;
+  return 'ProductRef(id: ${_this.id}, name: ${_this.name}, basePrice: ${_this.basePrice})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ProductRefCopyWith<$Res> {
-  factory $ProductRefCopyWith(
-    ProductRef value,
-    $Res Function(ProductRef) then,
-  ) = _$ProductRefCopyWithImpl<$Res, ProductRef>;
-  @useResult
-  $Res call({String id, String name, double basePrice});
-}
+abstract mixin class $ProductRefCopyWith<$Res>  {
+  factory $ProductRefCopyWith(ProductRef value, $Res Function(ProductRef) _then) = _$ProductRefCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name, double basePrice
+});
 
+
+
+
+}
 /// @nodoc
-class _$ProductRefCopyWithImpl<$Res, $Val extends ProductRef>
+class _$ProductRefCopyWithImpl<$Res>
     implements $ProductRefCopyWith<$Res> {
-  _$ProductRefCopyWithImpl(this._value, this._then);
+  _$ProductRefCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ProductRef _self;
+  final $Res Function(ProductRef) _then;
 
-  /// Create a copy of ProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? basePrice = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            basePrice: null == basePrice
-                ? _value.basePrice
-                : basePrice // ignore: cast_nullable_to_non_nullable
-                      as double,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of ProductRef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? basePrice = null,}) {
+  return _then(ProductRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,basePrice: null == basePrice ? _self.basePrice : basePrice // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
 }
 
-/// @nodoc
-abstract class _$$ProductRefImplCopyWith<$Res>
-    implements $ProductRefCopyWith<$Res> {
-  factory _$$ProductRefImplCopyWith(
-    _$ProductRefImpl value,
-    $Res Function(_$ProductRefImpl) then,
-  ) = __$$ProductRefImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String id, String name, double basePrice});
 }
 
-/// @nodoc
-class __$$ProductRefImplCopyWithImpl<$Res>
-    extends _$ProductRefCopyWithImpl<$Res, _$ProductRefImpl>
-    implements _$$ProductRefImplCopyWith<$Res> {
-  __$$ProductRefImplCopyWithImpl(
-    _$ProductRefImpl _value,
-    $Res Function(_$ProductRefImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? basePrice = null,
-  }) {
-    return _then(
-      _$ProductRefImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        basePrice: null == basePrice
-            ? _value.basePrice
-            : basePrice // ignore: cast_nullable_to_non_nullable
-                  as double,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [ProductRef].
+extension ProductRefPatterns on ProductRef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductRef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProductRef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductRef value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProductRef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductRef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProductRef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  double basePrice)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProductRef() when $default != null:
+return $default(_that.id,_that.name,_that.basePrice);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  double basePrice)  $default,) {final _that = this;
+switch (_that) {
+case _ProductRef():
+return $default(_that.id,_that.name,_that.basePrice);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  double basePrice)?  $default,) {final _that = this;
+switch (_that) {
+case _ProductRef() when $default != null:
+return $default(_that.id,_that.name,_that.basePrice);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ProductRefImpl implements _ProductRef {
-  const _$ProductRefImpl({
-    required this.id,
-    required this.name,
-    this.basePrice = 0,
-  });
 
-  factory _$ProductRefImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ProductRefImplFromJson(json);
+class _ProductRef implements ProductRef {
+  const _ProductRef({required this.id, required this.name, this.basePrice = 0});
+  factory _ProductRef.fromJson(Map<String, dynamic> json) => _$ProductRefFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final String name;
-  @override
-  @JsonKey()
-  final double basePrice;
+@override final  String id;
+@override final  String name;
+@override@JsonKey() final  double basePrice;
 
-  @override
-  String toString() {
+/// Create a copy of ProductRef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProductRefCopyWith<_ProductRef> get copyWith => __$ProductRefCopyWithImpl<_ProductRef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ProductRefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductRef&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.basePrice, basePrice) || other.basePrice == basePrice));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,basePrice);
+}
+
+@override
+String toString() {
     return 'ProductRef(id: $id, name: $name, basePrice: $basePrice)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ProductRefImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.basePrice, basePrice) ||
-                other.basePrice == basePrice));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, name, basePrice);
-
-  /// Create a copy of ProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ProductRefImplCopyWith<_$ProductRefImpl> get copyWith =>
-      __$$ProductRefImplCopyWithImpl<_$ProductRefImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$ProductRefImplToJson(this);
-  }
 }
 
-abstract class _ProductRef implements ProductRef {
-  const factory _ProductRef({
-    required final String id,
-    required final String name,
-    final double basePrice,
-  }) = _$ProductRefImpl;
 
-  factory _ProductRef.fromJson(Map<String, dynamic> json) =
-      _$ProductRefImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get name;
-  @override
-  double get basePrice;
-
-  /// Create a copy of ProductRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ProductRefImplCopyWith<_$ProductRefImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-OwnerRef _$OwnerRefFromJson(Map<String, dynamic> json) {
-  return _OwnerRef.fromJson(json);
+/// @nodoc
+abstract mixin class _$ProductRefCopyWith<$Res> implements $ProductRefCopyWith<$Res> {
+  factory _$ProductRefCopyWith(_ProductRef value, $Res Function(_ProductRef) _then) = __$ProductRefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name, double basePrice
+});
+
+
+
+
 }
+/// @nodoc
+class __$ProductRefCopyWithImpl<$Res>
+    implements _$ProductRefCopyWith<$Res> {
+  __$ProductRefCopyWithImpl(this._self, this._then);
+
+  final _ProductRef _self;
+  final $Res Function(_ProductRef) _then;
+
+/// Create a copy of ProductRef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? basePrice = null,}) {
+  return _then(_ProductRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,basePrice: null == basePrice ? _self.basePrice : basePrice // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$OwnerRef {
-  String? get id => throw _privateConstructorUsedError;
-  String? get firstName => throw _privateConstructorUsedError;
-  String? get lastName => throw _privateConstructorUsedError;
-  String? get email => throw _privateConstructorUsedError;
+
+ String? get id; String? get firstName; String? get lastName; String? get email;
+/// Create a copy of OwnerRef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OwnerRefCopyWith<OwnerRef> get copyWith => _$OwnerRefCopyWithImpl<OwnerRef>(this as OwnerRef, _$identity);
 
   /// Serializes this OwnerRef to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of OwnerRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $OwnerRefCopyWith<OwnerRef> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as OwnerRef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OwnerRef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.email, _this.email) || other.email == _this.email));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as OwnerRef;
+  return Object.hash(runtimeType,_this.id,_this.firstName,_this.lastName,_this.email);
+}
+
+@override
+String toString() {
+  final _this = this as OwnerRef;
+  return 'OwnerRef(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, email: ${_this.email})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $OwnerRefCopyWith<$Res> {
-  factory $OwnerRefCopyWith(OwnerRef value, $Res Function(OwnerRef) then) =
-      _$OwnerRefCopyWithImpl<$Res, OwnerRef>;
-  @useResult
-  $Res call({String? id, String? firstName, String? lastName, String? email});
-}
+abstract mixin class $OwnerRefCopyWith<$Res>  {
+  factory $OwnerRefCopyWith(OwnerRef value, $Res Function(OwnerRef) _then) = _$OwnerRefCopyWithImpl;
+@useResult
+$Res call({
+ String? id, String? firstName, String? lastName, String? email
+});
 
+
+
+
+}
 /// @nodoc
-class _$OwnerRefCopyWithImpl<$Res, $Val extends OwnerRef>
+class _$OwnerRefCopyWithImpl<$Res>
     implements $OwnerRefCopyWith<$Res> {
-  _$OwnerRefCopyWithImpl(this._value, this._then);
+  _$OwnerRefCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final OwnerRef _self;
+  final $Res Function(OwnerRef) _then;
 
-  /// Create a copy of OwnerRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? firstName = freezed,
-    Object? lastName = freezed,
-    Object? email = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: freezed == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            firstName: freezed == firstName
-                ? _value.firstName
-                : firstName // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            lastName: freezed == lastName
-                ? _value.lastName
-                : lastName // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            email: freezed == email
-                ? _value.email
-                : email // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of OwnerRef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? firstName = freezed,Object? lastName = freezed,Object? email = freezed,}) {
+  return _then(OwnerRef(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$OwnerRefImplCopyWith<$Res>
-    implements $OwnerRefCopyWith<$Res> {
-  factory _$$OwnerRefImplCopyWith(
-    _$OwnerRefImpl value,
-    $Res Function(_$OwnerRefImpl) then,
-  ) = __$$OwnerRefImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String? id, String? firstName, String? lastName, String? email});
 }
 
-/// @nodoc
-class __$$OwnerRefImplCopyWithImpl<$Res>
-    extends _$OwnerRefCopyWithImpl<$Res, _$OwnerRefImpl>
-    implements _$$OwnerRefImplCopyWith<$Res> {
-  __$$OwnerRefImplCopyWithImpl(
-    _$OwnerRefImpl _value,
-    $Res Function(_$OwnerRefImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of OwnerRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? firstName = freezed,
-    Object? lastName = freezed,
-    Object? email = freezed,
-  }) {
-    return _then(
-      _$OwnerRefImpl(
-        id: freezed == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        firstName: freezed == firstName
-            ? _value.firstName
-            : firstName // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        lastName: freezed == lastName
-            ? _value.lastName
-            : lastName // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        email: freezed == email
-            ? _value.email
-            : email // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [OwnerRef].
+extension OwnerRefPatterns on OwnerRef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OwnerRef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OwnerRef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OwnerRef value)  $default,){
+final _that = this;
+switch (_that) {
+case _OwnerRef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OwnerRef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OwnerRef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String? firstName,  String? lastName,  String? email)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OwnerRef() when $default != null:
+return $default(_that.id,_that.firstName,_that.lastName,_that.email);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String? firstName,  String? lastName,  String? email)  $default,) {final _that = this;
+switch (_that) {
+case _OwnerRef():
+return $default(_that.id,_that.firstName,_that.lastName,_that.email);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String? firstName,  String? lastName,  String? email)?  $default,) {final _that = this;
+switch (_that) {
+case _OwnerRef() when $default != null:
+return $default(_that.id,_that.firstName,_that.lastName,_that.email);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$OwnerRefImpl implements _OwnerRef {
-  const _$OwnerRefImpl({this.id, this.firstName, this.lastName, this.email});
 
-  factory _$OwnerRefImpl.fromJson(Map<String, dynamic> json) =>
-      _$$OwnerRefImplFromJson(json);
+class _OwnerRef implements OwnerRef {
+  const _OwnerRef({this.id, this.firstName, this.lastName, this.email});
+  factory _OwnerRef.fromJson(Map<String, dynamic> json) => _$OwnerRefFromJson(json);
 
-  @override
-  final String? id;
-  @override
-  final String? firstName;
-  @override
-  final String? lastName;
-  @override
-  final String? email;
+@override final  String? id;
+@override final  String? firstName;
+@override final  String? lastName;
+@override final  String? email;
 
-  @override
-  String toString() {
+/// Create a copy of OwnerRef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OwnerRefCopyWith<_OwnerRef> get copyWith => __$OwnerRefCopyWithImpl<_OwnerRef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OwnerRefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OwnerRef&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,firstName,lastName,email);
+}
+
+@override
+String toString() {
     return 'OwnerRef(id: $id, firstName: $firstName, lastName: $lastName, email: $email)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$OwnerRefImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.firstName, firstName) ||
-                other.firstName == firstName) &&
-            (identical(other.lastName, lastName) ||
-                other.lastName == lastName) &&
-            (identical(other.email, email) || other.email == email));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, firstName, lastName, email);
-
-  /// Create a copy of OwnerRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$OwnerRefImplCopyWith<_$OwnerRefImpl> get copyWith =>
-      __$$OwnerRefImplCopyWithImpl<_$OwnerRefImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$OwnerRefImplToJson(this);
-  }
 }
 
-abstract class _OwnerRef implements OwnerRef {
-  const factory _OwnerRef({
-    final String? id,
-    final String? firstName,
-    final String? lastName,
-    final String? email,
-  }) = _$OwnerRefImpl;
 
-  factory _OwnerRef.fromJson(Map<String, dynamic> json) =
-      _$OwnerRefImpl.fromJson;
-
-  @override
-  String? get id;
-  @override
-  String? get firstName;
-  @override
-  String? get lastName;
-  @override
-  String? get email;
-
-  /// Create a copy of OwnerRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$OwnerRefImplCopyWith<_$OwnerRefImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-ContactRef _$ContactRefFromJson(Map<String, dynamic> json) {
-  return _ContactRef.fromJson(json);
+/// @nodoc
+abstract mixin class _$OwnerRefCopyWith<$Res> implements $OwnerRefCopyWith<$Res> {
+  factory _$OwnerRefCopyWith(_OwnerRef value, $Res Function(_OwnerRef) _then) = __$OwnerRefCopyWithImpl;
+@override @useResult
+$Res call({
+ String? id, String? firstName, String? lastName, String? email
+});
+
+
+
+
 }
+/// @nodoc
+class __$OwnerRefCopyWithImpl<$Res>
+    implements _$OwnerRefCopyWith<$Res> {
+  __$OwnerRefCopyWithImpl(this._self, this._then);
+
+  final _OwnerRef _self;
+  final $Res Function(_OwnerRef) _then;
+
+/// Create a copy of OwnerRef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? firstName = freezed,Object? lastName = freezed,Object? email = freezed,}) {
+  return _then(_OwnerRef(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$ContactRef {
-  String get id => throw _privateConstructorUsedError;
-  String get firstName => throw _privateConstructorUsedError;
-  String get lastName => throw _privateConstructorUsedError;
-  String? get email => throw _privateConstructorUsedError;
+
+ String get id; String get firstName; String get lastName; String? get email;
+/// Create a copy of ContactRef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ContactRefCopyWith<ContactRef> get copyWith => _$ContactRefCopyWithImpl<ContactRef>(this as ContactRef, _$identity);
 
   /// Serializes this ContactRef to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of ContactRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $ContactRefCopyWith<ContactRef> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ContactRef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContactRef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.email, _this.email) || other.email == _this.email));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ContactRef;
+  return Object.hash(runtimeType,_this.id,_this.firstName,_this.lastName,_this.email);
+}
+
+@override
+String toString() {
+  final _this = this as ContactRef;
+  return 'ContactRef(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, email: ${_this.email})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ContactRefCopyWith<$Res> {
-  factory $ContactRefCopyWith(
-    ContactRef value,
-    $Res Function(ContactRef) then,
-  ) = _$ContactRefCopyWithImpl<$Res, ContactRef>;
-  @useResult
-  $Res call({String id, String firstName, String lastName, String? email});
-}
+abstract mixin class $ContactRefCopyWith<$Res>  {
+  factory $ContactRefCopyWith(ContactRef value, $Res Function(ContactRef) _then) = _$ContactRefCopyWithImpl;
+@useResult
+$Res call({
+ String id, String firstName, String lastName, String? email
+});
 
+
+
+
+}
 /// @nodoc
-class _$ContactRefCopyWithImpl<$Res, $Val extends ContactRef>
+class _$ContactRefCopyWithImpl<$Res>
     implements $ContactRefCopyWith<$Res> {
-  _$ContactRefCopyWithImpl(this._value, this._then);
+  _$ContactRefCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ContactRef _self;
+  final $Res Function(ContactRef) _then;
 
-  /// Create a copy of ContactRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? firstName = null,
-    Object? lastName = null,
-    Object? email = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            firstName: null == firstName
-                ? _value.firstName
-                : firstName // ignore: cast_nullable_to_non_nullable
-                      as String,
-            lastName: null == lastName
-                ? _value.lastName
-                : lastName // ignore: cast_nullable_to_non_nullable
-                      as String,
-            email: freezed == email
-                ? _value.email
-                : email // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of ContactRef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,Object? email = freezed,}) {
+  return _then(ContactRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$ContactRefImplCopyWith<$Res>
-    implements $ContactRefCopyWith<$Res> {
-  factory _$$ContactRefImplCopyWith(
-    _$ContactRefImpl value,
-    $Res Function(_$ContactRefImpl) then,
-  ) = __$$ContactRefImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String id, String firstName, String lastName, String? email});
 }
 
-/// @nodoc
-class __$$ContactRefImplCopyWithImpl<$Res>
-    extends _$ContactRefCopyWithImpl<$Res, _$ContactRefImpl>
-    implements _$$ContactRefImplCopyWith<$Res> {
-  __$$ContactRefImplCopyWithImpl(
-    _$ContactRefImpl _value,
-    $Res Function(_$ContactRefImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ContactRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? firstName = null,
-    Object? lastName = null,
-    Object? email = freezed,
-  }) {
-    return _then(
-      _$ContactRefImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        firstName: null == firstName
-            ? _value.firstName
-            : firstName // ignore: cast_nullable_to_non_nullable
-                  as String,
-        lastName: null == lastName
-            ? _value.lastName
-            : lastName // ignore: cast_nullable_to_non_nullable
-                  as String,
-        email: freezed == email
-            ? _value.email
-            : email // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [ContactRef].
+extension ContactRefPatterns on ContactRef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ContactRef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ContactRef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ContactRef value)  $default,){
+final _that = this;
+switch (_that) {
+case _ContactRef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ContactRef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ContactRef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String firstName,  String lastName,  String? email)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ContactRef() when $default != null:
+return $default(_that.id,_that.firstName,_that.lastName,_that.email);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String firstName,  String lastName,  String? email)  $default,) {final _that = this;
+switch (_that) {
+case _ContactRef():
+return $default(_that.id,_that.firstName,_that.lastName,_that.email);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String firstName,  String lastName,  String? email)?  $default,) {final _that = this;
+switch (_that) {
+case _ContactRef() when $default != null:
+return $default(_that.id,_that.firstName,_that.lastName,_that.email);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$ContactRefImpl implements _ContactRef {
-  const _$ContactRefImpl({
-    required this.id,
-    required this.firstName,
-    required this.lastName,
-    this.email,
-  });
 
-  factory _$ContactRefImpl.fromJson(Map<String, dynamic> json) =>
-      _$$ContactRefImplFromJson(json);
+class _ContactRef implements ContactRef {
+  const _ContactRef({required this.id, required this.firstName, required this.lastName, this.email});
+  factory _ContactRef.fromJson(Map<String, dynamic> json) => _$ContactRefFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final String firstName;
-  @override
-  final String lastName;
-  @override
-  final String? email;
+@override final  String id;
+@override final  String firstName;
+@override final  String lastName;
+@override final  String? email;
 
-  @override
-  String toString() {
+/// Create a copy of ContactRef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ContactRefCopyWith<_ContactRef> get copyWith => __$ContactRefCopyWithImpl<_ContactRef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ContactRefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContactRef&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,firstName,lastName,email);
+}
+
+@override
+String toString() {
     return 'ContactRef(id: $id, firstName: $firstName, lastName: $lastName, email: $email)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ContactRefImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.firstName, firstName) ||
-                other.firstName == firstName) &&
-            (identical(other.lastName, lastName) ||
-                other.lastName == lastName) &&
-            (identical(other.email, email) || other.email == email));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, firstName, lastName, email);
-
-  /// Create a copy of ContactRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ContactRefImplCopyWith<_$ContactRefImpl> get copyWith =>
-      __$$ContactRefImplCopyWithImpl<_$ContactRefImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$ContactRefImplToJson(this);
-  }
 }
 
-abstract class _ContactRef implements ContactRef {
-  const factory _ContactRef({
-    required final String id,
-    required final String firstName,
-    required final String lastName,
-    final String? email,
-  }) = _$ContactRefImpl;
 
-  factory _ContactRef.fromJson(Map<String, dynamic> json) =
-      _$ContactRefImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get firstName;
-  @override
-  String get lastName;
-  @override
-  String? get email;
-
-  /// Create a copy of ContactRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ContactRefImplCopyWith<_$ContactRefImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-LeadRef _$LeadRefFromJson(Map<String, dynamic> json) {
-  return _LeadRef.fromJson(json);
+/// @nodoc
+abstract mixin class _$ContactRefCopyWith<$Res> implements $ContactRefCopyWith<$Res> {
+  factory _$ContactRefCopyWith(_ContactRef value, $Res Function(_ContactRef) _then) = __$ContactRefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String firstName, String lastName, String? email
+});
+
+
+
+
 }
+/// @nodoc
+class __$ContactRefCopyWithImpl<$Res>
+    implements _$ContactRefCopyWith<$Res> {
+  __$ContactRefCopyWithImpl(this._self, this._then);
+
+  final _ContactRef _self;
+  final $Res Function(_ContactRef) _then;
+
+/// Create a copy of ContactRef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,Object? email = freezed,}) {
+  return _then(_ContactRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$LeadRef {
-  String get id => throw _privateConstructorUsedError;
-  String? get firstName => throw _privateConstructorUsedError;
-  String? get lastName => throw _privateConstructorUsedError;
-  String? get status => throw _privateConstructorUsedError;
-  LeadAssigneeRef? get assignedTo => throw _privateConstructorUsedError;
+
+ String get id; String? get firstName; String? get lastName; String? get status; LeadAssigneeRef? get assignedTo;
+/// Create a copy of LeadRef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LeadRefCopyWith<LeadRef> get copyWith => _$LeadRefCopyWithImpl<LeadRef>(this as LeadRef, _$identity);
 
   /// Serializes this LeadRef to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of LeadRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $LeadRefCopyWith<LeadRef> get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LeadRef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LeadRef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.assignedTo, _this.assignedTo) || other.assignedTo == _this.assignedTo));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as LeadRef;
+  return Object.hash(runtimeType,_this.id,_this.firstName,_this.lastName,_this.status,_this.assignedTo);
+}
+
+@override
+String toString() {
+  final _this = this as LeadRef;
+  return 'LeadRef(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, status: ${_this.status}, assignedTo: ${_this.assignedTo})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LeadRefCopyWith<$Res> {
-  factory $LeadRefCopyWith(LeadRef value, $Res Function(LeadRef) then) =
-      _$LeadRefCopyWithImpl<$Res, LeadRef>;
-  @useResult
-  $Res call({
-    String id,
-    String? firstName,
-    String? lastName,
-    String? status,
-    LeadAssigneeRef? assignedTo,
-  });
+abstract mixin class $LeadRefCopyWith<$Res>  {
+  factory $LeadRefCopyWith(LeadRef value, $Res Function(LeadRef) _then) = _$LeadRefCopyWithImpl;
+@useResult
+$Res call({
+ String id, String? firstName, String? lastName, String? status, LeadAssigneeRef? assignedTo
+});
 
-  $LeadAssigneeRefCopyWith<$Res>? get assignedTo;
+
+$LeadAssigneeRefCopyWith<$Res>? get assignedTo;
+
 }
-
 /// @nodoc
-class _$LeadRefCopyWithImpl<$Res, $Val extends LeadRef>
+class _$LeadRefCopyWithImpl<$Res>
     implements $LeadRefCopyWith<$Res> {
-  _$LeadRefCopyWithImpl(this._value, this._then);
+  _$LeadRefCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final LeadRef _self;
+  final $Res Function(LeadRef) _then;
 
-  /// Create a copy of LeadRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? firstName = freezed,
-    Object? lastName = freezed,
-    Object? status = freezed,
-    Object? assignedTo = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            firstName: freezed == firstName
-                ? _value.firstName
-                : firstName // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            lastName: freezed == lastName
-                ? _value.lastName
-                : lastName // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            status: freezed == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            assignedTo: freezed == assignedTo
-                ? _value.assignedTo
-                : assignedTo // ignore: cast_nullable_to_non_nullable
-                      as LeadAssigneeRef?,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of LeadRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $LeadAssigneeRefCopyWith<$Res>? get assignedTo {
-    if (_value.assignedTo == null) {
-      return null;
-    }
-
-    return $LeadAssigneeRefCopyWith<$Res>(_value.assignedTo!, (value) {
-      return _then(_value.copyWith(assignedTo: value) as $Val);
-    });
-  }
+/// Create a copy of LeadRef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = freezed,Object? lastName = freezed,Object? status = freezed,Object? assignedTo = freezed,}) {
+  return _then(LeadRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String?,assignedTo: freezed == assignedTo ? _self.assignedTo : assignedTo // ignore: cast_nullable_to_non_nullable
+as LeadAssigneeRef?,
+  ));
 }
+/// Create a copy of LeadRef
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LeadAssigneeRefCopyWith<$Res>? get assignedTo {
+    if (_self.assignedTo == null) {
+    return null;
+  }
 
-/// @nodoc
-abstract class _$$LeadRefImplCopyWith<$Res> implements $LeadRefCopyWith<$Res> {
-  factory _$$LeadRefImplCopyWith(
-    _$LeadRefImpl value,
-    $Res Function(_$LeadRefImpl) then,
-  ) = __$$LeadRefImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    String? firstName,
-    String? lastName,
-    String? status,
-    LeadAssigneeRef? assignedTo,
+  return $LeadAssigneeRefCopyWith<$Res>(_self.assignedTo!, (value) {
+    return _then(_self.copyWith(assignedTo: value));
   });
-
-  @override
-  $LeadAssigneeRefCopyWith<$Res>? get assignedTo;
+}
 }
 
-/// @nodoc
-class __$$LeadRefImplCopyWithImpl<$Res>
-    extends _$LeadRefCopyWithImpl<$Res, _$LeadRefImpl>
-    implements _$$LeadRefImplCopyWith<$Res> {
-  __$$LeadRefImplCopyWithImpl(
-    _$LeadRefImpl _value,
-    $Res Function(_$LeadRefImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of LeadRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? firstName = freezed,
-    Object? lastName = freezed,
-    Object? status = freezed,
-    Object? assignedTo = freezed,
-  }) {
-    return _then(
-      _$LeadRefImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        firstName: freezed == firstName
-            ? _value.firstName
-            : firstName // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        lastName: freezed == lastName
-            ? _value.lastName
-            : lastName // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        status: freezed == status
-            ? _value.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        assignedTo: freezed == assignedTo
-            ? _value.assignedTo
-            : assignedTo // ignore: cast_nullable_to_non_nullable
-                  as LeadAssigneeRef?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [LeadRef].
+extension LeadRefPatterns on LeadRef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LeadRef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LeadRef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LeadRef value)  $default,){
+final _that = this;
+switch (_that) {
+case _LeadRef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LeadRef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LeadRef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? firstName,  String? lastName,  String? status,  LeadAssigneeRef? assignedTo)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LeadRef() when $default != null:
+return $default(_that.id,_that.firstName,_that.lastName,_that.status,_that.assignedTo);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? firstName,  String? lastName,  String? status,  LeadAssigneeRef? assignedTo)  $default,) {final _that = this;
+switch (_that) {
+case _LeadRef():
+return $default(_that.id,_that.firstName,_that.lastName,_that.status,_that.assignedTo);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? firstName,  String? lastName,  String? status,  LeadAssigneeRef? assignedTo)?  $default,) {final _that = this;
+switch (_that) {
+case _LeadRef() when $default != null:
+return $default(_that.id,_that.firstName,_that.lastName,_that.status,_that.assignedTo);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LeadRefImpl implements _LeadRef {
-  const _$LeadRefImpl({
-    required this.id,
-    this.firstName,
-    this.lastName,
-    this.status,
-    this.assignedTo,
-  });
 
-  factory _$LeadRefImpl.fromJson(Map<String, dynamic> json) =>
-      _$$LeadRefImplFromJson(json);
+class _LeadRef implements LeadRef {
+  const _LeadRef({required this.id, this.firstName, this.lastName, this.status, this.assignedTo});
+  factory _LeadRef.fromJson(Map<String, dynamic> json) => _$LeadRefFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final String? firstName;
-  @override
-  final String? lastName;
-  @override
-  final String? status;
-  @override
-  final LeadAssigneeRef? assignedTo;
+@override final  String id;
+@override final  String? firstName;
+@override final  String? lastName;
+@override final  String? status;
+@override final  LeadAssigneeRef? assignedTo;
 
-  @override
-  String toString() {
+/// Create a copy of LeadRef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LeadRefCopyWith<_LeadRef> get copyWith => __$LeadRefCopyWithImpl<_LeadRef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LeadRefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LeadRef&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.status, status) || other.status == status)&&(identical(other.assignedTo, assignedTo) || other.assignedTo == assignedTo));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,firstName,lastName,status,assignedTo);
+}
+
+@override
+String toString() {
     return 'LeadRef(id: $id, firstName: $firstName, lastName: $lastName, status: $status, assignedTo: $assignedTo)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LeadRefImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.firstName, firstName) ||
-                other.firstName == firstName) &&
-            (identical(other.lastName, lastName) ||
-                other.lastName == lastName) &&
-            (identical(other.status, status) || other.status == status) &&
-            (identical(other.assignedTo, assignedTo) ||
-                other.assignedTo == assignedTo));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, firstName, lastName, status, assignedTo);
-
-  /// Create a copy of LeadRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LeadRefImplCopyWith<_$LeadRefImpl> get copyWith =>
-      __$$LeadRefImplCopyWithImpl<_$LeadRefImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LeadRefImplToJson(this);
-  }
 }
 
-abstract class _LeadRef implements LeadRef {
-  const factory _LeadRef({
-    required final String id,
-    final String? firstName,
-    final String? lastName,
-    final String? status,
-    final LeadAssigneeRef? assignedTo,
-  }) = _$LeadRefImpl;
 
-  factory _LeadRef.fromJson(Map<String, dynamic> json) = _$LeadRefImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String? get firstName;
-  @override
-  String? get lastName;
-  @override
-  String? get status;
-  @override
-  LeadAssigneeRef? get assignedTo;
-
-  /// Create a copy of LeadRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$LeadRefImplCopyWith<_$LeadRefImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-LeadAssigneeRef _$LeadAssigneeRefFromJson(Map<String, dynamic> json) {
-  return _LeadAssigneeRef.fromJson(json);
+/// @nodoc
+abstract mixin class _$LeadRefCopyWith<$Res> implements $LeadRefCopyWith<$Res> {
+  factory _$LeadRefCopyWith(_LeadRef value, $Res Function(_LeadRef) _then) = __$LeadRefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String? firstName, String? lastName, String? status, LeadAssigneeRef? assignedTo
+});
+
+
+@override $LeadAssigneeRefCopyWith<$Res>? get assignedTo;
+
 }
+/// @nodoc
+class __$LeadRefCopyWithImpl<$Res>
+    implements _$LeadRefCopyWith<$Res> {
+  __$LeadRefCopyWithImpl(this._self, this._then);
+
+  final _LeadRef _self;
+  final $Res Function(_LeadRef) _then;
+
+/// Create a copy of LeadRef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? firstName = freezed,Object? lastName = freezed,Object? status = freezed,Object? assignedTo = freezed,}) {
+  return _then(_LeadRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String?,assignedTo: freezed == assignedTo ? _self.assignedTo : assignedTo // ignore: cast_nullable_to_non_nullable
+as LeadAssigneeRef?,
+  ));
+}
+
+/// Create a copy of LeadRef
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LeadAssigneeRefCopyWith<$Res>? get assignedTo {
+    if (_self.assignedTo == null) {
+    return null;
+  }
+
+  return $LeadAssigneeRefCopyWith<$Res>(_self.assignedTo!, (value) {
+    return _then(_self.copyWith(assignedTo: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$LeadAssigneeRef {
-  String? get firstName => throw _privateConstructorUsedError;
-  String? get lastName => throw _privateConstructorUsedError;
+
+ String? get firstName; String? get lastName;
+/// Create a copy of LeadAssigneeRef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LeadAssigneeRefCopyWith<LeadAssigneeRef> get copyWith => _$LeadAssigneeRefCopyWithImpl<LeadAssigneeRef>(this as LeadAssigneeRef, _$identity);
 
   /// Serializes this LeadAssigneeRef to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of LeadAssigneeRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $LeadAssigneeRefCopyWith<LeadAssigneeRef> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LeadAssigneeRef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LeadAssigneeRef&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as LeadAssigneeRef;
+  return Object.hash(runtimeType,_this.firstName,_this.lastName);
+}
+
+@override
+String toString() {
+  final _this = this as LeadAssigneeRef;
+  return 'LeadAssigneeRef(firstName: ${_this.firstName}, lastName: ${_this.lastName})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LeadAssigneeRefCopyWith<$Res> {
-  factory $LeadAssigneeRefCopyWith(
-    LeadAssigneeRef value,
-    $Res Function(LeadAssigneeRef) then,
-  ) = _$LeadAssigneeRefCopyWithImpl<$Res, LeadAssigneeRef>;
-  @useResult
-  $Res call({String? firstName, String? lastName});
-}
+abstract mixin class $LeadAssigneeRefCopyWith<$Res>  {
+  factory $LeadAssigneeRefCopyWith(LeadAssigneeRef value, $Res Function(LeadAssigneeRef) _then) = _$LeadAssigneeRefCopyWithImpl;
+@useResult
+$Res call({
+ String? firstName, String? lastName
+});
 
+
+
+
+}
 /// @nodoc
-class _$LeadAssigneeRefCopyWithImpl<$Res, $Val extends LeadAssigneeRef>
+class _$LeadAssigneeRefCopyWithImpl<$Res>
     implements $LeadAssigneeRefCopyWith<$Res> {
-  _$LeadAssigneeRefCopyWithImpl(this._value, this._then);
+  _$LeadAssigneeRefCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final LeadAssigneeRef _self;
+  final $Res Function(LeadAssigneeRef) _then;
 
-  /// Create a copy of LeadAssigneeRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? firstName = freezed, Object? lastName = freezed}) {
-    return _then(
-      _value.copyWith(
-            firstName: freezed == firstName
-                ? _value.firstName
-                : firstName // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            lastName: freezed == lastName
-                ? _value.lastName
-                : lastName // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of LeadAssigneeRef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? firstName = freezed,Object? lastName = freezed,}) {
+  return _then(LeadAssigneeRef(
+firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$LeadAssigneeRefImplCopyWith<$Res>
-    implements $LeadAssigneeRefCopyWith<$Res> {
-  factory _$$LeadAssigneeRefImplCopyWith(
-    _$LeadAssigneeRefImpl value,
-    $Res Function(_$LeadAssigneeRefImpl) then,
-  ) = __$$LeadAssigneeRefImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String? firstName, String? lastName});
 }
 
-/// @nodoc
-class __$$LeadAssigneeRefImplCopyWithImpl<$Res>
-    extends _$LeadAssigneeRefCopyWithImpl<$Res, _$LeadAssigneeRefImpl>
-    implements _$$LeadAssigneeRefImplCopyWith<$Res> {
-  __$$LeadAssigneeRefImplCopyWithImpl(
-    _$LeadAssigneeRefImpl _value,
-    $Res Function(_$LeadAssigneeRefImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of LeadAssigneeRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? firstName = freezed, Object? lastName = freezed}) {
-    return _then(
-      _$LeadAssigneeRefImpl(
-        firstName: freezed == firstName
-            ? _value.firstName
-            : firstName // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        lastName: freezed == lastName
-            ? _value.lastName
-            : lastName // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [LeadAssigneeRef].
+extension LeadAssigneeRefPatterns on LeadAssigneeRef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LeadAssigneeRef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LeadAssigneeRef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LeadAssigneeRef value)  $default,){
+final _that = this;
+switch (_that) {
+case _LeadAssigneeRef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LeadAssigneeRef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LeadAssigneeRef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? firstName,  String? lastName)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LeadAssigneeRef() when $default != null:
+return $default(_that.firstName,_that.lastName);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? firstName,  String? lastName)  $default,) {final _that = this;
+switch (_that) {
+case _LeadAssigneeRef():
+return $default(_that.firstName,_that.lastName);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? firstName,  String? lastName)?  $default,) {final _that = this;
+switch (_that) {
+case _LeadAssigneeRef() when $default != null:
+return $default(_that.firstName,_that.lastName);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$LeadAssigneeRefImpl implements _LeadAssigneeRef {
-  const _$LeadAssigneeRefImpl({this.firstName, this.lastName});
 
-  factory _$LeadAssigneeRefImpl.fromJson(Map<String, dynamic> json) =>
-      _$$LeadAssigneeRefImplFromJson(json);
+class _LeadAssigneeRef implements LeadAssigneeRef {
+  const _LeadAssigneeRef({this.firstName, this.lastName});
+  factory _LeadAssigneeRef.fromJson(Map<String, dynamic> json) => _$LeadAssigneeRefFromJson(json);
 
-  @override
-  final String? firstName;
-  @override
-  final String? lastName;
+@override final  String? firstName;
+@override final  String? lastName;
 
-  @override
-  String toString() {
+/// Create a copy of LeadAssigneeRef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LeadAssigneeRefCopyWith<_LeadAssigneeRef> get copyWith => __$LeadAssigneeRefCopyWithImpl<_LeadAssigneeRef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LeadAssigneeRefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LeadAssigneeRef&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,firstName,lastName);
+}
+
+@override
+String toString() {
     return 'LeadAssigneeRef(firstName: $firstName, lastName: $lastName)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LeadAssigneeRefImpl &&
-            (identical(other.firstName, firstName) ||
-                other.firstName == firstName) &&
-            (identical(other.lastName, lastName) ||
-                other.lastName == lastName));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, firstName, lastName);
-
-  /// Create a copy of LeadAssigneeRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LeadAssigneeRefImplCopyWith<_$LeadAssigneeRefImpl> get copyWith =>
-      __$$LeadAssigneeRefImplCopyWithImpl<_$LeadAssigneeRefImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$LeadAssigneeRefImplToJson(this);
-  }
 }
 
-abstract class _LeadAssigneeRef implements LeadAssigneeRef {
-  const factory _LeadAssigneeRef({
-    final String? firstName,
-    final String? lastName,
-  }) = _$LeadAssigneeRefImpl;
 
-  factory _LeadAssigneeRef.fromJson(Map<String, dynamic> json) =
-      _$LeadAssigneeRefImpl.fromJson;
-
-  @override
-  String? get firstName;
-  @override
-  String? get lastName;
-
-  /// Create a copy of LeadAssigneeRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$LeadAssigneeRefImplCopyWith<_$LeadAssigneeRefImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$LeadAssigneeRefCopyWith<$Res> implements $LeadAssigneeRefCopyWith<$Res> {
+  factory _$LeadAssigneeRefCopyWith(_LeadAssigneeRef value, $Res Function(_LeadAssigneeRef) _then) = __$LeadAssigneeRefCopyWithImpl;
+@override @useResult
+$Res call({
+ String? firstName, String? lastName
+});
+
+
+
+
+}
+/// @nodoc
+class __$LeadAssigneeRefCopyWithImpl<$Res>
+    implements _$LeadAssigneeRefCopyWith<$Res> {
+  __$LeadAssigneeRefCopyWithImpl(this._self, this._then);
+
+  final _LeadAssigneeRef _self;
+  final $Res Function(_LeadAssigneeRef) _then;
+
+/// Create a copy of LeadAssigneeRef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? firstName = freezed,Object? lastName = freezed,}) {
+  return _then(_LeadAssigneeRef(
+firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on

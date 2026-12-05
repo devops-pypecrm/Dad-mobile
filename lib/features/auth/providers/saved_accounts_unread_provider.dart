@@ -16,7 +16,7 @@ part 'saved_accounts_unread_provider.g.dart';
 /// inactive accounts isn't possible without a backend change (see
 /// `SessionController`'s multi-account doc comments).
 @riverpod
-Future<Map<String, int>> savedAccountsUnreadCounts(FutureProviderRef<Map<String, int>> ref) async {
+Future<Map<String, int>> savedAccountsUnreadCounts(Ref ref) async {
   final accounts = await ref.watch(savedAccountsProvider.future);
   final entries = await Future.wait(accounts.map((account) async {
     final token = account.token;

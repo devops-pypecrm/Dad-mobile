@@ -7,7 +7,7 @@ part 'lead_notes_controller.g.dart';
 
 @riverpod
 Future<List<Interaction>> leadInteractions(
-  AutoDisposeFutureProviderRef<List<Interaction>> ref,
+  Ref ref,
   String leadId,
 ) {
   final repository = ref.watch(leadsRepositoryProvider);

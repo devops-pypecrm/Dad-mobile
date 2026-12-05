@@ -6,7 +6,7 @@ import '../domain/lead.dart';
 part 'lead_detail_provider.g.dart';
 
 @riverpod
-Future<Lead> leadDetail(AutoDisposeFutureProviderRef<Lead> ref, String id) {
+Future<Lead> leadDetail(Ref ref, String id) {
   final repository = ref.watch(leadsRepositoryProvider);
   return repository.getLeadById(id);
 }

@@ -10,7 +10,7 @@ part 'checkin.g.dart';
 /// Note the real mount path has no hyphen — `/api/checkins`, not
 /// `/api/check-ins` (a stale doc used the hyphenated form).
 @freezed
-class CheckIn with _$CheckIn {
+abstract class CheckIn with _$CheckIn {
   const factory CheckIn({
     required String id,
     required String type,

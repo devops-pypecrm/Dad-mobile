@@ -6,22 +6,43 @@ part of 'call_stats_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$callStatsHash() => r'f1e0a98ebf785a65898ca139a8f1d423d86946f9';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [callStats].
 @ProviderFor(callStats)
-final callStatsProvider = AutoDisposeFutureProvider<CallStats>.internal(
-  callStats,
-  name: r'callStatsProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$callStatsHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final callStatsProvider = CallStatsProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef CallStatsRef = AutoDisposeFutureProviderRef<CallStats>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class CallStatsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<CallStats>,
+          CallStats,
+          FutureOr<CallStats>
+        >
+    with $FutureModifier<CallStats>, $FutureProvider<CallStats> {
+  CallStatsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'callStatsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$callStatsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<CallStats> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<CallStats> create(Ref ref) {
+    return callStats(ref);
+  }
+}
+
+String _$callStatsHash() => r'9175361061522f001283edd41ab6feeef8618851';

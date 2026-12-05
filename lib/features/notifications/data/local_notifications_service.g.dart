@@ -6,24 +6,53 @@ part of 'local_notifications_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$localNotificationsServiceHash() =>
-    r'f2d36343e20a507b57c395102fd0810dc045c8d2';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [localNotificationsService].
 @ProviderFor(localNotificationsService)
-final localNotificationsServiceProvider =
-    Provider<LocalNotificationsService>.internal(
-      localNotificationsService,
-      name: r'localNotificationsServiceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$localNotificationsServiceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final localNotificationsServiceProvider = LocalNotificationsServiceProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef LocalNotificationsServiceRef = ProviderRef<LocalNotificationsService>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class LocalNotificationsServiceProvider
+    extends
+        $FunctionalProvider<
+          LocalNotificationsService,
+          LocalNotificationsService,
+          LocalNotificationsService
+        >
+    with $Provider<LocalNotificationsService> {
+  LocalNotificationsServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'localNotificationsServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$localNotificationsServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<LocalNotificationsService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  LocalNotificationsService create(Ref ref) {
+    return localNotificationsService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LocalNotificationsService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LocalNotificationsService>(value),
+    );
+  }
+}
+
+String _$localNotificationsServiceHash() =>
+    r'803dc073d37bfc7fbc6590e9d0899eaa04781431';

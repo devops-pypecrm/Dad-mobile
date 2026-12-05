@@ -9,7 +9,7 @@ part 'daily_achievement.g.dart';
 /// `achievementPercent`/`daysRemaining`/`amountRemaining` are all computed
 /// server-side, never recalculated client-side.
 @freezed
-class DailyAchievement with _$DailyAchievement {
+abstract class DailyAchievement with _$DailyAchievement {
   const factory DailyAchievement({
     @Default(false) bool hasTarget,
     @Default(false) bool showNotification,
@@ -20,7 +20,7 @@ class DailyAchievement with _$DailyAchievement {
 }
 
 @freezed
-class DailyTargetSummary with _$DailyTargetSummary {
+abstract class DailyTargetSummary with _$DailyTargetSummary {
   const factory DailyTargetSummary({
     @JsonKey(name: '_id') String? id,
     required double targetValue,

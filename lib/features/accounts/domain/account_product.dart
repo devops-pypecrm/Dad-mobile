@@ -9,7 +9,7 @@ part 'account_product.g.dart';
 /// (Dad-backend/prisma/schema.prisma). Reuses [Product] from the Leads
 /// feature since it's the identical nested Prisma relation shape.
 @freezed
-class AccountProductItem with _$AccountProductItem {
+abstract class AccountProductItem with _$AccountProductItem {
   const factory AccountProductItem({
     required String id,
     required int quantity,

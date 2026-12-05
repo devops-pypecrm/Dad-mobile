@@ -11,7 +11,7 @@ part 'opportunities_page.g.dart';
 /// different pagination field names than both Leads (`pages`/`total`) and
 /// Accounts (`pages`/`total`); Opportunities alone uses `totalPages`/`totalOpportunities`.
 @freezed
-class OpportunitiesPage with _$OpportunitiesPage {
+abstract class OpportunitiesPage with _$OpportunitiesPage {
   const factory OpportunitiesPage({
     required List<Opportunity> opportunities,
     required int page,

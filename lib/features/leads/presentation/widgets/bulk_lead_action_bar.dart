@@ -56,7 +56,7 @@ class BulkLeadActionBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final role = ref.watch(sessionControllerProvider).valueOrNull?.role;
+    final role = ref.watch(sessionControllerProvider).value?.role;
     final canManage = isOrgAdminRole(role) || isManagerRole(role);
     final isLoading = ref.watch(bulkLeadActionsControllerProvider).isLoading;
 

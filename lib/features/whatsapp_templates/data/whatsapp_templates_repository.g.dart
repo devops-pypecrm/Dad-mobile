@@ -6,25 +6,54 @@ part of 'whatsapp_templates_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$whatsAppTemplatesRepositoryHash() =>
-    r'd1e5d1a1b1c1e5d1a1b1c1e5d1a1b1c1e5d1a1b1';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [whatsAppTemplatesRepository].
 @ProviderFor(whatsAppTemplatesRepository)
 final whatsAppTemplatesRepositoryProvider =
-    Provider<WhatsAppTemplatesRepository>.internal(
-      whatsAppTemplatesRepository,
-      name: r'whatsAppTemplatesRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$whatsAppTemplatesRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+    WhatsAppTemplatesRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef WhatsAppTemplatesRepositoryRef =
-    ProviderRef<WhatsAppTemplatesRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class WhatsAppTemplatesRepositoryProvider
+    extends
+        $FunctionalProvider<
+          WhatsAppTemplatesRepository,
+          WhatsAppTemplatesRepository,
+          WhatsAppTemplatesRepository
+        >
+    with $Provider<WhatsAppTemplatesRepository> {
+  WhatsAppTemplatesRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'whatsAppTemplatesRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$whatsAppTemplatesRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<WhatsAppTemplatesRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  WhatsAppTemplatesRepository create(Ref ref) {
+    return whatsAppTemplatesRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(WhatsAppTemplatesRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<WhatsAppTemplatesRepository>(value),
+    );
+  }
+}
+
+String _$whatsAppTemplatesRepositoryHash() =>
+    r'5196b84a6a5b74035d488cacd914c033b7b76f18';

@@ -31,7 +31,7 @@ const _statsSampleLimit = 200;
 /// (`ProductsListProvider`) — that one loads 20 at a time and would give
 /// wildly wrong totals if used for this instead.
 @riverpod
-Future<ProductsStats> productsStats(AutoDisposeFutureProviderRef<ProductsStats> ref) async {
+Future<ProductsStats> productsStats(Ref ref) async {
   final repository = ref.watch(productsRepositoryProvider);
   final page = await repository.getProducts(page: 1, limit: _statsSampleLimit);
   return ProductsStats(

@@ -11,7 +11,7 @@ part 'whatsapp_template.g.dart';
 /// model) — this one never touches Meta at all, it's just prefilled text
 /// for a `wa.me` deep link into the user's own WhatsApp app.
 @freezed
-class WhatsAppTemplate with _$WhatsAppTemplate {
+abstract class WhatsAppTemplate with _$WhatsAppTemplate {
   const factory WhatsAppTemplate({
     required String id,
     required String title,

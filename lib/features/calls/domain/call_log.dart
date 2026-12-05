@@ -14,7 +14,7 @@ part 'call_log.g.dart';
 /// displays are modeled — `hardwareDuration`/`callerId` exist on the
 /// response but aren't shown anywhere on that page either.
 @freezed
-class CallLog with _$CallLog {
+abstract class CallLog with _$CallLog {
   const CallLog._();
 
   const factory CallLog({

@@ -8,7 +8,7 @@ part 'opportunity_timeline_provider.g.dart';
 /// Backs the "Timeline & Files" tab on the Opportunity detail screen.
 @riverpod
 Future<List<OpportunityTimelineItem>> opportunityTimeline(
-  AutoDisposeFutureProviderRef<List<OpportunityTimelineItem>> ref,
+  Ref ref,
   String opportunityId,
 ) {
   return ref.watch(opportunitiesRepositoryProvider).getTimeline(opportunityId);

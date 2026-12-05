@@ -113,8 +113,8 @@ class _CallReportScreenState extends ConsumerState<CallReportScreen> {
   }
 
   Future<void> _export(DailyReport report) async {
-    final session = ref.read(sessionControllerProvider).valueOrNull;
-    final branches = ref.read(dashboardBranchesProvider).valueOrNull ?? const [];
+    final session = ref.read(sessionControllerProvider).value;
+    final branches = ref.read(dashboardBranchesProvider).value ?? const [];
     String? branchLabel;
     if (_branchId != null) {
       for (final b in branches) {
@@ -146,7 +146,7 @@ class _CallReportScreenState extends ConsumerState<CallReportScreen> {
     final reportAsync = ref.watch(
       dailyCallReportProvider(startDate: startDate, endDate: endDate, branchId: _branchId),
     );
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
+    final session = ref.watch(sessionControllerProvider).value;
     final isAdmin = isAdminRole(session?.role);
     final branchesAsync = isAdmin ? ref.watch(dashboardBranchesProvider) : null;
 
@@ -186,10 +186,10 @@ class _CallReportScreenState extends ConsumerState<CallReportScreen> {
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
               ),
             ],
-            if (isAdmin && (branchesAsync?.valueOrNull?.isNotEmpty ?? false)) ...[
+            if (isAdmin && (branchesAsync?.value?.isNotEmpty ?? false)) ...[
               const SizedBox(height: 8),
               _BranchDropdown(
-                branches: branchesAsync!.valueOrNull!,
+                branches: branchesAsync!.value!,
                 selected: _branchId,
                 onSelected: (v) => setState(() => _branchId = v),
               ),

@@ -29,7 +29,7 @@ class MyDay extends _$MyDay {
   }
 
   Future<void> markDone(String id) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     // Optimistic update so the checkbox responds instantly.

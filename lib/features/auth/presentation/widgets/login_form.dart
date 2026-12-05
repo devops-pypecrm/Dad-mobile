@@ -106,7 +106,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
     final loginError = sessionState.hasError && !isLoading
         ? (sessionState.error is ApiException
             ? (sessionState.error as ApiException).message
-            : 'Something went wrong. Please try again.')
+            : 'Login failed (${sessionState.error.runtimeType}): ${sessionState.error}')
         : null;
 
     return Form(

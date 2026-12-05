@@ -9,7 +9,7 @@ part 'user_performance.g.dart';
 /// `userId` returns the caller's visible subordinates automatically —
 /// the mobile client never filters this list itself.
 @freezed
-class PerformanceEntry with _$PerformanceEntry {
+abstract class PerformanceEntry with _$PerformanceEntry {
   const factory PerformanceEntry({
     required PerformanceUserRef user,
     required PerformanceMetrics metrics,
@@ -19,7 +19,7 @@ class PerformanceEntry with _$PerformanceEntry {
 }
 
 @freezed
-class PerformanceUserRef with _$PerformanceUserRef {
+abstract class PerformanceUserRef with _$PerformanceUserRef {
   const factory PerformanceUserRef({
     required String id,
     required String name,
@@ -31,7 +31,7 @@ class PerformanceUserRef with _$PerformanceUserRef {
 }
 
 @freezed
-class PerformanceMetrics with _$PerformanceMetrics {
+abstract class PerformanceMetrics with _$PerformanceMetrics {
   const factory PerformanceMetrics({
     @Default(0) int leadsAssigned,
     @Default(0) int leadsConverted,

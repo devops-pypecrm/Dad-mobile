@@ -6,195 +6,128 @@ part of 'lead_convert_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$leadConvertControllerHash() =>
-    r'a968fe15d52eb3ec42b40f388d6c3807077dafeb';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-abstract class _$LeadConvertController
-    extends BuildlessAutoDisposeAsyncNotifier<void> {
-  late final String leadId;
-
-  FutureOr<void> build(String leadId);
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// "Move to Pipeline" — wraps `LeadsRepository.convertLead`. The actual
 /// account/contact/opportunity creation is a server-side transaction (see
 /// that method's doc comment); this controller just tracks loading/error
 /// state around the call and returns the new opportunity id on success so
 /// the UI can navigate there.
-///
-/// Copied from [LeadConvertController].
+
 @ProviderFor(LeadConvertController)
-const leadConvertControllerProvider = LeadConvertControllerFamily();
+final leadConvertControllerProvider = LeadConvertControllerFamily._();
 
 /// "Move to Pipeline" — wraps `LeadsRepository.convertLead`. The actual
 /// account/contact/opportunity creation is a server-side transaction (see
 /// that method's doc comment); this controller just tracks loading/error
 /// state around the call and returns the new opportunity id on success so
 /// the UI can navigate there.
-///
-/// Copied from [LeadConvertController].
-class LeadConvertControllerFamily extends Family<AsyncValue<void>> {
+final class LeadConvertControllerProvider
+    extends $AsyncNotifierProvider<LeadConvertController, void> {
   /// "Move to Pipeline" — wraps `LeadsRepository.convertLead`. The actual
   /// account/contact/opportunity creation is a server-side transaction (see
   /// that method's doc comment); this controller just tracks loading/error
   /// state around the call and returns the new opportunity id on success so
   /// the UI can navigate there.
-  ///
-  /// Copied from [LeadConvertController].
-  const LeadConvertControllerFamily();
+  LeadConvertControllerProvider._({
+    required LeadConvertControllerFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'leadConvertControllerProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// "Move to Pipeline" — wraps `LeadsRepository.convertLead`. The actual
-  /// account/contact/opportunity creation is a server-side transaction (see
-  /// that method's doc comment); this controller just tracks loading/error
-  /// state around the call and returns the new opportunity id on success so
-  /// the UI can navigate there.
-  ///
-  /// Copied from [LeadConvertController].
-  LeadConvertControllerProvider call(String leadId) {
-    return LeadConvertControllerProvider(leadId);
+  @override
+  String debugGetCreateSourceHash() => _$leadConvertControllerHash();
+
+  @override
+  String toString() {
+    return r'leadConvertControllerProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  LeadConvertControllerProvider getProviderOverride(
-    covariant LeadConvertControllerProvider provider,
-  ) {
-    return call(provider.leadId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'leadConvertControllerProvider';
-}
-
-/// "Move to Pipeline" — wraps `LeadsRepository.convertLead`. The actual
-/// account/contact/opportunity creation is a server-side transaction (see
-/// that method's doc comment); this controller just tracks loading/error
-/// state around the call and returns the new opportunity id on success so
-/// the UI can navigate there.
-///
-/// Copied from [LeadConvertController].
-class LeadConvertControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<LeadConvertController, void> {
-  /// "Move to Pipeline" — wraps `LeadsRepository.convertLead`. The actual
-  /// account/contact/opportunity creation is a server-side transaction (see
-  /// that method's doc comment); this controller just tracks loading/error
-  /// state around the call and returns the new opportunity id on success so
-  /// the UI can navigate there.
-  ///
-  /// Copied from [LeadConvertController].
-  LeadConvertControllerProvider(String leadId)
-    : this._internal(
-        () => LeadConvertController()..leadId = leadId,
-        from: leadConvertControllerProvider,
-        name: r'leadConvertControllerProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$leadConvertControllerHash,
-        dependencies: LeadConvertControllerFamily._dependencies,
-        allTransitiveDependencies:
-            LeadConvertControllerFamily._allTransitiveDependencies,
-        leadId: leadId,
-      );
-
-  LeadConvertControllerProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.leadId,
-  }) : super.internal();
-
-  final String leadId;
-
-  @override
-  FutureOr<void> runNotifierBuild(covariant LeadConvertController notifier) {
-    return notifier.build(leadId);
-  }
-
-  @override
-  Override overrideWith(LeadConvertController Function() create) {
-    return ProviderOverride(
-      origin: this,
-      override: LeadConvertControllerProvider._internal(
-        () => create()..leadId = leadId,
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        leadId: leadId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeAsyncNotifierProviderElement<LeadConvertController, void>
-  createElement() {
-    return _LeadConvertControllerProviderElement(this);
-  }
+  LeadConvertController create() => LeadConvertController();
 
   @override
   bool operator ==(Object other) {
-    return other is LeadConvertControllerProvider && other.leadId == leadId;
+    return other is LeadConvertControllerProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, leadId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin LeadConvertControllerRef on AutoDisposeAsyncNotifierProviderRef<void> {
-  /// The parameter `leadId` of this provider.
-  String get leadId;
-}
+String _$leadConvertControllerHash() =>
+    r'a968fe15d52eb3ec42b40f388d6c3807077dafeb';
 
-class _LeadConvertControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<LeadConvertController, void>
-    with LeadConvertControllerRef {
-  _LeadConvertControllerProviderElement(super.provider);
+/// "Move to Pipeline" — wraps `LeadsRepository.convertLead`. The actual
+/// account/contact/opportunity creation is a server-side transaction (see
+/// that method's doc comment); this controller just tracks loading/error
+/// state around the call and returns the new opportunity id on success so
+/// the UI can navigate there.
+
+final class LeadConvertControllerFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          LeadConvertController,
+          AsyncValue<void>,
+          void,
+          FutureOr<void>,
+          String
+        > {
+  LeadConvertControllerFamily._()
+    : super(
+        retry: null,
+        name: r'leadConvertControllerProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// "Move to Pipeline" — wraps `LeadsRepository.convertLead`. The actual
+  /// account/contact/opportunity creation is a server-side transaction (see
+  /// that method's doc comment); this controller just tracks loading/error
+  /// state around the call and returns the new opportunity id on success so
+  /// the UI can navigate there.
+
+  LeadConvertControllerProvider call(String leadId) =>
+      LeadConvertControllerProvider._(argument: leadId, from: this);
 
   @override
-  String get leadId => (origin as LeadConvertControllerProvider).leadId;
+  String toString() => r'leadConvertControllerProvider';
 }
 
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+/// "Move to Pipeline" — wraps `LeadsRepository.convertLead`. The actual
+/// account/contact/opportunity creation is a server-side transaction (see
+/// that method's doc comment); this controller just tracks loading/error
+/// state around the call and returns the new opportunity id on success so
+/// the UI can navigate there.
+
+abstract class _$LeadConvertController extends $AsyncNotifier<void> {
+  late final _$args = ref.$arg as String;
+  String get leadId => _$args;
+
+  FutureOr<void> build(String leadId);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<void>, void>,
+              AsyncValue<void>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}

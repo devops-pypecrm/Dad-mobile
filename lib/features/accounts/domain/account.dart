@@ -13,7 +13,7 @@ part 'account.g.dart';
 /// (Dad-backend/src/controllers/accountController.ts). `address` is a raw
 /// Json blob on the backend with no fixed shape — kept as a dynamic map.
 @freezed
-class Account with _$Account {
+abstract class Account with _$Account {
   const Account._();
 
   const factory Account({

@@ -226,7 +226,7 @@ class ReportsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final role =
-        ref.watch(sessionControllerProvider).valueOrNull?.role.toLowerCase() ??
+        ref.watch(sessionControllerProvider).value?.role.toLowerCase() ??
         '';
     final isManagerRole = _managerRoles.any(role.contains);
 
@@ -238,7 +238,7 @@ class ReportsScreen extends ConsumerWidget {
     // only needs to actually ask and see whether more than just "me" comes
     // back, rather than gating the whole Team tab on role name up front.
     final teamAsync = ref.watch(teamPerformanceProvider);
-    final hasVisibleTeam = (teamAsync.valueOrNull?.length ?? 0) > 1;
+    final hasVisibleTeam = (teamAsync.value?.length ?? 0) > 1;
     final showTeamTab = isManagerRole || hasVisibleTeam;
 
     return DefaultTabController(
@@ -398,12 +398,12 @@ class _MyPerformanceTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final myUserId = ref.watch(sessionControllerProvider).valueOrNull?.id;
+    final myUserId = ref.watch(sessionControllerProvider).value?.id;
     final performanceAsync = ref.watch(myPerformanceProvider);
     final funnelAsync = ref.watch(myLeadsFunnelProvider);
     final salesBookAsync = ref.watch(reportsSalesBookProvider);
     final dateRangeLabel = ref.watch(reportsDateRangeProvider).label;
-    final role = ref.watch(sessionControllerProvider).valueOrNull?.role;
+    final role = ref.watch(sessionControllerProvider).value?.role;
     final canSeeAuditLogs = _managerRoles.any((r) => (role ?? '').toLowerCase().contains(r));
 
     return RefreshIndicator(

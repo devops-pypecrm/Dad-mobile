@@ -226,7 +226,7 @@ class _LeadProductsEditorState extends ConsumerState<_LeadProductsEditor> {
     final saving = ref
         .watch(leadProductsControllerProvider(widget.leadId))
         .isLoading;
-    final canQuickAddProduct = isOrgAdminRole(ref.watch(sessionControllerProvider).valueOrNull?.role);
+    final canQuickAddProduct = isOrgAdminRole(ref.watch(sessionControllerProvider).value?.role);
 
     return DraggableScrollableSheet(
       initialChildSize: 0.92,

@@ -15,7 +15,7 @@ part 'dio_provider.g.dart';
 /// The single Dio instance for the whole app. UI/providers must never call
 /// Dio directly — go through a Repository (see .claude/skills/architecture.md).
 @Riverpod(keepAlive: true)
-Dio dio(ProviderRef<Dio> ref) {
+Dio dio(Ref ref) {
   final storage = ref.watch(secureStorageServiceProvider);
   final dio = Dio(
     BaseOptions(
@@ -98,12 +98,16 @@ class _AuthInterceptor extends Interceptor {
   _AuthInterceptor(this._storage, this._ref);
 
   final SecureStorageService _storage;
-  final ProviderRef<Dio> _ref;
+  final Ref _ref;
 
   @override
   Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
-    final token = await _storage.readToken();
-    if (token != null) {
+    String? token;
+    try {
+      token = await _storage.readToken();
+    } catch (_) {}
+    token ??= _ref.read(sessionControllerProvider).value?.token;
+    if (token != null && token.isNotEmpty) {
       options.headers['Authorization'] = 'Bearer $token';
     }
     handler.next(options);
@@ -111,9 +115,23 @@ class _AuthInterceptor extends Interceptor {
 
   @override
   Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
-    final isLoginRequest = err.requestOptions.path.contains('/auth/login');
-    if (err.response?.statusCode == 401 && !isLoginRequest) {
-      await _ref.read(sessionControllerProvider.notifier).forceLogout();
+    final path = err.requestOptions.path;
+    final isAuthBootstrap = path.contains('/auth/login');
+    if (err.response?.statusCode == 401 && !isAuthBootstrap) {
+      // Only force-logout if the 401 actually belongs to the currently active
+      // session's token — prevents an in-flight pre-login or stale background
+      // request from wiping a brand-new login and bouncing back to /login.
+      String? activeToken;
+      try {
+        activeToken = await _storage.readToken();
+      } catch (_) {}
+      activeToken ??= _ref.read(sessionControllerProvider).value?.token;
+
+      final sentHeader = err.requestOptions.headers['Authorization'] as String?;
+      final matchesActive = activeToken != null && sentHeader == 'Bearer $activeToken';
+      if (matchesActive) {
+        await _ref.read(sessionControllerProvider.notifier).forceLogout();
+      }
     }
     handler.next(err);
   }

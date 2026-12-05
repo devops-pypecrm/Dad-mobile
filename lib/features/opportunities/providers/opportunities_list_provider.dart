@@ -17,7 +17,7 @@ part 'opportunities_list_provider.freezed.dart';
 enum OpportunitiesScope { team, mine }
 
 @freezed
-class OpportunitiesListState with _$OpportunitiesListState {
+abstract class OpportunitiesListState with _$OpportunitiesListState {
   const factory OpportunitiesListState({
     @Default(<Opportunity>[]) List<Opportunity> opportunities,
     @Default(1) int page,
@@ -73,7 +73,7 @@ class OpportunitiesList extends _$OpportunitiesList {
 
   String? _resolveOwnerId(String? ownerId, OpportunitiesScope scope) {
     if (scope == OpportunitiesScope.mine) {
-      return ref.read(sessionControllerProvider).valueOrNull?.id;
+      return ref.read(sessionControllerProvider).value?.id;
     }
     return ownerId;
   }
@@ -110,7 +110,7 @@ class OpportunitiesList extends _$OpportunitiesList {
   }
 
   Future<void> loadMore() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || current.isLoadingMore || !current.hasMore) return;
 
     state = AsyncValue.data(current.copyWith(isLoadingMore: true));
@@ -150,9 +150,9 @@ class OpportunitiesList extends _$OpportunitiesList {
     DateTime? endDate,
     OpportunitiesScope? scope,
   }) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     final resolvedScope = scope ?? current?.scope ?? OpportunitiesScope.team;
-    // `.copyWithPrevious` keeps `state.valueOrNull` returning the *old* list
+    // `.copyWithPrevious` keeps `state.value` returning the *old* list
     // while this fetch is in flight (and if it fails) instead of wiping to a
     // bare loading/error with nothing to show — same fix as
     // `LeadsList.applyFilters`.
@@ -190,7 +190,7 @@ class OpportunitiesList extends _$OpportunitiesList {
   }
 
   Future<void> refresh() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     state = await AsyncValue.guard(() async {
       final repository = ref.read(opportunitiesRepositoryProvider);
       final result = await repository.getOpportunities(

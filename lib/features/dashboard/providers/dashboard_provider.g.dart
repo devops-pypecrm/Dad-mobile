@@ -6,7 +6,17 @@ part of 'dashboard_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$dashboardBranchesHash() => r'697531f00b6f7ac2a33630c4a2f406271993c170';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Branch list for the filter dropdown. Mirrors `Dashboard.tsx`'s
+/// `fetchBranches`: admins/super_admins get the full org branch list
+/// (`GET /api/branches`); everyone else gets only the branches they
+/// manage (`GET /api/users/my-team`'s `managedBranches`, which may be
+/// empty). An empty result means the dropdown itself should be hidden,
+/// same as the web app's `branches.length > 0` gate.
+
+@ProviderFor(dashboardBranches)
+final dashboardBranchesProvider = DashboardBranchesProvider._();
 
 /// Branch list for the filter dropdown. Mirrors `Dashboard.tsx`'s
 /// `fetchBranches`: admins/super_admins get the full org branch list
@@ -14,118 +24,258 @@ String _$dashboardBranchesHash() => r'697531f00b6f7ac2a33630c4a2f406271993c170';
 /// manage (`GET /api/users/my-team`'s `managedBranches`, which may be
 /// empty). An empty result means the dropdown itself should be hidden,
 /// same as the web app's `branches.length > 0` gate.
-///
-/// Copied from [dashboardBranches].
-@ProviderFor(dashboardBranches)
-final dashboardBranchesProvider =
-    AutoDisposeFutureProvider<List<Branch>>.internal(
-      dashboardBranches,
-      name: r'dashboardBranchesProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$dashboardBranchesHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DashboardBranchesRef = AutoDisposeFutureProviderRef<List<Branch>>;
-String _$dashboardSummaryHash() => r'34e4298a83f0e1553903f0e68e388dc9f944fcd8';
+final class DashboardBranchesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Branch>>,
+          List<Branch>,
+          FutureOr<List<Branch>>
+        >
+    with $FutureModifier<List<Branch>>, $FutureProvider<List<Branch>> {
+  /// Branch list for the filter dropdown. Mirrors `Dashboard.tsx`'s
+  /// `fetchBranches`: admins/super_admins get the full org branch list
+  /// (`GET /api/branches`); everyone else gets only the branches they
+  /// manage (`GET /api/users/my-team`'s `managedBranches`, which may be
+  /// empty). An empty result means the dropdown itself should be hidden,
+  /// same as the web app's `branches.length > 0` gate.
+  DashboardBranchesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dashboardBranchesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-/// See also [dashboardSummary].
+  @override
+  String debugGetCreateSourceHash() => _$dashboardBranchesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<Branch>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<Branch>> create(Ref ref) {
+    return dashboardBranches(ref);
+  }
+}
+
+String _$dashboardBranchesHash() => r'c34b52bcb963db59022eadcde27e028f1c03beab';
+
 @ProviderFor(dashboardSummary)
-final dashboardSummaryProvider =
-    AutoDisposeFutureProvider<DashboardSummary>.internal(
-      dashboardSummary,
-      name: r'dashboardSummaryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$dashboardSummaryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final dashboardSummaryProvider = DashboardSummaryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DashboardSummaryRef = AutoDisposeFutureProviderRef<DashboardSummary>;
-String _$dashboardForecastHash() => r'883d744f08b87df5464300181593d2da93f66597';
+final class DashboardSummaryProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<DashboardSummary>,
+          DashboardSummary,
+          FutureOr<DashboardSummary>
+        >
+    with $FutureModifier<DashboardSummary>, $FutureProvider<DashboardSummary> {
+  DashboardSummaryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dashboardSummaryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-/// See also [dashboardForecast].
+  @override
+  String debugGetCreateSourceHash() => _$dashboardSummaryHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<DashboardSummary> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<DashboardSummary> create(Ref ref) {
+    return dashboardSummary(ref);
+  }
+}
+
+String _$dashboardSummaryHash() => r'd426ca46e10c7b1e3a43d49c4925f954191401cf';
+
 @ProviderFor(dashboardForecast)
-final dashboardForecastProvider =
-    AutoDisposeFutureProvider<SalesForecast>.internal(
-      dashboardForecast,
-      name: r'dashboardForecastProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$dashboardForecastHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final dashboardForecastProvider = DashboardForecastProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DashboardForecastRef = AutoDisposeFutureProviderRef<SalesForecast>;
-String _$dashboardLeadHealthHash() =>
-    r'93099dd1353aa46554e0a61bf853a8061ef5373b';
+final class DashboardForecastProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<SalesForecast>,
+          SalesForecast,
+          FutureOr<SalesForecast>
+        >
+    with $FutureModifier<SalesForecast>, $FutureProvider<SalesForecast> {
+  DashboardForecastProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dashboardForecastProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$dashboardForecastHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<SalesForecast> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<SalesForecast> create(Ref ref) {
+    return dashboardForecast(ref);
+  }
+}
+
+String _$dashboardForecastHash() => r'0490e2413d54c122e850d464d738f0f4dce3ad8d';
 
 /// Backs the "Unattended Leads"/"No Activity Leads" tiles — watching the
 /// same date-range/branch providers as [dashboardForecast] is what makes
 /// those tiles automatically respect the dashboard's existing filter, no
 /// separate plumbing needed.
-///
-/// Copied from [dashboardLeadHealth].
+
 @ProviderFor(dashboardLeadHealth)
-final dashboardLeadHealthProvider =
-    AutoDisposeFutureProvider<LeadHealth>.internal(
-      dashboardLeadHealth,
-      name: r'dashboardLeadHealthProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$dashboardLeadHealthHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final dashboardLeadHealthProvider = DashboardLeadHealthProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DashboardLeadHealthRef = AutoDisposeFutureProviderRef<LeadHealth>;
-String _$leadSourcesHash() => r'34777615148cc4af034a39687f24d97e7efe4097';
+/// Backs the "Unattended Leads"/"No Activity Leads" tiles — watching the
+/// same date-range/branch providers as [dashboardForecast] is what makes
+/// those tiles automatically respect the dashboard's existing filter, no
+/// separate plumbing needed.
 
-/// See also [leadSources].
+final class DashboardLeadHealthProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<LeadHealth>,
+          LeadHealth,
+          FutureOr<LeadHealth>
+        >
+    with $FutureModifier<LeadHealth>, $FutureProvider<LeadHealth> {
+  /// Backs the "Unattended Leads"/"No Activity Leads" tiles — watching the
+  /// same date-range/branch providers as [dashboardForecast] is what makes
+  /// those tiles automatically respect the dashboard's existing filter, no
+  /// separate plumbing needed.
+  DashboardLeadHealthProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dashboardLeadHealthProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$dashboardLeadHealthHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<LeadHealth> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<LeadHealth> create(Ref ref) {
+    return dashboardLeadHealth(ref);
+  }
+}
+
+String _$dashboardLeadHealthHash() =>
+    r'3e2e5208df631bb017eeb298dd19cd74c9581514';
+
 @ProviderFor(leadSources)
-final leadSourcesProvider =
-    AutoDisposeFutureProvider<List<LeadSourceStat>>.internal(
-      leadSources,
-      name: r'leadSourcesProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$leadSourcesHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final leadSourcesProvider = LeadSourcesProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef LeadSourcesRef = AutoDisposeFutureProviderRef<List<LeadSourceStat>>;
-String _$topPerformersHash() => r'ee1278f96322cc07e3b4da0cedcd41d3341f6732';
+final class LeadSourcesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<LeadSourceStat>>,
+          List<LeadSourceStat>,
+          FutureOr<List<LeadSourceStat>>
+        >
+    with
+        $FutureModifier<List<LeadSourceStat>>,
+        $FutureProvider<List<LeadSourceStat>> {
+  LeadSourcesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'leadSourcesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-/// See also [topPerformers].
+  @override
+  String debugGetCreateSourceHash() => _$leadSourcesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<LeadSourceStat>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<LeadSourceStat>> create(Ref ref) {
+    return leadSources(ref);
+  }
+}
+
+String _$leadSourcesHash() => r'ea4628d80b9ac357c9a22b023dfadc90492bb419';
+
 @ProviderFor(topPerformers)
-final topPerformersProvider =
-    AutoDisposeFutureProvider<List<TopPerformer>>.internal(
-      topPerformers,
-      name: r'topPerformersProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$topPerformersHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final topPerformersProvider = TopPerformersProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef TopPerformersRef = AutoDisposeFutureProviderRef<List<TopPerformer>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class TopPerformersProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<TopPerformer>>,
+          List<TopPerformer>,
+          FutureOr<List<TopPerformer>>
+        >
+    with
+        $FutureModifier<List<TopPerformer>>,
+        $FutureProvider<List<TopPerformer>> {
+  TopPerformersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'topPerformersProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$topPerformersHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<TopPerformer>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<TopPerformer>> create(Ref ref) {
+    return topPerformers(ref);
+  }
+}
+
+String _$topPerformersHash() => r'd185f2b17cbf7e8df781662b414b166401a08b5e';

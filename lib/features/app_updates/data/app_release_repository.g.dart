@@ -6,23 +6,53 @@ part of 'app_release_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$appReleaseRepositoryHash() =>
-    r'68faaf9f43282004012c08b7da334110ef0aa5e9';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [appReleaseRepository].
 @ProviderFor(appReleaseRepository)
-final appReleaseRepositoryProvider = Provider<AppReleaseRepository>.internal(
-  appReleaseRepository,
-  name: r'appReleaseRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$appReleaseRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final appReleaseRepositoryProvider = AppReleaseRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef AppReleaseRepositoryRef = ProviderRef<AppReleaseRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class AppReleaseRepositoryProvider
+    extends
+        $FunctionalProvider<
+          AppReleaseRepository,
+          AppReleaseRepository,
+          AppReleaseRepository
+        >
+    with $Provider<AppReleaseRepository> {
+  AppReleaseRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appReleaseRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appReleaseRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AppReleaseRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AppReleaseRepository create(Ref ref) {
+    return appReleaseRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AppReleaseRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AppReleaseRepository>(value),
+    );
+  }
+}
+
+String _$appReleaseRepositoryHash() =>
+    r'6a99c3b2ce24ede838602450974f96a35e0f0743';

@@ -9,7 +9,7 @@ import '../domain/followups_page.dart';
 part 'followups_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-FollowUpsRepository followUpsRepository(ProviderRef<FollowUpsRepository> ref) =>
+FollowUpsRepository followUpsRepository(Ref ref) =>
     FollowUpsRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/follow-ups` routes

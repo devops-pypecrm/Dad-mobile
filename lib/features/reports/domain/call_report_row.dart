@@ -10,7 +10,7 @@ part 'call_report_row.g.dart';
 /// admin/super_admin). Already sorted `totalCalls` descending by the
 /// backend.
 @freezed
-class CallReportRow with _$CallReportRow {
+abstract class CallReportRow with _$CallReportRow {
   const factory CallReportRow({
     required String userId,
     required String agentName,
@@ -31,7 +31,7 @@ class CallReportRow with _$CallReportRow {
 
 /// `GET /api/calls/reports/user-analytics` response shape.
 @freezed
-class CallReport with _$CallReport {
+abstract class CallReport with _$CallReport {
   const factory CallReport({
     @Default(<CallReportRow>[]) List<CallReportRow> reportData,
     @Default('today') String period,

@@ -45,7 +45,7 @@ class NotificationsController extends _$NotificationsController {
   /// used by the 30s poll and the FCM foreground hook.
   Future<void> refresh() async {
     final repository = ref.read(notificationsRepositoryProvider);
-    final current = state.valueOrNull;
+    final current = state.value;
     try {
       final page = await repository.getNotifications(
         page: current?.currentPage ?? 1,
@@ -84,7 +84,7 @@ class NotificationsController extends _$NotificationsController {
   /// Optimistically marks one row read locally, then persists — matches
   /// the web app's click-to-mark-read behavior (no navigation).
   Future<void> markAsRead(String id) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     var alreadyRead = true;
     for (final n in current.notifications) {
@@ -114,7 +114,7 @@ class NotificationsController extends _$NotificationsController {
   }
 
   Future<void> markAllAsRead() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     state = AsyncData(

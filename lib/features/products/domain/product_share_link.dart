@@ -9,7 +9,7 @@ part 'product_share_link.g.dart';
 /// view-tracked shareable link for a catalog product, same feature as
 /// Dad-frontend's product Share button/dropdown.
 @freezed
-class ProductShareLink with _$ProductShareLink {
+abstract class ProductShareLink with _$ProductShareLink {
   const factory ProductShareLink({
     String? url,
     String? slug,

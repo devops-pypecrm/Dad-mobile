@@ -11,7 +11,7 @@ import '../domain/pending_checkin.dart';
 part 'checkins_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-CheckInsRepository checkInsRepository(ProviderRef<CheckInsRepository> ref) =>
+CheckInsRepository checkInsRepository(Ref ref) =>
     CheckInsRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/checkins` (create/list) and

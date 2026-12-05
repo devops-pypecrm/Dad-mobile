@@ -17,7 +17,7 @@ part 'field_operations_provider.g.dart';
 /// only while a member's live status considers a check-in of ANY type —
 /// kept as-is so the two clients report the same numbers for the same data.
 @riverpod
-Future<FieldOperationsSnapshot> fieldOperationsSnapshot(AutoDisposeFutureProviderRef<FieldOperationsSnapshot> ref) async {
+Future<FieldOperationsSnapshot> fieldOperationsSnapshot(Ref ref) async {
   final checkIns = await ref.watch(checkInsFeedProvider.future);
   final users = await ref.watch(scopedUsersProvider.future);
 

@@ -8,7 +8,7 @@ part 'top_performer.g.dart';
 /// sorted by revenue desc and capped to 5 server-side — no client-side
 /// re-ranking needed.
 @freezed
-class TopPerformer with _$TopPerformer {
+abstract class TopPerformer with _$TopPerformer {
   const factory TopPerformer({
     required String id,
     required String name,

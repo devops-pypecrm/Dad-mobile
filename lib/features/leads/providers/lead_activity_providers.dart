@@ -12,7 +12,7 @@ part 'lead_activity_providers.g.dart';
 /// Backs the Lead Detail "Timeline" tab.
 @riverpod
 Future<List<LeadTimelineItem>> leadTimeline(
-  AutoDisposeFutureProviderRef<List<LeadTimelineItem>> ref,
+  Ref ref,
   String leadId,
 ) {
   return ref.watch(leadsRepositoryProvider).getLeadTimeline(leadId);
@@ -23,7 +23,7 @@ Future<List<LeadTimelineItem>> leadTimeline(
 /// switching between those two tabs doesn't refetch.
 @riverpod
 Future<List<LeadWhatsAppActivity>> leadWhatsAppActivity(
-  AutoDisposeFutureProviderRef<List<LeadWhatsAppActivity>> ref,
+  Ref ref,
   String leadId,
 ) {
   return ref.watch(leadsRepositoryProvider).getLeadWhatsAppActivity(leadId);
@@ -32,7 +32,7 @@ Future<List<LeadWhatsAppActivity>> leadWhatsAppActivity(
 /// Backs the Lead Detail "Call History" tab.
 @riverpod
 Future<List<LeadCallHistoryItem>> leadCallHistory(
-  AutoDisposeFutureProviderRef<List<LeadCallHistoryItem>> ref,
+  Ref ref,
   String leadId,
 ) {
   return ref.watch(leadsRepositoryProvider).getLeadCallHistory(leadId);
@@ -41,7 +41,7 @@ Future<List<LeadCallHistoryItem>> leadCallHistory(
 /// Backs the Lead Detail "Ownership History" tab.
 @riverpod
 Future<List<LeadOwnershipHistoryItem>> leadOwnershipHistory(
-  AutoDisposeFutureProviderRef<List<LeadOwnershipHistoryItem>> ref,
+  Ref ref,
   String leadId,
 ) {
   return ref.watch(leadsRepositoryProvider).getLeadOwnershipHistory(leadId);
@@ -50,7 +50,7 @@ Future<List<LeadOwnershipHistoryItem>> leadOwnershipHistory(
 /// Backs the Lead Detail "Re-Enquiry History" tab.
 @riverpod
 Future<LeadReEnquiryHistory> leadReEnquiryHistory(
-  AutoDisposeFutureProviderRef<LeadReEnquiryHistory> ref,
+  Ref ref,
   String leadId,
 ) {
   return ref.watch(leadsRepositoryProvider).getReEnquiryHistory(leadId);

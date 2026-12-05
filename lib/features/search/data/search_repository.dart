@@ -8,7 +8,7 @@ import '../domain/search_result.dart';
 part 'search_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-SearchRepository searchRepository(ProviderRef<SearchRepository> ref) =>
+SearchRepository searchRepository(Ref ref) =>
     SearchRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/search` routes

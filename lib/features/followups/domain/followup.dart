@@ -24,7 +24,7 @@ const kFollowUpStatuses = [kFollowUpNotStarted, kFollowUpInProgress, kFollowUpCo
 /// dashboard feature's `Branch` model — same `{id, name}` shape the backend
 /// sends for every entity's branch relation, no need for a duplicate type.
 @freezed
-class FollowUp with _$FollowUp {
+abstract class FollowUp with _$FollowUp {
   const FollowUp._();
 
   const factory FollowUp({

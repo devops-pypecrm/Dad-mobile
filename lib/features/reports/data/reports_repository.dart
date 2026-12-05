@@ -17,7 +17,7 @@ import '../domain/user_performance.dart';
 part 'reports_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-ReportsRepository reportsRepository(ProviderRef<ReportsRepository> ref) =>
+ReportsRepository reportsRepository(Ref ref) =>
     ReportsRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/reports` routes

@@ -18,7 +18,7 @@ class CheckInsFeedScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final feedAsync = ref.watch(checkInsFeedProvider);
-    final pendingCount = ref.watch(checkInSyncProvider).valueOrNull ?? 0;
+    final pendingCount = ref.watch(checkInSyncProvider).value ?? 0;
 
     return Scaffold(
       appBar: AppBar(title: const Text("Today's Check-Ins")),

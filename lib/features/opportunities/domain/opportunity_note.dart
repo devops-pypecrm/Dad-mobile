@@ -16,7 +16,7 @@ part 'opportunity_note.g.dart';
 /// not a guaranteed-complete history — flagging here rather than silently
 /// presenting it as one.
 @freezed
-class OpportunityNote with _$OpportunityNote {
+abstract class OpportunityNote with _$OpportunityNote {
   const factory OpportunityNote({
     required String id,
     String? opportunityId,
@@ -30,7 +30,7 @@ class OpportunityNote with _$OpportunityNote {
 }
 
 @freezed
-class OpportunityNoteAuthor with _$OpportunityNoteAuthor {
+abstract class OpportunityNoteAuthor with _$OpportunityNoteAuthor {
   const factory OpportunityNoteAuthor({String? firstName, String? lastName}) = _OpportunityNoteAuthor;
 
   factory OpportunityNoteAuthor.fromJson(Map<String, dynamic> json) => _$OpportunityNoteAuthorFromJson(json);

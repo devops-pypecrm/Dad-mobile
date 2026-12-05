@@ -10,7 +10,7 @@ import '../domain/user_session.dart';
 part 'auth_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-AuthRepository authRepository(ProviderRef<AuthRepository> ref) =>
+AuthRepository authRepository(Ref ref) =>
     AuthRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/auth` routes

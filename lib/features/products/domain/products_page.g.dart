@@ -6,8 +6,8 @@ part of 'products_page.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ProductsPageImpl _$$ProductsPageImplFromJson(Map<String, dynamic> json) =>
-    _$ProductsPageImpl(
+_ProductsPage _$ProductsPageFromJson(Map<String, dynamic> json) =>
+    _ProductsPage(
       products:
           (json['products'] as List<dynamic>?)
               ?.map((e) => Product.fromJson(e as Map<String, dynamic>))
@@ -18,7 +18,7 @@ _$ProductsPageImpl _$$ProductsPageImplFromJson(Map<String, dynamic> json) =>
       totalProducts: (json['totalProducts'] as num?)?.toInt() ?? 0,
     );
 
-Map<String, dynamic> _$$ProductsPageImplToJson(_$ProductsPageImpl instance) =>
+Map<String, dynamic> _$ProductsPageToJson(_ProductsPage instance) =>
     <String, dynamic>{
       'products': instance.products,
       'page': instance.page,

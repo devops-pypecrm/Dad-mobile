@@ -6,43 +6,9 @@ part of 'lead_re_enquiry_history.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$LeadReEnquiryEventImpl _$$LeadReEnquiryEventImplFromJson(
+_ReEnquiryFollowUpRef _$ReEnquiryFollowUpRefFromJson(
   Map<String, dynamic> json,
-) => _$LeadReEnquiryEventImpl(
-  eventIndex: (json['eventIndex'] as num?)?.toInt(),
-  date: DateTime.parse(json['date'] as String),
-  type: json['type'] as String? ?? 're_enquiry',
-  name: json['name'] as String?,
-  phone: json['phone'] as String?,
-  email: json['email'] as String?,
-  source: json['source'] as String?,
-  enquiryAbout: json['enquiryAbout'] as String?,
-  hasFullSnapshot: json['hasFullSnapshot'] as bool? ?? false,
-  alreadySplitLeadId: json['alreadySplitLeadId'] as String?,
-  followUp: json['followUp'] == null
-      ? null
-      : ReEnquiryFollowUpRef.fromJson(json['followUp'] as Map<String, dynamic>),
-);
-
-Map<String, dynamic> _$$LeadReEnquiryEventImplToJson(
-  _$LeadReEnquiryEventImpl instance,
-) => <String, dynamic>{
-  'eventIndex': instance.eventIndex,
-  'date': instance.date.toIso8601String(),
-  'type': instance.type,
-  'name': instance.name,
-  'phone': instance.phone,
-  'email': instance.email,
-  'source': instance.source,
-  'enquiryAbout': instance.enquiryAbout,
-  'hasFullSnapshot': instance.hasFullSnapshot,
-  'alreadySplitLeadId': instance.alreadySplitLeadId,
-  'followUp': instance.followUp,
-};
-
-_$ReEnquiryFollowUpRefImpl _$$ReEnquiryFollowUpRefImplFromJson(
-  Map<String, dynamic> json,
-) => _$ReEnquiryFollowUpRefImpl(
+) => _ReEnquiryFollowUpRef(
   id: json['id'] as String,
   subject: json['subject'] as String?,
   description: json['description'] as String?,
@@ -53,8 +19,8 @@ _$ReEnquiryFollowUpRefImpl _$$ReEnquiryFollowUpRefImplFromJson(
       : LeadAssignee.fromJson(json['assignedTo'] as Map<String, dynamic>),
 );
 
-Map<String, dynamic> _$$ReEnquiryFollowUpRefImplToJson(
-  _$ReEnquiryFollowUpRefImpl instance,
+Map<String, dynamic> _$ReEnquiryFollowUpRefToJson(
+  _ReEnquiryFollowUpRef instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'subject': instance.subject,
@@ -64,9 +30,43 @@ Map<String, dynamic> _$$ReEnquiryFollowUpRefImplToJson(
   'assignedTo': instance.assignedTo,
 };
 
-_$LeadReEnquiryHistoryImpl _$$LeadReEnquiryHistoryImplFromJson(
+_LeadReEnquiryEvent _$LeadReEnquiryEventFromJson(Map<String, dynamic> json) =>
+    _LeadReEnquiryEvent(
+      eventIndex: (json['eventIndex'] as num?)?.toInt(),
+      date: DateTime.parse(json['date'] as String),
+      type: json['type'] as String? ?? 're_enquiry',
+      name: json['name'] as String?,
+      phone: json['phone'] as String?,
+      email: json['email'] as String?,
+      source: json['source'] as String?,
+      enquiryAbout: json['enquiryAbout'] as String?,
+      hasFullSnapshot: json['hasFullSnapshot'] as bool? ?? false,
+      alreadySplitLeadId: json['alreadySplitLeadId'] as String?,
+      followUp: json['followUp'] == null
+          ? null
+          : ReEnquiryFollowUpRef.fromJson(
+              json['followUp'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$LeadReEnquiryEventToJson(_LeadReEnquiryEvent instance) =>
+    <String, dynamic>{
+      'eventIndex': instance.eventIndex,
+      'date': instance.date.toIso8601String(),
+      'type': instance.type,
+      'name': instance.name,
+      'phone': instance.phone,
+      'email': instance.email,
+      'source': instance.source,
+      'enquiryAbout': instance.enquiryAbout,
+      'hasFullSnapshot': instance.hasFullSnapshot,
+      'alreadySplitLeadId': instance.alreadySplitLeadId,
+      'followUp': instance.followUp,
+    };
+
+_LeadReEnquiryHistory _$LeadReEnquiryHistoryFromJson(
   Map<String, dynamic> json,
-) => _$LeadReEnquiryHistoryImpl(
+) => _LeadReEnquiryHistory(
   leadId: json['leadId'] as String,
   currentName: json['currentName'] as String,
   currentPhone: json['currentPhone'] as String,
@@ -79,8 +79,8 @@ _$LeadReEnquiryHistoryImpl _$$LeadReEnquiryHistoryImplFromJson(
       const [],
 );
 
-Map<String, dynamic> _$$LeadReEnquiryHistoryImplToJson(
-  _$LeadReEnquiryHistoryImpl instance,
+Map<String, dynamic> _$LeadReEnquiryHistoryToJson(
+  _LeadReEnquiryHistory instance,
 ) => <String, dynamic>{
   'leadId': instance.leadId,
   'currentName': instance.currentName,

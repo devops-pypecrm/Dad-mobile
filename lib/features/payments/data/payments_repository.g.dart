@@ -6,23 +6,53 @@ part of 'payments_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$paymentsRepositoryHash() =>
-    r'ec0e144a5f71de8262484f9a230c477790968464';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [paymentsRepository].
 @ProviderFor(paymentsRepository)
-final paymentsRepositoryProvider = Provider<PaymentsRepository>.internal(
-  paymentsRepository,
-  name: r'paymentsRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$paymentsRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final paymentsRepositoryProvider = PaymentsRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef PaymentsRepositoryRef = ProviderRef<PaymentsRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class PaymentsRepositoryProvider
+    extends
+        $FunctionalProvider<
+          PaymentsRepository,
+          PaymentsRepository,
+          PaymentsRepository
+        >
+    with $Provider<PaymentsRepository> {
+  PaymentsRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'paymentsRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$paymentsRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<PaymentsRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  PaymentsRepository create(Ref ref) {
+    return paymentsRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PaymentsRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PaymentsRepository>(value),
+    );
+  }
+}
+
+String _$paymentsRepositoryHash() =>
+    r'c9bfef09d5d9c9dd03d712d4c41ffe52e78e3f00';

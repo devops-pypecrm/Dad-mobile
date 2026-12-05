@@ -11,7 +11,7 @@ part 'call_settings.g.dart';
 /// `autoRecordInbound`/`autoRecordOutbound` default `false` for new orgs
 /// for consent-law reasons, a legal call for org admins, not this app).
 @freezed
-class CallSettings with _$CallSettings {
+abstract class CallSettings with _$CallSettings {
   const factory CallSettings({
     @Default(false) bool autoRecordOutbound,
     @Default(false) bool autoRecordInbound,

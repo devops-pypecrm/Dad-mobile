@@ -6,13 +6,13 @@ part of 'sales_forecast.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SalesForecastImpl _$$SalesForecastImplFromJson(Map<String, dynamic> json) =>
-    _$SalesForecastImpl(
+_SalesForecast _$SalesForecastFromJson(Map<String, dynamic> json) =>
+    _SalesForecast(
       weightedForecast: (json['weightedForecast'] as num?)?.toDouble() ?? 0,
       totalPipeline: (json['totalPipeline'] as num?)?.toDouble() ?? 0,
     );
 
-Map<String, dynamic> _$$SalesForecastImplToJson(_$SalesForecastImpl instance) =>
+Map<String, dynamic> _$SalesForecastToJson(_SalesForecast instance) =>
     <String, dynamic>{
       'weightedForecast': instance.weightedForecast,
       'totalPipeline': instance.totalPipeline,

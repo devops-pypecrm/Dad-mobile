@@ -19,7 +19,7 @@ part 'opportunity_refs.g.dart';
 /// rendering it from a list-endpoint payload would just show no products,
 /// not crash.
 @freezed
-class AccountRef with _$AccountRef {
+abstract class AccountRef with _$AccountRef {
   const factory AccountRef({
     String? id,
     required String name,
@@ -36,7 +36,7 @@ class AccountRef with _$AccountRef {
 /// (the catalog default) — confirmed against
 /// Dad-backend/prisma/schema.prisma's `AccountProduct` model.
 @freezed
-class AccountProductRef with _$AccountProductRef {
+abstract class AccountProductRef with _$AccountProductRef {
   const factory AccountProductRef({
     required String id,
     @Default(1) double quantity,
@@ -49,21 +49,21 @@ class AccountProductRef with _$AccountProductRef {
 }
 
 @freezed
-class ProductRef with _$ProductRef {
+abstract class ProductRef with _$ProductRef {
   const factory ProductRef({required String id, required String name, @Default(0) double basePrice}) = _ProductRef;
 
   factory ProductRef.fromJson(Map<String, dynamic> json) => _$ProductRefFromJson(json);
 }
 
 @freezed
-class OwnerRef with _$OwnerRef {
+abstract class OwnerRef with _$OwnerRef {
   const factory OwnerRef({String? id, String? firstName, String? lastName, String? email}) = _OwnerRef;
 
   factory OwnerRef.fromJson(Map<String, dynamic> json) => _$OwnerRefFromJson(json);
 }
 
 @freezed
-class ContactRef with _$ContactRef {
+abstract class ContactRef with _$ContactRef {
   const factory ContactRef({
     required String id,
     required String firstName,
@@ -80,7 +80,7 @@ class ContactRef with _$ContactRef {
 /// forwards onto the Lead itself — see `opportunityController.ts`'s
 /// `updateOpportunity`).
 @freezed
-class LeadRef with _$LeadRef {
+abstract class LeadRef with _$LeadRef {
   const factory LeadRef({
     required String id,
     String? firstName,
@@ -93,7 +93,7 @@ class LeadRef with _$LeadRef {
 }
 
 @freezed
-class LeadAssigneeRef with _$LeadAssigneeRef {
+abstract class LeadAssigneeRef with _$LeadAssigneeRef {
   const factory LeadAssigneeRef({String? firstName, String? lastName}) = _LeadAssigneeRef;
 
   factory LeadAssigneeRef.fromJson(Map<String, dynamic> json) => _$LeadAssigneeRefFromJson(json);

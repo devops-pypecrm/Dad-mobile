@@ -10,7 +10,7 @@ part 'branch.g.dart';
 /// either `GET /api/branches` or `GET /api/users/my-team`'s
 /// `managedBranches`, same as the web app.
 @freezed
-class Branch with _$Branch {
+abstract class Branch with _$Branch {
   const factory Branch({
     required String id,
     required String name,

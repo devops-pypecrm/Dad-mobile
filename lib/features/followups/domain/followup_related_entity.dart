@@ -10,7 +10,7 @@ part 'followup_related_entity.g.dart';
 /// entity type (Lead/Contact have `firstName`+`lastName`, Account/Opportunity
 /// have `name`), so every field here is optional.
 @freezed
-class FollowUpRelatedEntity with _$FollowUpRelatedEntity {
+abstract class FollowUpRelatedEntity with _$FollowUpRelatedEntity {
   const FollowUpRelatedEntity._();
 
   const factory FollowUpRelatedEntity({

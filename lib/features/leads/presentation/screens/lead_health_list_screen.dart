@@ -82,7 +82,7 @@ class _LeadHealthListScreenState extends ConsumerState<LeadHealthListScreen> {
     );
     final state = ref.watch(provider);
     final hasActiveFilters = _assignedTo != null || _source != null;
-    final total = state.valueOrNull?.total;
+    final total = state.value?.total;
 
     return Scaffold(
       appBar: AppBar(

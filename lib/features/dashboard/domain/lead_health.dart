@@ -15,7 +15,7 @@ part 'lead_health.g.dart';
 /// (admin/super_admin see the whole org, everyone else only their own/
 /// subordinates' leads) — nothing here recomputes that.
 @freezed
-class LeadHealth with _$LeadHealth {
+abstract class LeadHealth with _$LeadHealth {
   const factory LeadHealth({
     @Default(0) int unattendedLeads,
     @Default(0) int noActivityLeads,

@@ -13,7 +13,7 @@ part 'lead_whatsapp_activity.g.dart';
 /// `Dad-frontend/src/pages/leads/[id].tsx`'s own `isWhatsAppCall` classifier
 /// exactly (see that function for the substring rules this mirrors).
 @freezed
-class LeadWhatsAppActivity with _$LeadWhatsAppActivity {
+abstract class LeadWhatsAppActivity with _$LeadWhatsAppActivity {
   const factory LeadWhatsAppActivity({
     required String id,
     required String source,

@@ -6,7 +6,7 @@ part 'checkin_refs.g.dart';
 /// The `user` relation on a CheckIn — `{ firstName, lastName, branch: { name } }`
 /// (Dad-backend/src/controllers/checkInController.ts `getCheckIns` include).
 @freezed
-class CheckInUserRef with _$CheckInUserRef {
+abstract class CheckInUserRef with _$CheckInUserRef {
   const factory CheckInUserRef({
     String? firstName,
     String? lastName,
@@ -17,7 +17,7 @@ class CheckInUserRef with _$CheckInUserRef {
 }
 
 @freezed
-class CheckInBranchRef with _$CheckInBranchRef {
+abstract class CheckInBranchRef with _$CheckInBranchRef {
   const factory CheckInBranchRef({String? name}) = _CheckInBranchRef;
 
   factory CheckInBranchRef.fromJson(Map<String, dynamic> json) => _$CheckInBranchRefFromJson(json);
@@ -27,7 +27,7 @@ class CheckInBranchRef with _$CheckInBranchRef {
 /// (lead: firstName/lastName/company, contact: firstName/lastName,
 /// account: name) so every field here is optional.
 @freezed
-class CheckInEntityRef with _$CheckInEntityRef {
+abstract class CheckInEntityRef with _$CheckInEntityRef {
   const CheckInEntityRef._();
 
   const factory CheckInEntityRef({

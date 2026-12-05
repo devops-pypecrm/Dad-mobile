@@ -61,9 +61,9 @@ class AccountSwitcherScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final active = ref.watch(sessionControllerProvider).valueOrNull;
+    final active = ref.watch(sessionControllerProvider).value;
     final savedAsync = ref.watch(savedAccountsProvider);
-    final unreadCounts = ref.watch(savedAccountsUnreadCountsProvider).valueOrNull ?? const {};
+    final unreadCounts = ref.watch(savedAccountsUnreadCountsProvider).value ?? const {};
 
     return Scaffold(
       appBar: AppBar(title: const Text('Switch Account')),

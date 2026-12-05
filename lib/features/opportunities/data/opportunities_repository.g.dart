@@ -6,24 +6,53 @@ part of 'opportunities_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$opportunitiesRepositoryHash() =>
-    r'bef755f02a039df7b2eab8ea58a619cb642f8bc5';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [opportunitiesRepository].
 @ProviderFor(opportunitiesRepository)
-final opportunitiesRepositoryProvider =
-    Provider<OpportunitiesRepository>.internal(
-      opportunitiesRepository,
-      name: r'opportunitiesRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$opportunitiesRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final opportunitiesRepositoryProvider = OpportunitiesRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef OpportunitiesRepositoryRef = ProviderRef<OpportunitiesRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class OpportunitiesRepositoryProvider
+    extends
+        $FunctionalProvider<
+          OpportunitiesRepository,
+          OpportunitiesRepository,
+          OpportunitiesRepository
+        >
+    with $Provider<OpportunitiesRepository> {
+  OpportunitiesRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'opportunitiesRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$opportunitiesRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<OpportunitiesRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  OpportunitiesRepository create(Ref ref) {
+    return opportunitiesRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(OpportunitiesRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<OpportunitiesRepository>(value),
+    );
+  }
+}
+
+String _$opportunitiesRepositoryHash() =>
+    r'7077bb2ed5d7439afa2b2a862dda7ae3a2b7d094';

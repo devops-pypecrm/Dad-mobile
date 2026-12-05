@@ -6,28 +6,71 @@ part of 'bulk_lead_actions_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$bulkLeadActionsControllerHash() =>
-    r'c4d5e6f7a8b9c4d5e6f7a8b9c4d5e6f7a8b9c4d5';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Backs the Leads list's bulk-selection toolbar — thin wrapper over
+/// `LeadsRepository.bulkLeadAction` (same `/api/bulk/leads` endpoint
+/// Dad-frontend's bulk-action toolbar uses) that refreshes the list on
+/// success. Role gating for `update-status`/`delete` happens server-side;
+/// see that repository method's doc comment.
+
+@ProviderFor(BulkLeadActionsController)
+final bulkLeadActionsControllerProvider = BulkLeadActionsControllerProvider._();
 
 /// Backs the Leads list's bulk-selection toolbar — thin wrapper over
 /// `LeadsRepository.bulkLeadAction` (same `/api/bulk/leads` endpoint
 /// Dad-frontend's bulk-action toolbar uses) that refreshes the list on
 /// success. Role gating for `update-status`/`delete` happens server-side;
 /// see that repository method's doc comment.
-///
-/// Copied from [BulkLeadActionsController].
-@ProviderFor(BulkLeadActionsController)
-final bulkLeadActionsControllerProvider =
-    AutoDisposeAsyncNotifierProvider<BulkLeadActionsController, String?>.internal(
-      BulkLeadActionsController.new,
-      name: r'bulkLeadActionsControllerProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$bulkLeadActionsControllerHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class BulkLeadActionsControllerProvider
+    extends $AsyncNotifierProvider<BulkLeadActionsController, String?> {
+  /// Backs the Leads list's bulk-selection toolbar — thin wrapper over
+  /// `LeadsRepository.bulkLeadAction` (same `/api/bulk/leads` endpoint
+  /// Dad-frontend's bulk-action toolbar uses) that refreshes the list on
+  /// success. Role gating for `update-status`/`delete` happens server-side;
+  /// see that repository method's doc comment.
+  BulkLeadActionsControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'bulkLeadActionsControllerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$BulkLeadActionsController = AutoDisposeAsyncNotifier<String?>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$bulkLeadActionsControllerHash();
+
+  @$internal
+  @override
+  BulkLeadActionsController create() => BulkLeadActionsController();
+}
+
+String _$bulkLeadActionsControllerHash() =>
+    r'e8ee2e366ae0ceae9d5a0e814fb214a00241303b';
+
+/// Backs the Leads list's bulk-selection toolbar — thin wrapper over
+/// `LeadsRepository.bulkLeadAction` (same `/api/bulk/leads` endpoint
+/// Dad-frontend's bulk-action toolbar uses) that refreshes the list on
+/// success. Role gating for `update-status`/`delete` happens server-side;
+/// see that repository method's doc comment.
+
+abstract class _$BulkLeadActionsController extends $AsyncNotifier<String?> {
+  FutureOr<String?> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<String?>, String?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<String?>, String?>,
+              AsyncValue<String?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

@@ -15,13 +15,13 @@ class CallSettingsController extends _$CallSettingsController {
   /// Optimistic local update — the settings screen calls this on every
   /// toggle/field change, then [save] persists the accumulated state.
   void stage(CallSettings Function(CallSettings current) update) {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     state = AsyncValue.data(update(current));
   }
 
   Future<void> save() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(

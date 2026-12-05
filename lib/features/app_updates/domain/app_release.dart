@@ -6,7 +6,7 @@ part 'app_release.g.dart';
 /// `GET /api/app-releases/latest?platform=mobile` response shape
 /// (Dad-backend/src/controllers/appReleaseController.ts).
 @freezed
-class AppRelease with _$AppRelease {
+abstract class AppRelease with _$AppRelease {
   const factory AppRelease({
     required String versionName,
     required int versionCode,

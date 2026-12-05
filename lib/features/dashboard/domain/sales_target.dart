@@ -8,7 +8,7 @@ part 'sales_target.g.dart';
 /// Dad-backend/src/controllers/salesTargetController.ts:397-417 —
 /// `{ targets: SalesTarget[] }`, no achievement % pre-computed there).
 @freezed
-class SalesTarget with _$SalesTarget {
+abstract class SalesTarget with _$SalesTarget {
   const SalesTarget._();
 
   const factory SalesTarget({

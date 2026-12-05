@@ -11,5 +11,5 @@ part 'saved_accounts_provider.g.dart';
 /// invalidate-after-mutate pattern used everywhere else in this app, so
 /// there's no need to keep this alive across screens.
 @riverpod
-Future<List<UserSession>> savedAccounts(FutureProviderRef<List<UserSession>> ref) =>
+Future<List<UserSession>> savedAccounts(Ref ref) =>
     ref.watch(sessionControllerProvider.notifier).loadSavedAccounts();

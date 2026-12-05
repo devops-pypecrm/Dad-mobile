@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'followup_assignee.dart';
@@ -9,209 +9,283 @@ part of 'followup_assignee.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-FollowUpAssignee _$FollowUpAssigneeFromJson(Map<String, dynamic> json) {
-  return _FollowUpAssignee.fromJson(json);
-}
 
 /// @nodoc
 mixin _$FollowUpAssignee {
-  String get firstName => throw _privateConstructorUsedError;
-  String? get lastName => throw _privateConstructorUsedError;
-  String? get email => throw _privateConstructorUsedError;
+
+ String get firstName; String? get lastName; String? get email;
+/// Create a copy of FollowUpAssignee
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$FollowUpAssigneeCopyWith<FollowUpAssignee> get copyWith => _$FollowUpAssigneeCopyWithImpl<FollowUpAssignee>(this as FollowUpAssignee, _$identity);
 
   /// Serializes this FollowUpAssignee to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of FollowUpAssignee
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $FollowUpAssigneeCopyWith<FollowUpAssignee> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as FollowUpAssignee;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FollowUpAssignee&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.email, _this.email) || other.email == _this.email));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as FollowUpAssignee;
+  return Object.hash(runtimeType,_this.firstName,_this.lastName,_this.email);
+}
+
+@override
+String toString() {
+  final _this = this as FollowUpAssignee;
+  return 'FollowUpAssignee(firstName: ${_this.firstName}, lastName: ${_this.lastName}, email: ${_this.email})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $FollowUpAssigneeCopyWith<$Res> {
-  factory $FollowUpAssigneeCopyWith(
-    FollowUpAssignee value,
-    $Res Function(FollowUpAssignee) then,
-  ) = _$FollowUpAssigneeCopyWithImpl<$Res, FollowUpAssignee>;
-  @useResult
-  $Res call({String firstName, String? lastName, String? email});
-}
+abstract mixin class $FollowUpAssigneeCopyWith<$Res>  {
+  factory $FollowUpAssigneeCopyWith(FollowUpAssignee value, $Res Function(FollowUpAssignee) _then) = _$FollowUpAssigneeCopyWithImpl;
+@useResult
+$Res call({
+ String firstName, String? lastName, String? email
+});
 
+
+
+
+}
 /// @nodoc
-class _$FollowUpAssigneeCopyWithImpl<$Res, $Val extends FollowUpAssignee>
+class _$FollowUpAssigneeCopyWithImpl<$Res>
     implements $FollowUpAssigneeCopyWith<$Res> {
-  _$FollowUpAssigneeCopyWithImpl(this._value, this._then);
+  _$FollowUpAssigneeCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final FollowUpAssignee _self;
+  final $Res Function(FollowUpAssignee) _then;
 
-  /// Create a copy of FollowUpAssignee
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? firstName = null,
-    Object? lastName = freezed,
-    Object? email = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            firstName: null == firstName
-                ? _value.firstName
-                : firstName // ignore: cast_nullable_to_non_nullable
-                      as String,
-            lastName: freezed == lastName
-                ? _value.lastName
-                : lastName // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            email: freezed == email
-                ? _value.email
-                : email // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of FollowUpAssignee
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? firstName = null,Object? lastName = freezed,Object? email = freezed,}) {
+  return _then(FollowUpAssignee(
+firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$FollowUpAssigneeImplCopyWith<$Res>
-    implements $FollowUpAssigneeCopyWith<$Res> {
-  factory _$$FollowUpAssigneeImplCopyWith(
-    _$FollowUpAssigneeImpl value,
-    $Res Function(_$FollowUpAssigneeImpl) then,
-  ) = __$$FollowUpAssigneeImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String firstName, String? lastName, String? email});
 }
 
-/// @nodoc
-class __$$FollowUpAssigneeImplCopyWithImpl<$Res>
-    extends _$FollowUpAssigneeCopyWithImpl<$Res, _$FollowUpAssigneeImpl>
-    implements _$$FollowUpAssigneeImplCopyWith<$Res> {
-  __$$FollowUpAssigneeImplCopyWithImpl(
-    _$FollowUpAssigneeImpl _value,
-    $Res Function(_$FollowUpAssigneeImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of FollowUpAssignee
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? firstName = null,
-    Object? lastName = freezed,
-    Object? email = freezed,
-  }) {
-    return _then(
-      _$FollowUpAssigneeImpl(
-        firstName: null == firstName
-            ? _value.firstName
-            : firstName // ignore: cast_nullable_to_non_nullable
-                  as String,
-        lastName: freezed == lastName
-            ? _value.lastName
-            : lastName // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        email: freezed == email
-            ? _value.email
-            : email // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [FollowUpAssignee].
+extension FollowUpAssigneePatterns on FollowUpAssignee {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _FollowUpAssignee value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _FollowUpAssignee() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _FollowUpAssignee value)  $default,){
+final _that = this;
+switch (_that) {
+case _FollowUpAssignee():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _FollowUpAssignee value)?  $default,){
+final _that = this;
+switch (_that) {
+case _FollowUpAssignee() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String firstName,  String? lastName,  String? email)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _FollowUpAssignee() when $default != null:
+return $default(_that.firstName,_that.lastName,_that.email);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String firstName,  String? lastName,  String? email)  $default,) {final _that = this;
+switch (_that) {
+case _FollowUpAssignee():
+return $default(_that.firstName,_that.lastName,_that.email);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String firstName,  String? lastName,  String? email)?  $default,) {final _that = this;
+switch (_that) {
+case _FollowUpAssignee() when $default != null:
+return $default(_that.firstName,_that.lastName,_that.email);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$FollowUpAssigneeImpl extends _FollowUpAssignee {
-  const _$FollowUpAssigneeImpl({
-    required this.firstName,
-    this.lastName,
-    this.email,
-  }) : super._();
 
-  factory _$FollowUpAssigneeImpl.fromJson(Map<String, dynamic> json) =>
-      _$$FollowUpAssigneeImplFromJson(json);
+class _FollowUpAssignee extends FollowUpAssignee {
+  const _FollowUpAssignee({required this.firstName, this.lastName, this.email}): super._();
+  factory _FollowUpAssignee.fromJson(Map<String, dynamic> json) => _$FollowUpAssigneeFromJson(json);
 
-  @override
-  final String firstName;
-  @override
-  final String? lastName;
-  @override
-  final String? email;
+@override final  String firstName;
+@override final  String? lastName;
+@override final  String? email;
 
-  @override
-  String toString() {
+/// Create a copy of FollowUpAssignee
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$FollowUpAssigneeCopyWith<_FollowUpAssignee> get copyWith => __$FollowUpAssigneeCopyWithImpl<_FollowUpAssignee>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$FollowUpAssigneeToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FollowUpAssignee&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.email, email) || other.email == email));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,firstName,lastName,email);
+}
+
+@override
+String toString() {
     return 'FollowUpAssignee(firstName: $firstName, lastName: $lastName, email: $email)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FollowUpAssigneeImpl &&
-            (identical(other.firstName, firstName) ||
-                other.firstName == firstName) &&
-            (identical(other.lastName, lastName) ||
-                other.lastName == lastName) &&
-            (identical(other.email, email) || other.email == email));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, firstName, lastName, email);
-
-  /// Create a copy of FollowUpAssignee
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FollowUpAssigneeImplCopyWith<_$FollowUpAssigneeImpl> get copyWith =>
-      __$$FollowUpAssigneeImplCopyWithImpl<_$FollowUpAssigneeImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$FollowUpAssigneeImplToJson(this);
-  }
 }
 
-abstract class _FollowUpAssignee extends FollowUpAssignee {
-  const factory _FollowUpAssignee({
-    required final String firstName,
-    final String? lastName,
-    final String? email,
-  }) = _$FollowUpAssigneeImpl;
-  const _FollowUpAssignee._() : super._();
 
-  factory _FollowUpAssignee.fromJson(Map<String, dynamic> json) =
-      _$FollowUpAssigneeImpl.fromJson;
-
-  @override
-  String get firstName;
-  @override
-  String? get lastName;
-  @override
-  String? get email;
-
-  /// Create a copy of FollowUpAssignee
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$FollowUpAssigneeImplCopyWith<_$FollowUpAssigneeImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$FollowUpAssigneeCopyWith<$Res> implements $FollowUpAssigneeCopyWith<$Res> {
+  factory _$FollowUpAssigneeCopyWith(_FollowUpAssignee value, $Res Function(_FollowUpAssignee) _then) = __$FollowUpAssigneeCopyWithImpl;
+@override @useResult
+$Res call({
+ String firstName, String? lastName, String? email
+});
+
+
+
+
+}
+/// @nodoc
+class __$FollowUpAssigneeCopyWithImpl<$Res>
+    implements _$FollowUpAssigneeCopyWith<$Res> {
+  __$FollowUpAssigneeCopyWithImpl(this._self, this._then);
+
+  final _FollowUpAssignee _self;
+  final $Res Function(_FollowUpAssignee) _then;
+
+/// Create a copy of FollowUpAssignee
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? firstName = null,Object? lastName = freezed,Object? email = freezed,}) {
+  return _then(_FollowUpAssignee(
+firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
+as String,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
+as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on

@@ -10,7 +10,7 @@ part 'followups_page.g.dart';
 /// (Dad-backend/src/controllers/followUpController.ts:207-218). Note the
 /// list key is `tasks`, not `followUps`.
 @freezed
-class FollowUpsPage with _$FollowUpsPage {
+abstract class FollowUpsPage with _$FollowUpsPage {
   const factory FollowUpsPage({
     required List<FollowUp> tasks,
     required int page,
@@ -23,7 +23,7 @@ class FollowUpsPage with _$FollowUpsPage {
 }
 
 @freezed
-class FollowUpCounts with _$FollowUpCounts {
+abstract class FollowUpCounts with _$FollowUpCounts {
   const factory FollowUpCounts({
     @Default(0) int active,
     @Default(0) int overdue,

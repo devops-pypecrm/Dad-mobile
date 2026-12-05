@@ -6,25 +6,52 @@ part of 'create_lead_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$createLeadControllerHash() =>
-    r'2eaf461c676e4e7f41a8871e1416715fcd3c3be1';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [CreateLeadController].
 @ProviderFor(CreateLeadController)
-final createLeadControllerProvider =
-    AutoDisposeAsyncNotifierProvider<
-      CreateLeadController,
-      CreateLeadResult?
-    >.internal(
-      CreateLeadController.new,
-      name: r'createLeadControllerProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$createLeadControllerHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final createLeadControllerProvider = CreateLeadControllerProvider._();
 
-typedef _$CreateLeadController = AutoDisposeAsyncNotifier<CreateLeadResult?>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class CreateLeadControllerProvider
+    extends $AsyncNotifierProvider<CreateLeadController, CreateLeadResult?> {
+  CreateLeadControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'createLeadControllerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$createLeadControllerHash();
+
+  @$internal
+  @override
+  CreateLeadController create() => CreateLeadController();
+}
+
+String _$createLeadControllerHash() =>
+    r'e0b8f50209a4643b1e5e2490bd5519b820289279';
+
+abstract class _$CreateLeadController
+    extends $AsyncNotifier<CreateLeadResult?> {
+  FutureOr<CreateLeadResult?> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref as $Ref<AsyncValue<CreateLeadResult?>, CreateLeadResult?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<CreateLeadResult?>, CreateLeadResult?>,
+              AsyncValue<CreateLeadResult?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

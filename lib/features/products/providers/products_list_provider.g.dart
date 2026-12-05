@@ -6,23 +6,55 @@ part of 'products_list_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$productsListHash() => r'f1946a17cc3cb272df84aeb520277b9d4c2edcef';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Infinite-scroll Products list — same shape as `AccountsList`.
+
+@ProviderFor(ProductsList)
+final productsListProvider = ProductsListProvider._();
 
 /// Infinite-scroll Products list — same shape as `AccountsList`.
-///
-/// Copied from [ProductsList].
-@ProviderFor(ProductsList)
-final productsListProvider =
-    AutoDisposeAsyncNotifierProvider<ProductsList, ProductsListState>.internal(
-      ProductsList.new,
-      name: r'productsListProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$productsListHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class ProductsListProvider
+    extends $AsyncNotifierProvider<ProductsList, ProductsListState> {
+  /// Infinite-scroll Products list — same shape as `AccountsList`.
+  ProductsListProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'productsListProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$ProductsList = AutoDisposeAsyncNotifier<ProductsListState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$productsListHash();
+
+  @$internal
+  @override
+  ProductsList create() => ProductsList();
+}
+
+String _$productsListHash() => r'902cd168b4754f30469e15feda51034489a65fdd';
+
+/// Infinite-scroll Products list — same shape as `AccountsList`.
+
+abstract class _$ProductsList extends $AsyncNotifier<ProductsListState> {
+  FutureOr<ProductsListState> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref as $Ref<AsyncValue<ProductsListState>, ProductsListState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<ProductsListState>, ProductsListState>,
+              AsyncValue<ProductsListState>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

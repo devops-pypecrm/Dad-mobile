@@ -7,7 +7,7 @@ part 'search_result.g.dart';
 /// (Dad-backend/src/controllers/searchController.ts). `type` is a free
 /// string discriminator: lead | contact | account | opportunity | task.
 @freezed
-class SearchResult with _$SearchResult {
+abstract class SearchResult with _$SearchResult {
   const factory SearchResult({
     required String id,
     required String type,

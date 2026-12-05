@@ -14,7 +14,7 @@ const _dismissedVersionCodeKey = 'app_updates_dismissed_version_code';
 /// throwing — a broken update check must never surface an error UI or
 /// block anything else in the app; it just silently skips the check.
 @riverpod
-Future<AppRelease?> latestMobileRelease(AutoDisposeFutureProviderRef<AppRelease?> ref) async {
+Future<AppRelease?> latestMobileRelease(Ref ref) async {
   try {
     return await ref.watch(appReleaseRepositoryProvider).getLatestRelease(platform: 'mobile');
   } catch (_) {
@@ -31,12 +31,12 @@ Future<AppRelease?> latestMobileRelease(AutoDisposeFutureProviderRef<AppRelease?
 /// to have no try/catch at all, so if the plugin channel threw for any
 /// reason (e.g. queried before it's fully registered), the exception
 /// propagated through [availableUpdateProvider] and turned the whole chain
-/// into `AsyncError`. [UpdateChecker] reads `next.valueOrNull`, which
+/// into `AsyncError`. [UpdateChecker] reads `next.value`, which
 /// returns null for both "no update" and "errored" — so a real update was
 /// silently indistinguishable from "you're already up to date," and the
 /// popup just never appeared with no visible symptom anywhere.
 @riverpod
-Future<PackageInfo?> currentPackageInfo(AutoDisposeFutureProviderRef<PackageInfo?> ref) async {
+Future<PackageInfo?> currentPackageInfo(Ref ref) async {
   try {
     return await PackageInfo.fromPlatform();
   } catch (_) {
@@ -48,7 +48,7 @@ Future<PackageInfo?> currentPackageInfo(AutoDisposeFutureProviderRef<PackageInfo
 /// this running build's own build number — the single source of truth
 /// both the update dialog and the Updates screen check against.
 @riverpod
-Future<AppRelease?> availableUpdate(AutoDisposeFutureProviderRef<AppRelease?> ref) async {
+Future<AppRelease?> availableUpdate(Ref ref) async {
   final release = await ref.watch(latestMobileReleaseProvider.future);
   if (release == null) return null;
 
@@ -80,7 +80,7 @@ class DismissedUpdateVersion extends _$DismissedUpdateVersion {
 /// The update dialog's actual trigger condition: an update exists AND the
 /// user hasn't already dismissed the popup for this exact version.
 @riverpod
-Future<AppRelease?> pendingUpdatePrompt(AutoDisposeFutureProviderRef<AppRelease?> ref) async {
+Future<AppRelease?> pendingUpdatePrompt(Ref ref) async {
   final update = await ref.watch(availableUpdateProvider.future);
   if (update == null) return null;
 

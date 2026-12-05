@@ -11,7 +11,7 @@ part 'user_session.g.dart';
 /// they come straight from this payload and are persisted alongside the
 /// token, mirroring Dad-frontend/src/services/api.ts.
 @freezed
-class UserSession with _$UserSession {
+abstract class UserSession with _$UserSession {
   const UserSession._();
 
   const factory UserSession({
@@ -39,7 +39,28 @@ class UserSession with _$UserSession {
     String? token,
   }) = _UserSession;
 
-  factory UserSession.fromJson(Map<String, dynamic> json) => _$UserSessionFromJson(json);
+  factory UserSession.fromJson(Map<String, dynamic> json) =>
+      _$UserSessionFromJson(_normalizeUserSession(json));
+
+  static Map<String, dynamic> _normalizeUserSession(Map<String, dynamic> json) {
+    return <String, dynamic>{
+      ...json,
+      'id': (json['id'] ?? json['_id'] ?? '').toString(),
+      'firstName': (json['firstName'] as String?) ?? '',
+      // `User.lastName` is nullable (`String?`) in Prisma — many real accounts
+      // have `lastName: null`, which previously threw a hard cast error right
+      // after a 200 OK login.
+      'lastName': (json['lastName'] as String?) ?? '',
+      'email': (json['email'] as String?) ?? '',
+      'role': (json['role'] as String?) ?? 'sales_rep',
+      'organisation': json['organisation'] is Map<String, dynamic>
+          ? json['organisation']
+          : <String, dynamic>{
+              'id': (json['organisationId'] as String?) ?? '',
+              'name': 'Organisation',
+            },
+    };
+  }
 
   /// Every tenant-scoped request relies on this — the backend derives it
   /// server-side from the JWT, but the mobile UI needs it too (e.g. to

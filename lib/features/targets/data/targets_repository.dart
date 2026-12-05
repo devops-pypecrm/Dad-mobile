@@ -11,7 +11,7 @@ import '../domain/team_target.dart';
 part 'targets_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-TargetsRepository targetsRepository(ProviderRef<TargetsRepository> ref) =>
+TargetsRepository targetsRepository(Ref ref) =>
     TargetsRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/sales-targets` routes

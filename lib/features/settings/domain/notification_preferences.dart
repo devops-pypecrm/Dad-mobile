@@ -15,7 +15,7 @@ part 'notification_preferences.g.dart';
 /// disabled), WhatsApp is opt-IN (`=== true` — off unless explicitly
 /// enabled).
 @freezed
-class NotificationPreferences with _$NotificationPreferences {
+abstract class NotificationPreferences with _$NotificationPreferences {
   const factory NotificationPreferences({
     @Default(true) bool pushNotifications,
     @Default(true) bool emailNotifications,

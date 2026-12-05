@@ -36,7 +36,7 @@ class LeadDetailScreen extends ConsumerWidget {
   ) async {
     final options = ref
         .read(sessionControllerProvider)
-        .valueOrNull
+        .value
         ?.organisation
         .leadStatuses;
     final statusIds = (options != null && options.isNotEmpty)
@@ -139,7 +139,7 @@ class LeadDetailScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final leadStatuses = ref
         .watch(sessionControllerProvider)
-        .valueOrNull
+        .value
         ?.organisation
         .leadStatuses;
 
@@ -153,7 +153,7 @@ class LeadDetailScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
-        title: Text(leadAsync.valueOrNull?.firstName ?? 'Lead'),
+        title: Text(leadAsync.value?.firstName ?? 'Lead'),
         actions: [
           if (leadAsync.hasValue) ...[
             IconButton(

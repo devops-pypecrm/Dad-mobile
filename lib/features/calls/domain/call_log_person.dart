@@ -5,7 +5,7 @@ part 'call_log_person.g.dart';
 
 /// `createdBy` on a call log — `{ id, firstName, lastName, email }`.
 @freezed
-class CallLogAgent with _$CallLogAgent {
+abstract class CallLogAgent with _$CallLogAgent {
   const CallLogAgent._();
 
   const factory CallLogAgent({
@@ -22,7 +22,7 @@ class CallLogAgent with _$CallLogAgent {
 
 /// `lead` on a call log — `{ id, firstName, lastName, phone, company }`.
 @freezed
-class CallLogLead with _$CallLogLead {
+abstract class CallLogLead with _$CallLogLead {
   const CallLogLead._();
 
   const factory CallLogLead({
@@ -44,7 +44,7 @@ class CallLogLead with _$CallLogLead {
 
 /// `contact` on a call log — `{ id, firstName, lastName }`.
 @freezed
-class CallLogContact with _$CallLogContact {
+abstract class CallLogContact with _$CallLogContact {
   const CallLogContact._();
 
   const factory CallLogContact({

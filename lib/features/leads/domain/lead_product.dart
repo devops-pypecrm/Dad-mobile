@@ -7,7 +7,7 @@ part 'lead_product.g.dart';
 /// list endpoint). Its presence/count gates the `qualified`/`converted`
 /// status transition server-side.
 @freezed
-class LeadProductItem with _$LeadProductItem {
+abstract class LeadProductItem with _$LeadProductItem {
   const factory LeadProductItem({
     required String id,
     required String productId,
@@ -22,7 +22,7 @@ class LeadProductItem with _$LeadProductItem {
 }
 
 @freezed
-class Product with _$Product {
+abstract class Product with _$Product {
   const factory Product({
     required String id,
     required String name,

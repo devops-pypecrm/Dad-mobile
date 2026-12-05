@@ -10,7 +10,7 @@ part 'dashboard_summary.freezed.dart';
 /// metric. `stats` and `currentTarget` each come straight from their own
 /// endpoint untouched (see [DashboardRepository]).
 @freezed
-class DashboardSummary with _$DashboardSummary {
+abstract class DashboardSummary with _$DashboardSummary {
   const factory DashboardSummary({
     required DashboardStats stats,
     SalesTarget? currentTarget,

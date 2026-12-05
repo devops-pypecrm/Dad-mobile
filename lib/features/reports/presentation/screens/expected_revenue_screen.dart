@@ -38,7 +38,7 @@ class ExpectedRevenueScreen extends ConsumerWidget {
     final reportAsync = ref.watch(
       expectedRevenueReportProvider(startDate: startDate, endDate: endDate, branchId: branchId),
     );
-    final currency = ref.watch(sessionControllerProvider).valueOrNull?.organisation.currency;
+    final currency = ref.watch(sessionControllerProvider).value?.organisation.currency;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Expected Revenue')),

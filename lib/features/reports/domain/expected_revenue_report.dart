@@ -11,7 +11,7 @@ part 'expected_revenue_report.g.dart';
 /// "carried_forward", it never just disappears when a date filter is
 /// applied — see that controller's own doc comment for why.
 @freezed
-class ExpectedRevenueReport with _$ExpectedRevenueReport {
+abstract class ExpectedRevenueReport with _$ExpectedRevenueReport {
   const factory ExpectedRevenueReport({
     required String periodLabel,
     required ExpectedRevenueSummary summary,
@@ -22,7 +22,7 @@ class ExpectedRevenueReport with _$ExpectedRevenueReport {
 }
 
 @freezed
-class ExpectedRevenueSummary with _$ExpectedRevenueSummary {
+abstract class ExpectedRevenueSummary with _$ExpectedRevenueSummary {
   const factory ExpectedRevenueSummary({
     @Default(0) double totalExpectedRevenue,
     @Default(0) double currentPeriodAmount,
@@ -48,7 +48,7 @@ enum ExpectedRevenueDealStatus {
 }
 
 @freezed
-class ExpectedRevenueDeal with _$ExpectedRevenueDeal {
+abstract class ExpectedRevenueDeal with _$ExpectedRevenueDeal {
   const factory ExpectedRevenueDeal({
     required String id,
     required String name,

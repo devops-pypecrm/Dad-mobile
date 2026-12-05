@@ -22,7 +22,7 @@ Future<void> showOpportunitiesFilterSheet(
   WidgetRef ref, {
   required bool showOwnerFilter,
 }) {
-  final current = ref.read(opportunitiesListProvider).valueOrNull;
+  final current = ref.read(opportunitiesListProvider).value;
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,

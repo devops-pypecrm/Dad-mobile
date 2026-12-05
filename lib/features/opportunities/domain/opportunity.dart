@@ -44,7 +44,7 @@ const kSelectableOpportunitySources = [
 /// see Dad-backend/CLAUDE.md. Nothing here recomputes pipeline/win logic;
 /// every field is displayed as returned by the API.
 @freezed
-class Opportunity with _$Opportunity {
+abstract class Opportunity with _$Opportunity {
   const factory Opportunity({
     required String id,
     required String name,
@@ -57,6 +57,7 @@ class Opportunity with _$Opportunity {
     @Default('pending') String paymentStatus,
     @Default('NEW_BUSINESS') String type,
     String? lostReason,
+    String? lostApprovalStatus,
     String? accountId,
     AccountRef? account,
     OwnerRef? owner,

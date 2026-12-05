@@ -8,7 +8,7 @@ part 'lead_source_stat.g.dart';
 /// scoped only — the backend applies no date filter here, so this is an
 /// all-time breakdown, not "this month".
 @freezed
-class LeadSourceStat with _$LeadSourceStat {
+abstract class LeadSourceStat with _$LeadSourceStat {
   const factory LeadSourceStat({
     required String source,
     @Default(0) int count,

@@ -1,0 +1,3 @@
+<en-IN>
+First release on Google Play: leads, follow-ups, opportunities, dashboard, targets, field check-ins and notifications for your Pype CRM workspace.
+</en-IN>

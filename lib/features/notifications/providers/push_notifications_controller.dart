@@ -36,76 +36,58 @@ class PushNotificationsController extends _$PushNotificationsController {
     // there would throw. Push is meaningless in a desktop browser anyway.
     if (kIsWeb) return;
 
-    // `main()` kicks this off unawaited so it doesn't block the first
-    // frame — await the same memoized Future here in case this runs
-    // before that's finished (see its doc comment).
-    await ensureBackgroundServicesInitialized();
+    try {
+      await ensureBackgroundServicesInitialized();
 
-    ref.onDispose(() {
-      _tokenRefreshSub?.cancel();
-      _foregroundSub?.cancel();
-      _openedAppSub?.cancel();
-    });
+      ref.onDispose(() {
+        _tokenRefreshSub?.cancel();
+        _foregroundSub?.cancel();
+        _openedAppSub?.cancel();
+      });
 
-    final messaging = FirebaseMessaging.instance;
+      final messaging = FirebaseMessaging.instance;
 
-    final settings = await messaging.requestPermission(alert: true, badge: true, sound: true);
-    if (settings.authorizationStatus == AuthorizationStatus.denied) {
-      // User declined — respect it, don't nag. Push is a nice-to-have on
-      // top of in-app/email notifications, never the only channel.
-      return;
-    }
-
-    await ref.read(localNotificationsServiceProvider).init(
-          onTap: (payload) => _routeFromPayload(_decodePayload(payload)),
-        );
-
-    final token = await messaging.getToken();
-    if (token != null) await _registerToken(token);
-
-    _tokenRefreshSub = messaging.onTokenRefresh.listen(_registerToken);
-
-    _foregroundSub = FirebaseMessaging.onMessage.listen((message) {
-      ref.read(localNotificationsServiceProvider).showForegroundMessage(message);
-      // Most pushes originate from `NotificationService.send()` creating an
-      // in-app `Notification` row server-side too, so a push arriving is
-      // also a reliable signal to refresh the bell/list now rather than
-      // waiting up to 30s for the next poll — this is the mobile
-      // equivalent of the web app's Socket.io `notification` listener
-      // triggering the same query invalidation, without needing a
-      // separate socket client.
-      ref.read(notificationsControllerProvider.notifier).refresh();
-
-      // `notifyAppUpdate.ts` (run by `publish_release.sh` right after every
-      // publish, or by hand via `notify_app_update.sh`) sends this exact
-      // `type` so a newly-published release surfaces the update dialog
-      // immediately in an already-open app — not just on the next cold
-      // launch's version check. Invalidating here is enough: `UpdateChecker`
-      // is always mounted and reactively watches the same provider chain,
-      // so it shows the dialog the moment this recomputes.
-      if (message.data['type'] == 'app_update') {
-        ref.invalidate(latestMobileReleaseProvider);
+      final settings = await messaging.requestPermission(alert: true, badge: true, sound: true);
+      if (settings.authorizationStatus == AuthorizationStatus.denied) {
+        // User declined — respect it, don't nag. Push is a nice-to-have on
+        // top of in-app/email notifications, never the only channel.
+        return;
       }
 
-      // A follow-up created/reassigned push - was previously only reflected
-      // in the notification bell, never in the Follow-ups list/Overdue count
-      // itself, which otherwise has no TTL and only refreshes on manual
-      // pull-to-refresh or a filter change (see FollowUpsListController's
-      // own doc comment). This keeps it in sync the same moment the push
-      // arrives, same spirit as the `app_update` case above.
-      if (message.data['relatedResource'] == 'FollowUp') {
-        ref.read(followUpsListControllerProvider.notifier).refresh();
+      await ref.read(localNotificationsServiceProvider).init(
+            onTap: (payload) => _routeFromPayload(_decodePayload(payload)),
+          );
+
+      final token = await messaging.getToken();
+      if (token != null) await _registerToken(token);
+
+      _tokenRefreshSub = messaging.onTokenRefresh.listen(_registerToken);
+
+      _foregroundSub = FirebaseMessaging.onMessage.listen((message) {
+        ref.read(localNotificationsServiceProvider).showForegroundMessage(message);
+        ref.read(notificationsControllerProvider.notifier).refresh();
+
+        if (message.data['type'] == 'app_update') {
+          ref.invalidate(latestMobileReleaseProvider);
+        }
+
+        if (message.data['relatedResource'] == 'FollowUp') {
+          ref.read(followUpsListControllerProvider.notifier).refresh();
+        }
+      });
+
+      _openedAppSub = FirebaseMessaging.onMessageOpenedApp.listen((message) {
+        _routeFromPayload(message.data);
+      });
+
+      // App was cold-started by tapping a notification (was fully terminated).
+      final initialMessage = await messaging.getInitialMessage();
+      if (initialMessage != null) {
+        _routeFromPayload(initialMessage.data);
       }
-    });
-
-    _openedAppSub = FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      _routeFromPayload(message.data);
-    });
-
-    // App was cold-started by tapping a notification (was fully terminated).
-    final initialMessage = await messaging.getInitialMessage();
-    if (initialMessage != null) {
-      _routeFromPayload(initialMessage.data);
+    } catch (_) {
+      // Devices without working Google Play Services / FCM (Huawei, restricted
+      // work profiles, temporary SERVICE_NOT_AVAILABLE) must never fail post-login.
     }
   }
 

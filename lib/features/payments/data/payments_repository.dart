@@ -8,7 +8,7 @@ import '../domain/emi_schedule_summary.dart';
 part 'payments_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-PaymentsRepository paymentsRepository(ProviderRef<PaymentsRepository> ref) =>
+PaymentsRepository paymentsRepository(Ref ref) =>
     PaymentsRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's EMI routes, mounted flat under `/api` (not

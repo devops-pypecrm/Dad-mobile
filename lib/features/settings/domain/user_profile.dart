@@ -17,7 +17,7 @@ part 'user_profile.g.dart';
 /// `sessionControllerProvider`'s `UserSession`, a different, consistently-
 /// shaped model), so it's just left out rather than modeled as `dynamic`.
 @freezed
-class UserProfile with _$UserProfile {
+abstract class UserProfile with _$UserProfile {
   const factory UserProfile({
     required String id,
     required String firstName,

@@ -11,7 +11,7 @@ part 'lead_source_details.g.dart';
 /// keys too (Meta lead-ad metadata etc.) that nothing in either client
 /// reads — not modeled here.
 @freezed
-class LeadSourceDetails with _$LeadSourceDetails {
+abstract class LeadSourceDetails with _$LeadSourceDetails {
   const factory LeadSourceDetails({
     String? campaignName,
     String? metaCampaignName,

@@ -6,23 +6,62 @@ part of 'devices_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Backs the Settings > Devices screen.
+
+@ProviderFor(Devices)
+final devicesProvider = DevicesProvider._();
+
+/// Backs the Settings > Devices screen.
+final class DevicesProvider
+    extends $AsyncNotifierProvider<Devices, List<UserDeviceSession>> {
+  /// Backs the Settings > Devices screen.
+  DevicesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'devicesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$devicesHash();
+
+  @$internal
+  @override
+  Devices create() => Devices();
+}
+
 String _$devicesHash() => r'166020043d2932d6d53b602c1752e846990cd09a';
 
 /// Backs the Settings > Devices screen.
-///
-/// Copied from [Devices].
-@ProviderFor(Devices)
-final devicesProvider =
-    AutoDisposeAsyncNotifierProvider<Devices, List<UserDeviceSession>>.internal(
-      Devices.new,
-      name: r'devicesProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$devicesHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$Devices = AutoDisposeAsyncNotifier<List<UserDeviceSession>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$Devices extends $AsyncNotifier<List<UserDeviceSession>> {
+  FutureOr<List<UserDeviceSession>> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref
+            as $Ref<
+              AsyncValue<List<UserDeviceSession>>,
+              List<UserDeviceSession>
+            >;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                AsyncValue<List<UserDeviceSession>>,
+                List<UserDeviceSession>
+              >,
+              AsyncValue<List<UserDeviceSession>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

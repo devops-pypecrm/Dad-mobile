@@ -23,14 +23,14 @@ class AppDrawer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final brandColor = Theme.of(context).colorScheme.primary;
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
+    final session = ref.watch(sessionControllerProvider).value;
     final canSeeReEnquiries = isManagerRole(session?.role);
     // Only asked for once the drawer is actually open (this provider isn't
     // `keepAlive`) — see `savedAccountsUnreadCountsProvider`'s doc comment
     // for why this can't be real-time: push only ever reaches whichever
     // account is currently active on this device.
     final hasSavedUnread = session != null &&
-        (ref.watch(savedAccountsUnreadCountsProvider).valueOrNull?.values.any((c) => c > 0) ?? false);
+        (ref.watch(savedAccountsUnreadCountsProvider).value?.values.any((c) => c > 0) ?? false);
 
     void goTab(String route) {
       Navigator.of(context).pop();

@@ -6,7 +6,7 @@ part 'user_device_session.g.dart';
 /// One row from `GET /api/auth/sessions` — a device this account is
 /// currently logged into. Backs the Settings > Devices screen.
 @freezed
-class UserDeviceSession with _$UserDeviceSession {
+abstract class UserDeviceSession with _$UserDeviceSession {
   const UserDeviceSession._();
 
   const factory UserDeviceSession({

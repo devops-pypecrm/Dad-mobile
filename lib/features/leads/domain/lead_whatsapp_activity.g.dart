@@ -6,9 +6,9 @@ part of 'lead_whatsapp_activity.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$LeadWhatsAppActivityImpl _$$LeadWhatsAppActivityImplFromJson(
+_LeadWhatsAppActivity _$LeadWhatsAppActivityFromJson(
   Map<String, dynamic> json,
-) => _$LeadWhatsAppActivityImpl(
+) => _LeadWhatsAppActivity(
   id: json['id'] as String,
   source: json['source'] as String,
   direction: json['direction'] as String?,
@@ -27,8 +27,8 @@ _$LeadWhatsAppActivityImpl _$$LeadWhatsAppActivityImplFromJson(
   recordingUrl: json['recordingUrl'] as String?,
 );
 
-Map<String, dynamic> _$$LeadWhatsAppActivityImplToJson(
-  _$LeadWhatsAppActivityImpl instance,
+Map<String, dynamic> _$LeadWhatsAppActivityToJson(
+  _LeadWhatsAppActivity instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'source': instance.source,

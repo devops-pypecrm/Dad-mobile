@@ -6,26 +6,66 @@ part of 'leads_list_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$leadsListHash() => r'9096e0525839d2533da4ed04389c103a5af221fc';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Infinite-scroll Leads list. Search/filters are forwarded straight to
+/// `GET /api/leads` — the backend already scopes results to what the
+/// logged-in user can see (see app-pre/business-logic/LEADS_ANALYSIS.MD),
+/// this notifier does no client-side filtering of its own.
+
+@ProviderFor(LeadsList)
+final leadsListProvider = LeadsListProvider._();
 
 /// Infinite-scroll Leads list. Search/filters are forwarded straight to
 /// `GET /api/leads` — the backend already scopes results to what the
 /// logged-in user can see (see app-pre/business-logic/LEADS_ANALYSIS.MD),
 /// this notifier does no client-side filtering of its own.
-///
-/// Copied from [LeadsList].
-@ProviderFor(LeadsList)
-final leadsListProvider =
-    AutoDisposeAsyncNotifierProvider<LeadsList, LeadsListState>.internal(
-      LeadsList.new,
-      name: r'leadsListProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$leadsListHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class LeadsListProvider
+    extends $AsyncNotifierProvider<LeadsList, LeadsListState> {
+  /// Infinite-scroll Leads list. Search/filters are forwarded straight to
+  /// `GET /api/leads` — the backend already scopes results to what the
+  /// logged-in user can see (see app-pre/business-logic/LEADS_ANALYSIS.MD),
+  /// this notifier does no client-side filtering of its own.
+  LeadsListProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'leadsListProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$LeadsList = AutoDisposeAsyncNotifier<LeadsListState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$leadsListHash();
+
+  @$internal
+  @override
+  LeadsList create() => LeadsList();
+}
+
+String _$leadsListHash() => r'4f49374591c3d2a744ad9eb95eb0bd9e5e0bdbf4';
+
+/// Infinite-scroll Leads list. Search/filters are forwarded straight to
+/// `GET /api/leads` — the backend already scopes results to what the
+/// logged-in user can see (see app-pre/business-logic/LEADS_ANALYSIS.MD),
+/// this notifier does no client-side filtering of its own.
+
+abstract class _$LeadsList extends $AsyncNotifier<LeadsListState> {
+  FutureOr<LeadsListState> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<LeadsListState>, LeadsListState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<LeadsListState>, LeadsListState>,
+              AsyncValue<LeadsListState>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

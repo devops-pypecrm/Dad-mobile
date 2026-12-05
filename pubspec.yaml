@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.6.2+53
+version: 1.6.5+56
 
 environment:
   sdk: ^3.12.2
@@ -33,7 +33,7 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
 
   # Real brand icons (e.g. WhatsApp) — Flutter's built-in Material `Icons`
   # has no actual WhatsApp glyph, only generic chat-bubble icons. Must be
@@ -47,22 +47,22 @@ dependencies:
 
   # Locale-aware compact currency formatting (mirrors Dad-frontend's
   # Intl.NumberFormat-based formatCurrencyCompact in src/lib/utils.ts).
-  intl: ^0.19.0
+  intl: ^0.20.3
 
   # State management
-  flutter_riverpod: ^2.6.1
-  riverpod_annotation: ^2.6.1
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
 
   # Models
-  freezed_annotation: ^2.4.4
+  freezed_annotation: ^3.1.0
   json_annotation: ^4.9.0
 
   # Networking & Auth
   dio: ^5.7.0
-  flutter_secure_storage: ^9.2.2
+  flutter_secure_storage: ^11.2.0
 
   # Routing
-  go_router: ^14.6.2
+  go_router: ^18.1.5
 
   # Note: the animated bottom nav bar (curved notch, selected tab rises
   # into a sliding circle) is vendored at lib/core/widgets/curved_nav_bar/
@@ -75,12 +75,12 @@ dependencies:
 
   # Reads this running build's own version/build number, compared against
   # the server's published version manifest for in-app update checks.
-  package_info_plus: ^8.1.2
+  package_info_plus: ^10.2.2
 
   # Device model name (e.g. "Redmi Note 12") sent at login so the backend's
   # UserSession row — and the Settings > Devices screen reading it back —
   # can show something human-recognizable instead of a bare platform string.
-  device_info_plus: ^11.2.0
+  device_info_plus: ^13.3.0
 
   # Cache dir to download the update .apk into (already a transitive dep
   # via other plugins, promoted to direct since we import it ourselves).
@@ -93,28 +93,28 @@ dependencies:
   shared_preferences: ^2.3.3
 
   # Field Force Check-ins (Phase 3)
-  geolocator: ^13.0.2
+  geolocator: ^14.1.2
   image_picker: ^1.1.2
   flutter_image_compress: ^2.3.0
-  connectivity_plus: ^6.1.0
+  connectivity_plus: ^7.3.1
   hive: ^2.2.3
   hive_flutter: ^1.1.0
 
   # Field Operations dashboard — OpenStreetMap tiles via flutter_map, same
   # no-API-key approach as Dad-frontend's Leaflet-based MapComponent.
-  flutter_map: ^7.0.2
-  latlong2: ^0.9.1
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
 
   # Push Notifications (Phase 3)
-  firebase_core: ^3.8.0
-  firebase_messaging: ^15.1.5
-  flutter_local_notifications: ^18.0.1
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
+  flutter_local_notifications: ^23.0.4
 
   # Charts (Phase 4 — Targets, Reports)
-  fl_chart: ^0.69.0
+  fl_chart: ^1.3.2
 
   # Loading skeletons (Phase 5 — hardening pass)
-  shimmer: ^3.0.0
+  shimmer: ^4.0.0
 
   # Call recording playback (Phase 5 of CALL_RECORDING_PLAN.md) — plays
   # CallLog.recordingUrl, which was modeled but never rendered until now.
@@ -135,9 +135,9 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
   build_runner: ^2.4.13
-  freezed: ^2.5.7
+  freezed: ^4.0.3
   json_serializable: ^6.9.0
-  riverpod_generator: ^2.6.3
+  riverpod_generator: ^4.0.10
 
   flutter_launcher_icons: ^0.14.1
 

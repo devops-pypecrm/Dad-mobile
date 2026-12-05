@@ -8,7 +8,7 @@ import '../domain/whatsapp_template.dart';
 part 'whatsapp_templates_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-WhatsAppTemplatesRepository whatsAppTemplatesRepository(ProviderRef<WhatsAppTemplatesRepository> ref) =>
+WhatsAppTemplatesRepository whatsAppTemplatesRepository(Ref ref) =>
     WhatsAppTemplatesRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/whatsapp-templates` routes

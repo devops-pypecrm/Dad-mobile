@@ -6,8 +6,8 @@ part of 'accounts_page.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$AccountsPageImpl _$$AccountsPageImplFromJson(Map<String, dynamic> json) =>
-    _$AccountsPageImpl(
+_AccountsPage _$AccountsPageFromJson(Map<String, dynamic> json) =>
+    _AccountsPage(
       accounts: (json['accounts'] as List<dynamic>)
           .map((e) => Account.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -16,7 +16,7 @@ _$AccountsPageImpl _$$AccountsPageImplFromJson(Map<String, dynamic> json) =>
       total: (json['total'] as num).toInt(),
     );
 
-Map<String, dynamic> _$$AccountsPageImplToJson(_$AccountsPageImpl instance) =>
+Map<String, dynamic> _$AccountsPageToJson(_AccountsPage instance) =>
     <String, dynamic>{
       'accounts': instance.accounts,
       'page': instance.page,

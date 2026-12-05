@@ -12,7 +12,7 @@ part 'team_target.g.dart';
 /// `SalesTarget` rather than adding an optional field there, since "my
 /// targets" never has an `assignedTo` to show.
 @freezed
-class TeamTarget with _$TeamTarget {
+abstract class TeamTarget with _$TeamTarget {
   const TeamTarget._();
 
   const factory TeamTarget({

@@ -9,7 +9,7 @@ part 'lead_call_history_item.g.dart';
 /// first. Unlike the Timeline/WhatsApp endpoints this isn't normalized
 /// server-side, hence the field names matching `Interaction` directly.
 @freezed
-class LeadCallHistoryItem with _$LeadCallHistoryItem {
+abstract class LeadCallHistoryItem with _$LeadCallHistoryItem {
   const factory LeadCallHistoryItem({
     required String id,
     String? direction,

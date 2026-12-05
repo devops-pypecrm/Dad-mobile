@@ -7,7 +7,7 @@ part 'apk_download_state.freezed.dart';
 /// install/update confirmation dialog has been handed off to — this app has
 /// no way to know whether the user actually completes that system prompt.
 @freezed
-class ApkDownloadState with _$ApkDownloadState {
+abstract class ApkDownloadState with _$ApkDownloadState {
   const factory ApkDownloadState.idle() = ApkDownloadIdle;
 
   const factory ApkDownloadState.downloading({required double progress}) = ApkDownloadInProgress;

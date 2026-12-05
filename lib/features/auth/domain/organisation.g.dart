@@ -6,8 +6,8 @@ part of 'organisation.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$OrganisationImpl _$$OrganisationImplFromJson(Map<String, dynamic> json) =>
-    _$OrganisationImpl(
+_Organisation _$OrganisationFromJson(Map<String, dynamic> json) =>
+    _Organisation(
       id: json['id'] as String,
       name: json['name'] as String,
       slug: json['slug'] as String?,
@@ -21,7 +21,7 @@ _$OrganisationImpl _$$OrganisationImplFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$$OrganisationImplToJson(_$OrganisationImpl instance) =>
+Map<String, dynamic> _$OrganisationToJson(_Organisation instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
@@ -32,20 +32,18 @@ Map<String, dynamic> _$$OrganisationImplToJson(_$OrganisationImpl instance) =>
       'opportunityLeadStatuses': instance.opportunityStages,
     };
 
-_$LeadStatusOptionImpl _$$LeadStatusOptionImplFromJson(
-  Map<String, dynamic> json,
-) => _$LeadStatusOptionImpl(
-  id: json['id'] as String,
-  label: json['label'] as String?,
-  color: json['color'] as String?,
-  isDefault: json['isDefault'] as bool? ?? false,
-);
+_LeadStatusOption _$LeadStatusOptionFromJson(Map<String, dynamic> json) =>
+    _LeadStatusOption(
+      id: json['id'] as String,
+      label: json['label'] as String?,
+      color: json['color'] as String?,
+      isDefault: json['isDefault'] as bool? ?? false,
+    );
 
-Map<String, dynamic> _$$LeadStatusOptionImplToJson(
-  _$LeadStatusOptionImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'label': instance.label,
-  'color': instance.color,
-  'isDefault': instance.isDefault,
-};
+Map<String, dynamic> _$LeadStatusOptionToJson(_LeadStatusOption instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'label': instance.label,
+      'color': instance.color,
+      'isDefault': instance.isDefault,
+    };

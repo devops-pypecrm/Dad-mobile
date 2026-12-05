@@ -10,7 +10,7 @@ part 'emi_schedule_summary.g.dart';
 /// same `EmiSchedule` shape as Opportunity detail's inline EMI section,
 /// plus the linked `opportunity` ref since this list spans opportunities.
 @freezed
-class EmiScheduleSummary with _$EmiScheduleSummary {
+abstract class EmiScheduleSummary with _$EmiScheduleSummary {
   const EmiScheduleSummary._();
 
   const factory EmiScheduleSummary({
@@ -38,7 +38,7 @@ class EmiScheduleSummary with _$EmiScheduleSummary {
 }
 
 @freezed
-class EmiOpportunityRef with _$EmiOpportunityRef {
+abstract class EmiOpportunityRef with _$EmiOpportunityRef {
   const factory EmiOpportunityRef({required String id, required String name}) = _EmiOpportunityRef;
 
   factory EmiOpportunityRef.fromJson(Map<String, dynamic> json) => _$EmiOpportunityRefFromJson(json);

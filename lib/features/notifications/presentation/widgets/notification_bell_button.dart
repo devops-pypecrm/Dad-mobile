@@ -16,7 +16,7 @@ class NotificationBellButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final unreadCount = ref.watch(notificationsControllerProvider).valueOrNull?.unreadCount ?? 0;
+    final unreadCount = ref.watch(notificationsControllerProvider).value?.unreadCount ?? 0;
     final isPanelOpen = ref.watch(notificationPanelOpenProvider);
 
     return IconButton(

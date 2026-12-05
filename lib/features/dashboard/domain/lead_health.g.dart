@@ -6,13 +6,12 @@ part of 'lead_health.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$LeadHealthImpl _$$LeadHealthImplFromJson(Map<String, dynamic> json) =>
-    _$LeadHealthImpl(
-      unattendedLeads: (json['unattendedLeads'] as num?)?.toInt() ?? 0,
-      noActivityLeads: (json['noActivityLeads'] as num?)?.toInt() ?? 0,
-    );
+_LeadHealth _$LeadHealthFromJson(Map<String, dynamic> json) => _LeadHealth(
+  unattendedLeads: (json['unattendedLeads'] as num?)?.toInt() ?? 0,
+  noActivityLeads: (json['noActivityLeads'] as num?)?.toInt() ?? 0,
+);
 
-Map<String, dynamic> _$$LeadHealthImplToJson(_$LeadHealthImpl instance) =>
+Map<String, dynamic> _$LeadHealthToJson(_LeadHealth instance) =>
     <String, dynamic>{
       'unattendedLeads': instance.unattendedLeads,
       'noActivityLeads': instance.noActivityLeads,

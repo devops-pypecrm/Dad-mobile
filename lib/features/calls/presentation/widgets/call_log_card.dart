@@ -92,7 +92,7 @@ class CallLogCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final isOutbound = call.direction == 'outbound';
     final statusColor = _statusColors[call.callStatus] ?? theme.colorScheme.onSurfaceVariant;
-    final isAdmin = isAdminRole(ref.watch(sessionControllerProvider).valueOrNull?.role);
+    final isAdmin = isAdminRole(ref.watch(sessionControllerProvider).value?.role);
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),

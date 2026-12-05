@@ -61,7 +61,7 @@ class _BulkAssignSheetState extends ConsumerState<_BulkAssignSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
+    final session = ref.watch(sessionControllerProvider).value;
     final usersAsync = ref.watch(hierarchyUsersProvider);
     final isLoading = ref.watch(bulkLeadActionsControllerProvider).isLoading;
 

@@ -8,7 +8,7 @@ import '../domain/app_release.dart';
 part 'app_release_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-AppReleaseRepository appReleaseRepository(ProviderRef<AppReleaseRepository> ref) =>
+AppReleaseRepository appReleaseRepository(Ref ref) =>
     AppReleaseRepository(ref.watch(dioProvider));
 
 /// Talks to `/api/app-releases/*`

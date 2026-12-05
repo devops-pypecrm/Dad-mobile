@@ -8,7 +8,7 @@ part 'leads_report_summary.g.dart';
 /// `leads[]` array, for the same "summary cards, not tables" reason as
 /// [SalesBookSummary].
 @freezed
-class LeadsReportSummary with _$LeadsReportSummary {
+abstract class LeadsReportSummary with _$LeadsReportSummary {
   const factory LeadsReportSummary({
     required LeadsReportCounts summary,
   }) = _LeadsReportSummary;
@@ -17,7 +17,7 @@ class LeadsReportSummary with _$LeadsReportSummary {
 }
 
 @freezed
-class LeadsReportCounts with _$LeadsReportCounts {
+abstract class LeadsReportCounts with _$LeadsReportCounts {
   const factory LeadsReportCounts({
     @Default(0) int total,
     @Default(<String, int>{}) Map<String, int> byStage,

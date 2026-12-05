@@ -6,7 +6,7 @@ part 'organisation.g.dart';
 /// Mirrors the subset of Prisma's `Organisation` model (Dad-backend/prisma/schema.prisma)
 /// the mobile client needs. Extra backend fields are ignored on parse.
 @freezed
-class Organisation with _$Organisation {
+abstract class Organisation with _$Organisation {
   const factory Organisation({
     required String id,
     required String name,
@@ -25,11 +25,32 @@ class Organisation with _$Organisation {
     @JsonKey(name: 'opportunityLeadStatuses') List<LeadStatusOption>? opportunityStages,
   }) = _Organisation;
 
-  factory Organisation.fromJson(Map<String, dynamic> json) => _$OrganisationFromJson(json);
+  factory Organisation.fromJson(Map<String, dynamic> json) =>
+      _$OrganisationFromJson(_normalizeOrganisation(json));
+
+  static Map<String, dynamic> _normalizeOrganisation(Map<String, dynamic> json) {
+    List<Map<String, dynamic>>? sanitizeStatuses(dynamic raw) {
+      if (raw is! List) return null;
+      return raw
+          .whereType<Map>()
+          .map((m) => Map<String, dynamic>.from(m))
+          .where((m) => m['id'] != null)
+          .map((m) => {...m, 'id': m['id'].toString()})
+          .toList();
+    }
+
+    return {
+      ...json,
+      'id': (json['id'] ?? '').toString(),
+      'name': (json['name'] as String?) ?? 'Organisation',
+      'leadStatuses': sanitizeStatuses(json['leadStatuses']),
+      'opportunityLeadStatuses': sanitizeStatuses(json['opportunityLeadStatuses']),
+    };
+  }
 }
 
 @freezed
-class LeadStatusOption with _$LeadStatusOption {
+abstract class LeadStatusOption with _$LeadStatusOption {
   const factory LeadStatusOption({
     required String id,
     String? label,

@@ -6,298 +6,188 @@ part of 'lead_notes_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$leadInteractionsHash() => r'381677e8f0782229bce89817f6cd19b89647db3a';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// See also [leadInteractions].
 @ProviderFor(leadInteractions)
-const leadInteractionsProvider = LeadInteractionsFamily();
+final leadInteractionsProvider = LeadInteractionsFamily._();
 
-/// See also [leadInteractions].
-class LeadInteractionsFamily extends Family<AsyncValue<List<Interaction>>> {
-  /// See also [leadInteractions].
-  const LeadInteractionsFamily();
+final class LeadInteractionsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Interaction>>,
+          List<Interaction>,
+          FutureOr<List<Interaction>>
+        >
+    with
+        $FutureModifier<List<Interaction>>,
+        $FutureProvider<List<Interaction>> {
+  LeadInteractionsProvider._({
+    required LeadInteractionsFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'leadInteractionsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// See also [leadInteractions].
-  LeadInteractionsProvider call(String leadId) {
-    return LeadInteractionsProvider(leadId);
+  @override
+  String debugGetCreateSourceHash() => _$leadInteractionsHash();
+
+  @override
+  String toString() {
+    return r'leadInteractionsProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  LeadInteractionsProvider getProviderOverride(
-    covariant LeadInteractionsProvider provider,
-  ) {
-    return call(provider.leadId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<List<Interaction>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'leadInteractionsProvider';
-}
-
-/// See also [leadInteractions].
-class LeadInteractionsProvider
-    extends AutoDisposeFutureProvider<List<Interaction>> {
-  /// See also [leadInteractions].
-  LeadInteractionsProvider(String leadId)
-    : this._internal(
-        (ref) => leadInteractions(ref as LeadInteractionsRef, leadId),
-        from: leadInteractionsProvider,
-        name: r'leadInteractionsProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$leadInteractionsHash,
-        dependencies: LeadInteractionsFamily._dependencies,
-        allTransitiveDependencies:
-            LeadInteractionsFamily._allTransitiveDependencies,
-        leadId: leadId,
-      );
-
-  LeadInteractionsProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.leadId,
-  }) : super.internal();
-
-  final String leadId;
-
-  @override
-  Override overrideWith(
-    FutureOr<List<Interaction>> Function(LeadInteractionsRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: LeadInteractionsProvider._internal(
-        (ref) => create(ref as LeadInteractionsRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        leadId: leadId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<List<Interaction>> createElement() {
-    return _LeadInteractionsProviderElement(this);
+  FutureOr<List<Interaction>> create(Ref ref) {
+    final argument = this.argument as String;
+    return leadInteractions(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is LeadInteractionsProvider && other.leadId == leadId;
+    return other is LeadInteractionsProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, leadId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin LeadInteractionsRef on AutoDisposeFutureProviderRef<List<Interaction>> {
-  /// The parameter `leadId` of this provider.
-  String get leadId;
-}
+String _$leadInteractionsHash() => r'5bf48fa998862e803c458155d895c3e42f0077c7';
 
-class _LeadInteractionsProviderElement
-    extends AutoDisposeFutureProviderElement<List<Interaction>>
-    with LeadInteractionsRef {
-  _LeadInteractionsProviderElement(super.provider);
+final class LeadInteractionsFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<Interaction>>, String> {
+  LeadInteractionsFamily._()
+    : super(
+        retry: null,
+        name: r'leadInteractionsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  LeadInteractionsProvider call(String leadId) =>
+      LeadInteractionsProvider._(argument: leadId, from: this);
 
   @override
-  String get leadId => (origin as LeadInteractionsProvider).leadId;
+  String toString() => r'leadInteractionsProvider';
+}
+
+/// Adding a note only ever needs a loading/error flag — the note list
+/// itself lives in [leadInteractionsProvider], invalidated on success.
+
+@ProviderFor(LeadNotesController)
+final leadNotesControllerProvider = LeadNotesControllerFamily._();
+
+/// Adding a note only ever needs a loading/error flag — the note list
+/// itself lives in [leadInteractionsProvider], invalidated on success.
+final class LeadNotesControllerProvider
+    extends $AsyncNotifierProvider<LeadNotesController, void> {
+  /// Adding a note only ever needs a loading/error flag — the note list
+  /// itself lives in [leadInteractionsProvider], invalidated on success.
+  LeadNotesControllerProvider._({
+    required LeadNotesControllerFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'leadNotesControllerProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$leadNotesControllerHash();
+
+  @override
+  String toString() {
+    return r'leadNotesControllerProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  LeadNotesController create() => LeadNotesController();
+
+  @override
+  bool operator ==(Object other) {
+    return other is LeadNotesControllerProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$leadNotesControllerHash() =>
     r'085119a5604081034f0b4f98f7f8b9f527ce5d1f';
 
-abstract class _$LeadNotesController
-    extends BuildlessAutoDisposeAsyncNotifier<void> {
-  late final String leadId;
-
-  FutureOr<void> build(String leadId);
-}
-
 /// Adding a note only ever needs a loading/error flag — the note list
 /// itself lives in [leadInteractionsProvider], invalidated on success.
-///
-/// Copied from [LeadNotesController].
-@ProviderFor(LeadNotesController)
-const leadNotesControllerProvider = LeadNotesControllerFamily();
 
-/// Adding a note only ever needs a loading/error flag — the note list
-/// itself lives in [leadInteractionsProvider], invalidated on success.
-///
-/// Copied from [LeadNotesController].
-class LeadNotesControllerFamily extends Family<AsyncValue<void>> {
-  /// Adding a note only ever needs a loading/error flag — the note list
-  /// itself lives in [leadInteractionsProvider], invalidated on success.
-  ///
-  /// Copied from [LeadNotesController].
-  const LeadNotesControllerFamily();
-
-  /// Adding a note only ever needs a loading/error flag — the note list
-  /// itself lives in [leadInteractionsProvider], invalidated on success.
-  ///
-  /// Copied from [LeadNotesController].
-  LeadNotesControllerProvider call(String leadId) {
-    return LeadNotesControllerProvider(leadId);
-  }
-
-  @override
-  LeadNotesControllerProvider getProviderOverride(
-    covariant LeadNotesControllerProvider provider,
-  ) {
-    return call(provider.leadId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'leadNotesControllerProvider';
-}
-
-/// Adding a note only ever needs a loading/error flag — the note list
-/// itself lives in [leadInteractionsProvider], invalidated on success.
-///
-/// Copied from [LeadNotesController].
-class LeadNotesControllerProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<LeadNotesController, void> {
-  /// Adding a note only ever needs a loading/error flag — the note list
-  /// itself lives in [leadInteractionsProvider], invalidated on success.
-  ///
-  /// Copied from [LeadNotesController].
-  LeadNotesControllerProvider(String leadId)
-    : this._internal(
-        () => LeadNotesController()..leadId = leadId,
-        from: leadNotesControllerProvider,
+final class LeadNotesControllerFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          LeadNotesController,
+          AsyncValue<void>,
+          void,
+          FutureOr<void>,
+          String
+        > {
+  LeadNotesControllerFamily._()
+    : super(
+        retry: null,
         name: r'leadNotesControllerProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$leadNotesControllerHash,
-        dependencies: LeadNotesControllerFamily._dependencies,
-        allTransitiveDependencies:
-            LeadNotesControllerFamily._allTransitiveDependencies,
-        leadId: leadId,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  LeadNotesControllerProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.leadId,
-  }) : super.internal();
+  /// Adding a note only ever needs a loading/error flag — the note list
+  /// itself lives in [leadInteractionsProvider], invalidated on success.
 
-  final String leadId;
+  LeadNotesControllerProvider call(String leadId) =>
+      LeadNotesControllerProvider._(argument: leadId, from: this);
 
   @override
-  FutureOr<void> runNotifierBuild(covariant LeadNotesController notifier) {
-    return notifier.build(leadId);
-  }
-
-  @override
-  Override overrideWith(LeadNotesController Function() create) {
-    return ProviderOverride(
-      origin: this,
-      override: LeadNotesControllerProvider._internal(
-        () => create()..leadId = leadId,
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        leadId: leadId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeAsyncNotifierProviderElement<LeadNotesController, void>
-  createElement() {
-    return _LeadNotesControllerProviderElement(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is LeadNotesControllerProvider && other.leadId == leadId;
-  }
-
-  @override
-  int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, leadId.hashCode);
-
-    return _SystemHash.finish(hash);
-  }
+  String toString() => r'leadNotesControllerProvider';
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin LeadNotesControllerRef on AutoDisposeAsyncNotifierProviderRef<void> {
-  /// The parameter `leadId` of this provider.
-  String get leadId;
-}
+/// Adding a note only ever needs a loading/error flag — the note list
+/// itself lives in [leadInteractionsProvider], invalidated on success.
 
-class _LeadNotesControllerProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<LeadNotesController, void>
-    with LeadNotesControllerRef {
-  _LeadNotesControllerProviderElement(super.provider);
+abstract class _$LeadNotesController extends $AsyncNotifier<void> {
+  late final _$args = ref.$arg as String;
+  String get leadId => _$args;
 
+  FutureOr<void> build(String leadId);
+  @$mustCallSuper
   @override
-  String get leadId => (origin as LeadNotesControllerProvider).leadId;
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<void>, void>,
+              AsyncValue<void>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

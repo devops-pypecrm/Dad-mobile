@@ -6,24 +6,53 @@ part of 'call_settings_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$callSettingsRepositoryHash() =>
-    r'a83b5f722583b72f7f316702c00773b0814da518';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [callSettingsRepository].
 @ProviderFor(callSettingsRepository)
-final callSettingsRepositoryProvider =
-    Provider<CallSettingsRepository>.internal(
-      callSettingsRepository,
-      name: r'callSettingsRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$callSettingsRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final callSettingsRepositoryProvider = CallSettingsRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef CallSettingsRepositoryRef = ProviderRef<CallSettingsRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class CallSettingsRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CallSettingsRepository,
+          CallSettingsRepository,
+          CallSettingsRepository
+        >
+    with $Provider<CallSettingsRepository> {
+  CallSettingsRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'callSettingsRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$callSettingsRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CallSettingsRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CallSettingsRepository create(Ref ref) {
+    return callSettingsRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CallSettingsRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CallSettingsRepository>(value),
+    );
+  }
+}
+
+String _$callSettingsRepositoryHash() =>
+    r'b47a162c81d276e08a9635a0966d9859a9e35c62';

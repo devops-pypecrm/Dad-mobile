@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, StateProvider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -9,12 +10,12 @@ import '../domain/team_target.dart';
 part 'targets_providers.g.dart';
 
 @riverpod
-Future<List<SalesTarget>> myTargets(AutoDisposeFutureProviderRef<List<SalesTarget>> ref) {
+Future<List<SalesTarget>> myTargets(Ref ref) {
   return ref.watch(targetsRepositoryProvider).getMyTargets(month: _monthKey(ref.watch(targetMonthFilterProvider)));
 }
 
 @riverpod
-Future<List<TeamTarget>> teamTargets(AutoDisposeFutureProviderRef<List<TeamTarget>> ref) {
+Future<List<TeamTarget>> teamTargets(Ref ref) {
   return ref.watch(targetsRepositoryProvider).getTeamTargets(month: _monthKey(ref.watch(targetMonthFilterProvider)));
 }
 

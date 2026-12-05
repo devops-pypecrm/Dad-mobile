@@ -9,7 +9,7 @@ part 'leads_page.g.dart';
 /// (Dad-backend/src/controllers/leadController.ts:173). Note the key is
 /// `pages`, not `totalPages`.
 @freezed
-class LeadsPage with _$LeadsPage {
+abstract class LeadsPage with _$LeadsPage {
   const factory LeadsPage({
     required List<Lead> leads,
     required int page,

@@ -16,7 +16,7 @@ part 'opportunity_payments.g.dart';
 /// any org with a closed-won EMI deal in it. The detail screen still gets
 /// real, non-zero values here since that endpoint sends everything.
 @freezed
-class EmiSchedule with _$EmiSchedule {
+abstract class EmiSchedule with _$EmiSchedule {
   const factory EmiSchedule({
     required String id,
     @Default(0) double totalAmount,
@@ -30,7 +30,7 @@ class EmiSchedule with _$EmiSchedule {
 }
 
 @freezed
-class EmiInstallment with _$EmiInstallment {
+abstract class EmiInstallment with _$EmiInstallment {
   const factory EmiInstallment({
     required String id,
     required int installmentNumber,
@@ -45,7 +45,7 @@ class EmiInstallment with _$EmiInstallment {
 }
 
 @freezed
-class PaymentRecord with _$PaymentRecord {
+abstract class PaymentRecord with _$PaymentRecord {
   const factory PaymentRecord({
     required String id,
     required double amount,

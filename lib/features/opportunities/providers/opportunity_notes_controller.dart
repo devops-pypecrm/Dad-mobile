@@ -8,7 +8,7 @@ part 'opportunity_notes_controller.g.dart';
 
 @riverpod
 Future<List<OpportunityNote>> opportunityNotes(
-  AutoDisposeFutureProviderRef<List<OpportunityNote>> ref,
+  Ref ref,
   String opportunityId,
 ) {
   final repository = ref.watch(opportunitiesRepositoryProvider);

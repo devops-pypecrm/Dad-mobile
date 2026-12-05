@@ -81,7 +81,7 @@ class _LeadHealthFilterSheetState extends ConsumerState<_LeadHealthFilterSheet> 
     // assignee picker use. Length <= 1 means nobody else is visible to
     // filter to at all.
     final usersAsync = ref.watch(scopedUsersProvider);
-    final canFilterByUser = (usersAsync.valueOrNull?.length ?? 0) > 1;
+    final canFilterByUser = (usersAsync.value?.length ?? 0) > 1;
 
     return SafeArea(
       bottom: false,

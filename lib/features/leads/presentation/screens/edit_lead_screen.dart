@@ -126,7 +126,7 @@ class _EditLeadScreenState extends ConsumerState<EditLeadScreen> {
     final editState = ref.watch(editLeadControllerProvider(widget.lead.id));
     final leadStatuses = ref
         .watch(sessionControllerProvider)
-        .valueOrNull
+        .value
         ?.organisation
         .leadStatuses;
 

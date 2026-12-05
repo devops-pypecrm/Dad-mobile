@@ -63,8 +63,13 @@ class SessionController extends _$SessionController {
 
   Future<UserSession?> _restoreSession() async {
     final storage = ref.read(secureStorageServiceProvider);
-    final token = await storage.readToken();
-    if (token == null) return null;
+    final String? token;
+    try {
+      token = await storage.readToken();
+    } catch (_) {
+      return null;
+    }
+    if (token == null || token.isEmpty) return null;
 
     try {
       // Validates the token is still accepted server-side and refreshes
@@ -76,15 +81,25 @@ class SessionController extends _$SessionController {
       return session;
     } on ApiException catch (e) {
       if (e.statusCode == 401) {
-        // The Dio interceptor already cleared storage and will call
-        // forceLogout(); returning null here keeps this build in sync.
+        // Clear any stale token so we land cleanly on LoginScreen.
+        await storage.clear();
         return null;
       }
       // Offline or backend unreachable: fall back to the last known
       // session so the field app stays usable without a network hop.
-      final cached = await storage.readUserInfo();
-      if (cached == null) return null;
-      return UserSession.fromJson(jsonDecode(cached) as Map<String, dynamic>);
+      try {
+        final cached = await storage.readUserInfo();
+        if (cached == null || cached.isEmpty) return null;
+        return UserSession.fromJson(jsonDecode(cached) as Map<String, dynamic>)
+            .copyWith(token: token);
+      } catch (_) {
+        return null;
+      }
+    } catch (_) {
+      // Corrupted payload or unexpected parse failure — reset cleanly to
+      // unauthenticated rather than stranding the provider in AsyncError.
+      await storage.clear();
+      return null;
     }
   }
 
@@ -96,7 +111,7 @@ class SessionController extends _$SessionController {
   /// deliberately does NOT call `_invalidateAccountScopedCaches()` or touch
   /// push registration — nothing account-scoped changed.
   Future<void> refreshFromServer() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     try {
       final repository = ref.read(authRepositoryProvider);
@@ -117,9 +132,13 @@ class SessionController extends _$SessionController {
     state = await AsyncValue.guard(() async {
       final repository = ref.read(authRepositoryProvider);
       final session = await repository.login(email: email, password: password);
+      final token = session.token;
+      if (token == null || token.isEmpty) {
+        throw ApiException('Server did not return an authentication token. Please try again.');
+      }
 
       final storage = ref.read(secureStorageServiceProvider);
-      await storage.saveToken(session.token!);
+      await storage.saveToken(token);
       await storage.saveUserInfo(jsonEncode(session.toJson()));
 
       return session;
@@ -129,8 +148,8 @@ class SessionController extends _$SessionController {
     // its `reRegisterCurrentToken` doc comment) — without this, the newly
     // logged-in account's push notifications would silently stay pointed
     // at whichever account was active before, until the next cold restart.
-    if (state.hasValue) {
-      unawaited(ref.read(pushNotificationsControllerProvider.notifier).reRegisterCurrentToken());
+    if (state.hasValue && state.value != null) {
+      _invalidateAccountScopedCaches();
     }
   }
 
@@ -201,12 +220,23 @@ class SessionController extends _$SessionController {
   }
 
   Future<List<UserSession>> _readSavedAccounts(SecureStorageService storage) async {
-    final json = await storage.readSavedAccountsJson();
-    if (json == null || json.isEmpty) return [];
-    final list = jsonDecode(json) as List<dynamic>;
-    return list
-        .map((e) => UserSession.fromJson(e as Map<String, dynamic>))
-        .toList();
+    try {
+      final json = await storage.readSavedAccountsJson();
+      if (json == null || json.isEmpty) return [];
+      final list = jsonDecode(json);
+      if (list is! List) return [];
+      final parsed = <UserSession>[];
+      for (final item in list) {
+        if (item is Map<String, dynamic>) {
+          try {
+            parsed.add(UserSession.fromJson(item));
+          } catch (_) {}
+        }
+      }
+      return parsed;
+    } catch (_) {
+      return [];
+    }
   }
 
   Future<void> _writeSavedAccounts(SecureStorageService storage, List<UserSession> accounts) {
@@ -243,7 +273,7 @@ class SessionController extends _$SessionController {
     final repository = ref.read(authRepositoryProvider);
     final newSession = await repository.login(email: email, password: password);
     final storage = ref.read(secureStorageServiceProvider);
-    final current = state.valueOrNull;
+    final current = state.value;
 
     if (current != null && current.id == newSession.id) {
       // Same account, re-entered — just refresh its stored token/info in
@@ -281,7 +311,7 @@ class SessionController extends _$SessionController {
     final index = saved.indexWhere((s) => s.id == userId);
     if (index == -1) return;
     final target = saved[index];
-    final previous = state.valueOrNull;
+    final previous = state.value;
 
     // Dio's auth interceptor reads the token fresh from storage on every
     // request, so this alone is enough to make the revalidation call below
@@ -346,7 +376,7 @@ class SessionController extends _$SessionController {
     // Switcher screen — a plain `ShellRoute`, not disposed by navigating
     // away to a sibling top-level route): Riverpod's default rebuild-on-
     // invalidate is "seamless" — it keeps the PREVIOUS account's data
-    // visible via `state.valueOrNull` for however long the fresh fetch
+    // visible via `state.value` for however long the fresh fetch
     // takes, exactly like the deliberate `.copyWithPrevious()` pattern
     // `LeadsList.applyFilters`/etc. use on purpose for a same-user
     // background refresh. That's fine when it's still your own data; it's

@@ -6,146 +6,80 @@ part of 'opportunity_detail_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$opportunityDetailHash() => r'9e0d3d5750a09f3de3a59de6a16566fa6a989907';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// See also [opportunityDetail].
 @ProviderFor(opportunityDetail)
-const opportunityDetailProvider = OpportunityDetailFamily();
+final opportunityDetailProvider = OpportunityDetailFamily._();
 
-/// See also [opportunityDetail].
-class OpportunityDetailFamily extends Family<AsyncValue<Opportunity>> {
-  /// See also [opportunityDetail].
-  const OpportunityDetailFamily();
+final class OpportunityDetailProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Opportunity>,
+          Opportunity,
+          FutureOr<Opportunity>
+        >
+    with $FutureModifier<Opportunity>, $FutureProvider<Opportunity> {
+  OpportunityDetailProvider._({
+    required OpportunityDetailFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'opportunityDetailProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// See also [opportunityDetail].
-  OpportunityDetailProvider call(String id) {
-    return OpportunityDetailProvider(id);
+  @override
+  String debugGetCreateSourceHash() => _$opportunityDetailHash();
+
+  @override
+  String toString() {
+    return r'opportunityDetailProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  OpportunityDetailProvider getProviderOverride(
-    covariant OpportunityDetailProvider provider,
-  ) {
-    return call(provider.id);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<Opportunity> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'opportunityDetailProvider';
-}
-
-/// See also [opportunityDetail].
-class OpportunityDetailProvider extends AutoDisposeFutureProvider<Opportunity> {
-  /// See also [opportunityDetail].
-  OpportunityDetailProvider(String id)
-    : this._internal(
-        (ref) => opportunityDetail(ref as OpportunityDetailRef, id),
-        from: opportunityDetailProvider,
-        name: r'opportunityDetailProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$opportunityDetailHash,
-        dependencies: OpportunityDetailFamily._dependencies,
-        allTransitiveDependencies:
-            OpportunityDetailFamily._allTransitiveDependencies,
-        id: id,
-      );
-
-  OpportunityDetailProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.id,
-  }) : super.internal();
-
-  final String id;
-
-  @override
-  Override overrideWith(
-    FutureOr<Opportunity> Function(OpportunityDetailRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: OpportunityDetailProvider._internal(
-        (ref) => create(ref as OpportunityDetailRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        id: id,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<Opportunity> createElement() {
-    return _OpportunityDetailProviderElement(this);
+  FutureOr<Opportunity> create(Ref ref) {
+    final argument = this.argument as String;
+    return opportunityDetail(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is OpportunityDetailProvider && other.id == id;
+    return other is OpportunityDetailProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, id.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin OpportunityDetailRef on AutoDisposeFutureProviderRef<Opportunity> {
-  /// The parameter `id` of this provider.
-  String get id;
-}
+String _$opportunityDetailHash() => r'675bff77ded68a442eef935142ad3e3989468085';
 
-class _OpportunityDetailProviderElement
-    extends AutoDisposeFutureProviderElement<Opportunity>
-    with OpportunityDetailRef {
-  _OpportunityDetailProviderElement(super.provider);
+final class OpportunityDetailFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<Opportunity>, String> {
+  OpportunityDetailFamily._()
+    : super(
+        retry: null,
+        name: r'opportunityDetailProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  OpportunityDetailProvider call(String id) =>
+      OpportunityDetailProvider._(argument: id, from: this);
 
   @override
-  String get id => (origin as OpportunityDetailProvider).id;
+  String toString() => r'opportunityDetailProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

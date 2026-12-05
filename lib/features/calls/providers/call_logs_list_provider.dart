@@ -8,7 +8,7 @@ part 'call_logs_list_provider.g.dart';
 part 'call_logs_list_provider.freezed.dart';
 
 @freezed
-class CallLogsListState with _$CallLogsListState {
+abstract class CallLogsListState with _$CallLogsListState {
   const factory CallLogsListState({
     @Default(<CallLog>[]) List<CallLog> calls,
     @Default(1) int page,
@@ -48,7 +48,7 @@ class CallLogsList extends _$CallLogsList {
   }
 
   Future<void> loadMore() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || current.isLoadingMore || !current.hasMore) return;
 
     state = AsyncValue.data(current.copyWith(isLoadingMore: true));
@@ -76,7 +76,7 @@ class CallLogsList extends _$CallLogsList {
   }
 
   Future<void> search(String? query) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     await _reload(
       search: query,
       direction: current?.direction,
@@ -87,7 +87,7 @@ class CallLogsList extends _$CallLogsList {
   }
 
   Future<void> applyFilters({String? direction, String? status, String? branchId, String? userId}) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     await _reload(
       search: current?.search,
       direction: direction,
@@ -98,7 +98,7 @@ class CallLogsList extends _$CallLogsList {
   }
 
   Future<void> refresh() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     await _reload(
       search: current?.search,
       direction: current?.direction,
@@ -111,7 +111,7 @@ class CallLogsList extends _$CallLogsList {
   /// Removes a call locally once its recording is deleted server-side —
   /// avoids a full list refetch for a single-item change.
   void removeRecordingLocally(String callId) {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     state = AsyncValue.data(
       current.copyWith(

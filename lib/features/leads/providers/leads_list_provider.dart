@@ -8,7 +8,7 @@ part 'leads_list_provider.g.dart';
 part 'leads_list_provider.freezed.dart';
 
 @freezed
-class LeadsListState with _$LeadsListState {
+abstract class LeadsListState with _$LeadsListState {
   const factory LeadsListState({
     @Default(<Lead>[]) List<Lead> leads,
     @Default(1) int page,
@@ -60,7 +60,7 @@ class LeadsList extends _$LeadsList {
   }
 
   Future<void> loadMore() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || current.isLoadingMore || !current.hasMore) return;
 
     state = AsyncValue.data(current.copyWith(isLoadingMore: true));
@@ -105,8 +105,8 @@ class LeadsList extends _$LeadsList {
     String? sortBy,
     String? sortOrder,
   }) async {
-    final current = state.valueOrNull;
-    // `.copyWithPrevious` keeps `state.valueOrNull` returning the *old*
+    final current = state.value;
+    // `.copyWithPrevious` keeps `state.value` returning the *old*
     // list while this fetch is in flight (and if it fails) instead of
     // wiping to a bare loading/error with nothing to show — otherwise a
     // live/dynamic search flashes the whole list to a full skeleton on
@@ -147,7 +147,7 @@ class LeadsList extends _$LeadsList {
   }
 
   Future<void> refresh() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     state = await AsyncValue.guard(() async {
       final repository = ref.read(leadsRepositoryProvider);
       final result = await repository.getLeads(

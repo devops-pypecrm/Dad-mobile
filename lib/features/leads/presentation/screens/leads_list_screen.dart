@@ -69,7 +69,7 @@ class _LeadsListScreenState extends ConsumerState<LeadsListScreen> {
   }
 
   void _search(String query) {
-    final current = ref.read(leadsListProvider).valueOrNull;
+    final current = ref.read(leadsListProvider).value;
     ref
         .read(leadsListProvider.notifier)
         .applyFilters(
@@ -94,7 +94,7 @@ class _LeadsListScreenState extends ConsumerState<LeadsListScreen> {
   }
 
   void _applySort(String sortBy, String sortOrder) {
-    final current = ref.read(leadsListProvider).valueOrNull;
+    final current = ref.read(leadsListProvider).value;
     ref
         .read(leadsListProvider.notifier)
         .applyFilters(
@@ -117,7 +117,7 @@ class _LeadsListScreenState extends ConsumerState<LeadsListScreen> {
     bool branch = false,
     bool dateRange = false,
   }) {
-    final current = ref.read(leadsListProvider).valueOrNull;
+    final current = ref.read(leadsListProvider).value;
     ref
         .read(leadsListProvider.notifier)
         .applyFilters(
@@ -136,7 +136,7 @@ class _LeadsListScreenState extends ConsumerState<LeadsListScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(leadsListProvider);
-    final data = state.valueOrNull;
+    final data = state.value;
 
     return Scaffold(
       appBar: _selectionMode
@@ -523,12 +523,12 @@ class _ActiveFilterChips extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final leadStatuses = ref
         .watch(sessionControllerProvider)
-        .valueOrNull
+        .value
         ?.organisation
         .leadStatuses;
-    final users = ref.watch(hierarchyUsersProvider).valueOrNull ?? const [];
+    final users = ref.watch(hierarchyUsersProvider).value ?? const [];
     final branches =
-        ref.watch(dashboardBranchesProvider).valueOrNull ?? const [];
+        ref.watch(dashboardBranchesProvider).value ?? const [];
 
     String statusLabel(String id) {
       final match = withShuffledStatus(leadStatuses).where((o) => o.id == id);

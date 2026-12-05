@@ -11,7 +11,7 @@ part 'notifications_page.g.dart';
 /// unfiltered query server-side — not derived from `notifications.length`,
 /// so it stays correct even when a `type`/`isRead` filter narrows the list.
 @freezed
-class NotificationsPage with _$NotificationsPage {
+abstract class NotificationsPage with _$NotificationsPage {
   const factory NotificationsPage({
     @Default([]) List<AppNotification> notifications,
     @Default(0) int unreadCount,

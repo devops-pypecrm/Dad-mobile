@@ -8,7 +8,7 @@ import '../domain/hierarchy_user.dart';
 part 'users_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-UsersRepository usersRepository(ProviderRef<UsersRepository> ref) =>
+UsersRepository usersRepository(Ref ref) =>
     UsersRepository(ref.watch(dioProvider));
 
 class UsersRepository {

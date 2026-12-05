@@ -8,7 +8,7 @@ part 'lead_re_enquiry_history.g.dart';
 /// A `FollowUp` row merged into the same timeline as re-enquiry events —
 /// only present on `type: 'follow_up'` events.
 @freezed
-class ReEnquiryFollowUpRef with _$ReEnquiryFollowUpRef {
+abstract class ReEnquiryFollowUpRef with _$ReEnquiryFollowUpRef {
   const factory ReEnquiryFollowUpRef({
     required String id,
     String? subject,
@@ -34,7 +34,7 @@ class ReEnquiryFollowUpRef with _$ReEnquiryFollowUpRef {
 /// which, since only a full snapshot carries [phone]/[email] and can be
 /// split into a genuinely separate lead with real contact details.
 @freezed
-class LeadReEnquiryEvent with _$LeadReEnquiryEvent {
+abstract class LeadReEnquiryEvent with _$LeadReEnquiryEvent {
   const factory LeadReEnquiryEvent({
     // Null for `type: 'follow_up'` events — only re_enquiry events index
     // into `sourceDetails.reEnquiries[]`/the interaction array, which is
@@ -64,7 +64,7 @@ class LeadReEnquiryEvent with _$LeadReEnquiryEvent {
 }
 
 @freezed
-class LeadReEnquiryHistory with _$LeadReEnquiryHistory {
+abstract class LeadReEnquiryHistory with _$LeadReEnquiryHistory {
   const factory LeadReEnquiryHistory({
     required String leadId,
     required String currentName,

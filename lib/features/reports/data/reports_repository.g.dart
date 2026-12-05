@@ -6,22 +6,52 @@ part of 'reports_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$reportsRepositoryHash() => r'1f0048916ca74e41cb082c4704bc11cc9d6e766b';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [reportsRepository].
 @ProviderFor(reportsRepository)
-final reportsRepositoryProvider = Provider<ReportsRepository>.internal(
-  reportsRepository,
-  name: r'reportsRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$reportsRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final reportsRepositoryProvider = ReportsRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef ReportsRepositoryRef = ProviderRef<ReportsRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class ReportsRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ReportsRepository,
+          ReportsRepository,
+          ReportsRepository
+        >
+    with $Provider<ReportsRepository> {
+  ReportsRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'reportsRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$reportsRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ReportsRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ReportsRepository create(Ref ref) {
+    return reportsRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ReportsRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ReportsRepository>(value),
+    );
+  }
+}
+
+String _$reportsRepositoryHash() => r'eb8f326d7af26cdfbba8964946e1de78d8d60f07';

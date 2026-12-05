@@ -9,7 +9,7 @@ part 'hierarchy_user.g.dart';
 /// walk the reporting tree (same shape `AssignLeadDialog.tsx` and the web
 /// Leads list's Owner filter both consume).
 @freezed
-class HierarchyUser with _$HierarchyUser {
+abstract class HierarchyUser with _$HierarchyUser {
   const HierarchyUser._();
 
   const factory HierarchyUser({

@@ -10,7 +10,7 @@ part 'sales_forecast.g.dart';
 /// `weightedForecast` to the same value as `totalPipeline` (an existing
 /// backend quirk, not something to silently "fix" client-side).
 @freezed
-class SalesForecast with _$SalesForecast {
+abstract class SalesForecast with _$SalesForecast {
   const factory SalesForecast({
     @Default(0) double weightedForecast,
     @Default(0) double totalPipeline,

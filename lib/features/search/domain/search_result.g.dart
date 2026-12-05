@@ -6,8 +6,8 @@ part of 'search_result.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SearchResultImpl _$$SearchResultImplFromJson(Map<String, dynamic> json) =>
-    _$SearchResultImpl(
+_SearchResult _$SearchResultFromJson(Map<String, dynamic> json) =>
+    _SearchResult(
       id: json['id'] as String,
       type: json['type'] as String,
       title: json['title'] as String,
@@ -21,7 +21,7 @@ _$SearchResultImpl _$$SearchResultImplFromJson(Map<String, dynamic> json) =>
           : DateTime.parse(json['createdAt'] as String),
     );
 
-Map<String, dynamic> _$$SearchResultImplToJson(_$SearchResultImpl instance) =>
+Map<String, dynamic> _$SearchResultToJson(_SearchResult instance) =>
     <String, dynamic>{
       'id': instance.id,
       'type': instance.type,

@@ -11,7 +11,7 @@ part 'interaction.g.dart';
 /// the backend's `InteractionType` enum also covers call/email/meeting/
 /// whatsapp entries that may show up in this same feed if logged elsewhere.
 @freezed
-class Interaction with _$Interaction {
+abstract class Interaction with _$Interaction {
   const factory Interaction({
     required String id,
     required String type,
@@ -26,7 +26,7 @@ class Interaction with _$Interaction {
 }
 
 @freezed
-class InteractionAuthor with _$InteractionAuthor {
+abstract class InteractionAuthor with _$InteractionAuthor {
   const factory InteractionAuthor({String? firstName, String? lastName}) =
       _InteractionAuthor;
 

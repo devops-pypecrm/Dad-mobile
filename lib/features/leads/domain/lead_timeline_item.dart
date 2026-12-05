@@ -11,7 +11,7 @@ part 'lead_timeline_item.g.dart';
 /// client-side (see [LeadTimelineList]) since WhatsApp activity has its own
 /// dedicated tabs, matching `TimelineFeed.tsx`'s own filter.
 @freezed
-class LeadTimelineItem with _$LeadTimelineItem {
+abstract class LeadTimelineItem with _$LeadTimelineItem {
   const factory LeadTimelineItem({
     required String id,
     required String type,
@@ -28,7 +28,7 @@ class LeadTimelineItem with _$LeadTimelineItem {
 }
 
 @freezed
-class LeadTimelineActor with _$LeadTimelineActor {
+abstract class LeadTimelineActor with _$LeadTimelineActor {
   const factory LeadTimelineActor({
     required String firstName,
     String? lastName,
@@ -39,7 +39,7 @@ class LeadTimelineActor with _$LeadTimelineActor {
 }
 
 @freezed
-class LeadTimelineMeta with _$LeadTimelineMeta {
+abstract class LeadTimelineMeta with _$LeadTimelineMeta {
   const factory LeadTimelineMeta({
     String? direction,
     double? duration,

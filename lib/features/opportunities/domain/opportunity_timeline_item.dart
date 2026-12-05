@@ -16,7 +16,7 @@ part 'opportunity_timeline_item.g.dart';
 /// location for events), and nothing here needs more than a handful of
 /// keyed lookups, so a full per-type model would be pure ceremony.
 @freezed
-class OpportunityTimelineItem with _$OpportunityTimelineItem {
+abstract class OpportunityTimelineItem with _$OpportunityTimelineItem {
   const factory OpportunityTimelineItem({
     required String id,
     required String type,
@@ -33,7 +33,7 @@ class OpportunityTimelineItem with _$OpportunityTimelineItem {
 }
 
 @freezed
-class TimelineActor with _$TimelineActor {
+abstract class TimelineActor with _$TimelineActor {
   const factory TimelineActor({
     required String firstName,
     String? lastName,

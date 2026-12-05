@@ -10,6 +10,7 @@ import '../../../../core/widgets/list_skeleton.dart';
 import '../../../auth/providers/session_provider.dart';
 import '../../../users/domain/hierarchy_user.dart';
 import '../../../users/providers/users_provider.dart';
+import '../../data/opportunities_repository.dart';
 import '../../providers/opportunities_list_provider.dart';
 import '../widgets/opportunities_filter_sheet.dart';
 import '../widgets/opportunity_card.dart';
@@ -35,6 +36,107 @@ class OpportunitiesListScreen extends ConsumerStatefulWidget {
 class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScreen> {
   final _scrollController = ScrollController();
   final _searchController = TextEditingController();
+  List<Map<String, dynamic>> _pendingLostApprovals = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(_loadPendingLostApprovals);
+  }
+
+  Future<void> _loadPendingLostApprovals() async {
+    try {
+      final list = await ref.read(opportunitiesRepositoryProvider).getPendingLostApprovals();
+      if (mounted) setState(() => _pendingLostApprovals = list);
+    } catch (_) {
+      // Ignore if not a manager or offline
+    }
+  }
+
+  void _showPendingLostApprovalsSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Pending Closed Lost Approvals (${_pendingLostApprovals.length})',
+                    style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 12),
+                  Flexible(
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      itemCount: _pendingLostApprovals.length,
+                      separatorBuilder: (_, __) => const Divider(height: 16),
+                      itemBuilder: (ctx, index) {
+                        final opp = _pendingLostApprovals[index];
+                        final reqBy = opp['lostRequestedBy'] as Map<String, dynamic>?;
+                        final reqName = reqBy != null
+                            ? '${reqBy['firstName'] ?? ''} ${reqBy['lastName'] ?? ''}'.trim()
+                            : 'Team member';
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              opp['name']?.toString() ?? 'Opportunity',
+                              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'By $reqName — "${opp['lostReason'] ?? ''}"',
+                              style: TextStyle(fontSize: 13, color: Theme.of(ctx).colorScheme.onSurfaceVariant),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                FilledButton.icon(
+                                  onPressed: () async {
+                                    await ref.read(opportunitiesRepositoryProvider).approveLostOpportunity(opp['id'].toString());
+                                    if (!mounted) return;
+                                    setState(() => _pendingLostApprovals = _pendingLostApprovals.where((e) => e['id'] != opp['id']).toList());
+                                    setSheetState(() {});
+                                    ref.invalidate(opportunitiesListProvider);
+                                    if (_pendingLostApprovals.isEmpty && ctx.mounted) Navigator.pop(ctx);
+                                  },
+                                  icon: const Icon(Icons.check, size: 16),
+                                  label: const Text('Approve'),
+                                ),
+                                const SizedBox(width: 8),
+                                OutlinedButton.icon(
+                                  onPressed: () async {
+                                    await ref.read(opportunitiesRepositoryProvider).rejectLostOpportunity(opp['id'].toString());
+                                    if (!mounted) return;
+                                    setState(() => _pendingLostApprovals = _pendingLostApprovals.where((e) => e['id'] != opp['id']).toList());
+                                    setSheetState(() {});
+                                    ref.invalidate(opportunitiesListProvider);
+                                    if (_pendingLostApprovals.isEmpty && ctx.mounted) Navigator.pop(ctx);
+                                  },
+                                  icon: const Icon(Icons.close, size: 16),
+                                  label: const Text('Reject'),
+                                ),
+                              ],
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
 
   @override
   void dispose() {
@@ -44,7 +146,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
   }
 
   void _search(String query) {
-    final current = ref.read(opportunitiesListProvider).valueOrNull;
+    final current = ref.read(opportunitiesListProvider).value;
     ref.read(opportunitiesListProvider.notifier).applyFilters(
           search: query.trim().isEmpty ? null : query.trim(),
           stage: current?.stage,
@@ -58,7 +160,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
   }
 
   void _setScope(OpportunitiesScope scope) {
-    final current = ref.read(opportunitiesListProvider).valueOrNull;
+    final current = ref.read(opportunitiesListProvider).value;
     ref.read(opportunitiesListProvider.notifier).applyFilters(
           search: current?.search,
           stage: current?.stage,
@@ -75,7 +177,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
   }
 
   void _clearFilter({bool stage = false, bool type = false, bool source = false, bool owner = false, bool dateRange = false}) {
-    final current = ref.read(opportunitiesListProvider).valueOrNull;
+    final current = ref.read(opportunitiesListProvider).value;
     ref.read(opportunitiesListProvider.notifier).applyFilters(
           search: current?.search,
           stage: stage ? null : current?.stage,
@@ -91,10 +193,10 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(opportunitiesListProvider);
-    final data = state.valueOrNull;
+    final data = state.value;
 
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
-    final hierarchyUsers = ref.watch(hierarchyUsersProvider).valueOrNull ?? const [];
+    final session = ref.watch(sessionControllerProvider).value;
+    final hierarchyUsers = ref.watch(hierarchyUsersProvider).value ?? const [];
     final hasDirectReports = session != null && hierarchyUsers.any((u) => u.reportsToId == session.id);
     // Same two-part gate as web's `showTeamTab = isManager(currentUser) ||
     // hasDirectReports` (Dad-frontend/src/pages/opportunities/index.tsx) —
@@ -131,6 +233,35 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
               child: _ScopeToggle(
                 scope: data?.scope ?? OpportunitiesScope.team,
                 onChanged: _setScope,
+              ),
+            ),
+          if (_pendingLostApprovals.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+              child: InkWell(
+                onTap: _showPendingLostApprovalsSheet,
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.amber.shade50,
+                    border: Border.all(color: Colors.amber.shade300),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.pending_actions, size: 18, color: Colors.amber.shade800),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '${_pendingLostApprovals.length} Closed Lost approval(s) pending',
+                          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Colors.amber.shade900),
+                        ),
+                      ),
+                      Text('Review', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12, color: Colors.amber.shade900)),
+                    ],
+                  ),
+                ),
               ),
             ),
           Padding(

@@ -13,7 +13,7 @@ part 'product.g.dart';
 /// still aren't exposed in Dad-frontend's form either, so there's nothing
 /// to port for those yet.
 @freezed
-class Product with _$Product {
+abstract class Product with _$Product {
   const factory Product({
     required String id,
     required String name,

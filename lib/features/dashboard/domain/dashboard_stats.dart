@@ -7,7 +7,7 @@ part 'dashboard_stats.g.dart';
 /// (Dad-backend/src/controllers/analyticsController.ts:324-350). Displayed
 /// as-is — no client-side math on top of these numbers.
 @freezed
-class DashboardStats with _$DashboardStats {
+abstract class DashboardStats with _$DashboardStats {
   const factory DashboardStats({
     @Default(0) int totalLeads,
     @Default(0) int activeOpportunities,
@@ -23,7 +23,7 @@ class DashboardStats with _$DashboardStats {
 }
 
 @freezed
-class LeadCounts with _$LeadCounts {
+abstract class LeadCounts with _$LeadCounts {
   const factory LeadCounts({
     @Default(0) int total,
     @JsonKey(name: 'new') @Default(0) int newCount,
@@ -34,7 +34,7 @@ class LeadCounts with _$LeadCounts {
 }
 
 @freezed
-class OpportunityCounts with _$OpportunityCounts {
+abstract class OpportunityCounts with _$OpportunityCounts {
   const factory OpportunityCounts({
     @Default(0) int total,
     @Default(0) double value,

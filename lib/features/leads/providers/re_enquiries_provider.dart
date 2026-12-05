@@ -9,6 +9,6 @@ part 're_enquiries_provider.g.dart';
 /// (see `LeadsRepository.getReEnquiryLeads`'s doc comment), so this is
 /// just a thin future wrapper, not a list controller like `leadsListProvider`.
 @riverpod
-Future<List<Lead>> reEnquiries(AutoDisposeFutureProviderRef<List<Lead>> ref) {
+Future<List<Lead>> reEnquiries(Ref ref) {
   return ref.watch(leadsRepositoryProvider).getReEnquiryLeads();
 }

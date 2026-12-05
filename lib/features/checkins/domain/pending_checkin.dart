@@ -9,7 +9,7 @@ part 'pending_checkin.g.dart';
 /// .claude/skills/field-force.md's "always attach the original timestamp of
 /// the action, not the timestamp of the sync".
 @freezed
-class PendingCheckIn with _$PendingCheckIn {
+abstract class PendingCheckIn with _$PendingCheckIn {
   const factory PendingCheckIn({
     required String localId,
     required String type,

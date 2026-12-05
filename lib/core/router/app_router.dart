@@ -99,7 +99,7 @@ class AppRoutes {
 }
 
 @Riverpod(keepAlive: true)
-GoRouter goRouter(ProviderRef<GoRouter> ref) {
+GoRouter goRouter(Ref ref) {
   // Built exactly once. Do NOT `ref.watch` session state here — that would
   // recreate the whole GoRouter (and reset navigation) on every auth change.
   // `refreshListenable` re-runs `redirect` on this same instance instead,
@@ -133,7 +133,7 @@ GoRouter goRouter(ProviderRef<GoRouter> ref) {
       final animationDone = ref.read(splashAnimationDoneProvider);
       if (location == AppRoutes.splash && !animationDone) return null;
 
-      final isLoggedIn = sessionAsync.valueOrNull != null;
+      final isLoggedIn = sessionAsync.value != null;
       final isOnLogin = location == AppRoutes.login;
 
       if (!isLoggedIn) {
@@ -339,7 +339,7 @@ DateTime? _parseUtcFilterDate(String? raw) {
 /// refresh mechanism so the guard above re-evaluates whenever the session
 /// AsyncValue changes (login, logout, forced 401 logout).
 class GoRouterRefreshStream extends ChangeNotifier {
-  GoRouterRefreshStream(ProviderRef<GoRouter> ref) {
+  GoRouterRefreshStream(Ref ref) {
     ref.listen(sessionControllerProvider, (_, _) => notifyListeners());
     ref.listen(splashAnimationDoneProvider, (_, _) => notifyListeners());
   }

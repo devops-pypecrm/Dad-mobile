@@ -14,7 +14,7 @@ part 'lead_health_list_provider.freezed.dart';
 enum LeadHealthKind { unattended, noActivity }
 
 @freezed
-class LeadHealthListState with _$LeadHealthListState {
+abstract class LeadHealthListState with _$LeadHealthListState {
   const factory LeadHealthListState({
     @Default(<Lead>[]) List<Lead> leads,
     @Default(1) int page,
@@ -91,7 +91,7 @@ class LeadHealthList extends _$LeadHealthList {
   }
 
   Future<void> loadMore() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || current.isLoadingMore || !current.hasMore) return;
 
     state = AsyncValue.data(current.copyWith(isLoadingMore: true));

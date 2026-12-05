@@ -6,8 +6,8 @@ part of 'top_performer.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$TopPerformerImpl _$$TopPerformerImplFromJson(Map<String, dynamic> json) =>
-    _$TopPerformerImpl(
+_TopPerformer _$TopPerformerFromJson(Map<String, dynamic> json) =>
+    _TopPerformer(
       id: json['id'] as String,
       name: json['name'] as String,
       email: json['email'] as String?,
@@ -16,7 +16,7 @@ _$TopPerformerImpl _$$TopPerformerImplFromJson(Map<String, dynamic> json) =>
       dealsWon: (json['dealsWon'] as num?)?.toInt() ?? 0,
     );
 
-Map<String, dynamic> _$$TopPerformerImplToJson(_$TopPerformerImpl instance) =>
+Map<String, dynamic> _$TopPerformerToJson(_TopPerformer instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,

@@ -6,9 +6,9 @@ part of 'opportunity_timeline_item.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$OpportunityTimelineItemImpl _$$OpportunityTimelineItemImplFromJson(
+_OpportunityTimelineItem _$OpportunityTimelineItemFromJson(
   Map<String, dynamic> json,
-) => _$OpportunityTimelineItemImpl(
+) => _OpportunityTimelineItem(
   id: json['id'] as String,
   type: json['type'] as String,
   subType: json['subType'] as String?,
@@ -21,8 +21,8 @@ _$OpportunityTimelineItemImpl _$$OpportunityTimelineItemImplFromJson(
   meta: json['meta'] as Map<String, dynamic>? ?? const <String, dynamic>{},
 );
 
-Map<String, dynamic> _$$OpportunityTimelineItemImplToJson(
-  _$OpportunityTimelineItemImpl instance,
+Map<String, dynamic> _$OpportunityTimelineItemToJson(
+  _OpportunityTimelineItem instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'type': instance.type,
@@ -34,13 +34,13 @@ Map<String, dynamic> _$$OpportunityTimelineItemImplToJson(
   'meta': instance.meta,
 };
 
-_$TimelineActorImpl _$$TimelineActorImplFromJson(Map<String, dynamic> json) =>
-    _$TimelineActorImpl(
+_TimelineActor _$TimelineActorFromJson(Map<String, dynamic> json) =>
+    _TimelineActor(
       firstName: json['firstName'] as String,
       lastName: json['lastName'] as String?,
     );
 
-Map<String, dynamic> _$$TimelineActorImplToJson(_$TimelineActorImpl instance) =>
+Map<String, dynamic> _$TimelineActorToJson(_TimelineActor instance) =>
     <String, dynamic>{
       'firstName': instance.firstName,
       'lastName': instance.lastName,

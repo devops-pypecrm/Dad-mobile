@@ -9,7 +9,7 @@ import '../domain/accounts_page.dart';
 part 'accounts_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-AccountsRepository accountsRepository(ProviderRef<AccountsRepository> ref) =>
+AccountsRepository accountsRepository(Ref ref) =>
     AccountsRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/accounts` routes

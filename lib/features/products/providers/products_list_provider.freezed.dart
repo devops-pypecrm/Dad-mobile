@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'products_list_provider.dart';
@@ -9,255 +9,289 @@ part of 'products_list_provider.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$ProductsListState {
-  List<Product> get products => throw _privateConstructorUsedError;
-  int get page => throw _privateConstructorUsedError;
-  int get pages => throw _privateConstructorUsedError;
-  bool get isLoadingMore => throw _privateConstructorUsedError;
-  String? get search => throw _privateConstructorUsedError;
 
-  /// Create a copy of ProductsListState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $ProductsListStateCopyWith<ProductsListState> get copyWith =>
-      throw _privateConstructorUsedError;
+ List<Product> get products; int get page; int get pages; bool get isLoadingMore; String? get search;
+/// Create a copy of ProductsListState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductsListStateCopyWith<ProductsListState> get copyWith => _$ProductsListStateCopyWithImpl<ProductsListState>(this as ProductsListState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProductsListState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsListState&&const DeepCollectionEquality().equals(other.products, _this.products)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.pages, _this.pages) || other.pages == _this.pages)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.search, _this.search) || other.search == _this.search));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ProductsListState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.products),_this.page,_this.pages,_this.isLoadingMore,_this.search);
+}
+
+@override
+String toString() {
+  final _this = this as ProductsListState;
+  return 'ProductsListState(products: ${_this.products}, page: ${_this.page}, pages: ${_this.pages}, isLoadingMore: ${_this.isLoadingMore}, search: ${_this.search})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ProductsListStateCopyWith<$Res> {
-  factory $ProductsListStateCopyWith(
-    ProductsListState value,
-    $Res Function(ProductsListState) then,
-  ) = _$ProductsListStateCopyWithImpl<$Res, ProductsListState>;
-  @useResult
-  $Res call({
-    List<Product> products,
-    int page,
-    int pages,
-    bool isLoadingMore,
-    String? search,
-  });
-}
+abstract mixin class $ProductsListStateCopyWith<$Res>  {
+  factory $ProductsListStateCopyWith(ProductsListState value, $Res Function(ProductsListState) _then) = _$ProductsListStateCopyWithImpl;
+@useResult
+$Res call({
+ List<Product> products, int page, int pages, bool isLoadingMore, String? search
+});
 
+
+
+
+}
 /// @nodoc
-class _$ProductsListStateCopyWithImpl<$Res, $Val extends ProductsListState>
+class _$ProductsListStateCopyWithImpl<$Res>
     implements $ProductsListStateCopyWith<$Res> {
-  _$ProductsListStateCopyWithImpl(this._value, this._then);
+  _$ProductsListStateCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ProductsListState _self;
+  final $Res Function(ProductsListState) _then;
 
-  /// Create a copy of ProductsListState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? products = null,
-    Object? page = null,
-    Object? pages = null,
-    Object? isLoadingMore = null,
-    Object? search = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            products: null == products
-                ? _value.products
-                : products // ignore: cast_nullable_to_non_nullable
-                      as List<Product>,
-            page: null == page
-                ? _value.page
-                : page // ignore: cast_nullable_to_non_nullable
-                      as int,
-            pages: null == pages
-                ? _value.pages
-                : pages // ignore: cast_nullable_to_non_nullable
-                      as int,
-            isLoadingMore: null == isLoadingMore
-                ? _value.isLoadingMore
-                : isLoadingMore // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            search: freezed == search
-                ? _value.search
-                : search // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of ProductsListState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? products = null,Object? page = null,Object? pages = null,Object? isLoadingMore = null,Object? search = freezed,}) {
+  return _then(ProductsListState(
+products: null == products ? _self.products : products // ignore: cast_nullable_to_non_nullable
+as List<Product>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,pages: null == pages ? _self.pages : pages // ignore: cast_nullable_to_non_nullable
+as int,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProductsListState].
+extension ProductsListStatePatterns on ProductsListState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductsListState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProductsListState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductsListState value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProductsListState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductsListState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProductsListState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Product> products,  int page,  int pages,  bool isLoadingMore,  String? search)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProductsListState() when $default != null:
+return $default(_that.products,_that.page,_that.pages,_that.isLoadingMore,_that.search);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Product> products,  int page,  int pages,  bool isLoadingMore,  String? search)  $default,) {final _that = this;
+switch (_that) {
+case _ProductsListState():
+return $default(_that.products,_that.page,_that.pages,_that.isLoadingMore,_that.search);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Product> products,  int page,  int pages,  bool isLoadingMore,  String? search)?  $default,) {final _that = this;
+switch (_that) {
+case _ProductsListState() when $default != null:
+return $default(_that.products,_that.page,_that.pages,_that.isLoadingMore,_that.search);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$ProductsListStateImplCopyWith<$Res>
-    implements $ProductsListStateCopyWith<$Res> {
-  factory _$$ProductsListStateImplCopyWith(
-    _$ProductsListStateImpl value,
-    $Res Function(_$ProductsListStateImpl) then,
-  ) = __$$ProductsListStateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    List<Product> products,
-    int page,
-    int pages,
-    bool isLoadingMore,
-    String? search,
-  });
+
+
+class _ProductsListState extends ProductsListState {
+  const _ProductsListState({ List<Product> products = const <Product>[], this.page = 1, this.pages = 1, this.isLoadingMore = false, this.search}): _products = products,super._();
+  
+
+ final  List<Product> _products;
+@override@JsonKey() List<Product> get products {
+  if (_products is EqualUnmodifiableListView) return _products;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_products);
 }
 
-/// @nodoc
-class __$$ProductsListStateImplCopyWithImpl<$Res>
-    extends _$ProductsListStateCopyWithImpl<$Res, _$ProductsListStateImpl>
-    implements _$$ProductsListStateImplCopyWith<$Res> {
-  __$$ProductsListStateImplCopyWithImpl(
-    _$ProductsListStateImpl _value,
-    $Res Function(_$ProductsListStateImpl) _then,
-  ) : super(_value, _then);
+@override@JsonKey() final  int page;
+@override@JsonKey() final  int pages;
+@override@JsonKey() final  bool isLoadingMore;
+@override final  String? search;
 
-  /// Create a copy of ProductsListState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? products = null,
-    Object? page = null,
-    Object? pages = null,
-    Object? isLoadingMore = null,
-    Object? search = freezed,
-  }) {
-    return _then(
-      _$ProductsListStateImpl(
-        products: null == products
-            ? _value._products
-            : products // ignore: cast_nullable_to_non_nullable
-                  as List<Product>,
-        page: null == page
-            ? _value.page
-            : page // ignore: cast_nullable_to_non_nullable
-                  as int,
-        pages: null == pages
-            ? _value.pages
-            : pages // ignore: cast_nullable_to_non_nullable
-                  as int,
-        isLoadingMore: null == isLoadingMore
-            ? _value.isLoadingMore
-            : isLoadingMore // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        search: freezed == search
-            ? _value.search
-            : search // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Create a copy of ProductsListState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProductsListStateCopyWith<_ProductsListState> get copyWith => __$ProductsListStateCopyWithImpl<_ProductsListState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductsListState&&const DeepCollectionEquality().equals(other.products, _products)&&(identical(other.page, page) || other.page == page)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.search, search) || other.search == search));
 }
 
-/// @nodoc
 
-class _$ProductsListStateImpl extends _ProductsListState {
-  const _$ProductsListStateImpl({
-    final List<Product> products = const <Product>[],
-    this.page = 1,
-    this.pages = 1,
-    this.isLoadingMore = false,
-    this.search,
-  }) : _products = products,
-       super._();
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_products),page,pages,isLoadingMore,search);
+}
 
-  final List<Product> _products;
-  @override
-  @JsonKey()
-  List<Product> get products {
-    if (_products is EqualUnmodifiableListView) return _products;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_products);
-  }
-
-  @override
-  @JsonKey()
-  final int page;
-  @override
-  @JsonKey()
-  final int pages;
-  @override
-  @JsonKey()
-  final bool isLoadingMore;
-  @override
-  final String? search;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'ProductsListState(products: $products, page: $page, pages: $pages, isLoadingMore: $isLoadingMore, search: $search)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ProductsListStateImpl &&
-            const DeepCollectionEquality().equals(other._products, _products) &&
-            (identical(other.page, page) || other.page == page) &&
-            (identical(other.pages, pages) || other.pages == pages) &&
-            (identical(other.isLoadingMore, isLoadingMore) ||
-                other.isLoadingMore == isLoadingMore) &&
-            (identical(other.search, search) || other.search == search));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_products),
-    page,
-    pages,
-    isLoadingMore,
-    search,
-  );
-
-  /// Create a copy of ProductsListState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ProductsListStateImplCopyWith<_$ProductsListStateImpl> get copyWith =>
-      __$$ProductsListStateImplCopyWithImpl<_$ProductsListStateImpl>(
-        this,
-        _$identity,
-      );
 }
 
-abstract class _ProductsListState extends ProductsListState {
-  const factory _ProductsListState({
-    final List<Product> products,
-    final int page,
-    final int pages,
-    final bool isLoadingMore,
-    final String? search,
-  }) = _$ProductsListStateImpl;
-  const _ProductsListState._() : super._();
 
-  @override
-  List<Product> get products;
-  @override
-  int get page;
-  @override
-  int get pages;
-  @override
-  bool get isLoadingMore;
-  @override
-  String? get search;
-
-  /// Create a copy of ProductsListState
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ProductsListStateImplCopyWith<_$ProductsListStateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$ProductsListStateCopyWith<$Res> implements $ProductsListStateCopyWith<$Res> {
+  factory _$ProductsListStateCopyWith(_ProductsListState value, $Res Function(_ProductsListState) _then) = __$ProductsListStateCopyWithImpl;
+@override @useResult
+$Res call({
+ List<Product> products, int page, int pages, bool isLoadingMore, String? search
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProductsListStateCopyWithImpl<$Res>
+    implements _$ProductsListStateCopyWith<$Res> {
+  __$ProductsListStateCopyWithImpl(this._self, this._then);
+
+  final _ProductsListState _self;
+  final $Res Function(_ProductsListState) _then;
+
+/// Create a copy of ProductsListState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? products = null,Object? page = null,Object? pages = null,Object? isLoadingMore = null,Object? search = freezed,}) {
+  return _then(_ProductsListState(
+products: null == products ? _self._products : products // ignore: cast_nullable_to_non_nullable
+as List<Product>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,pages: null == pages ? _self.pages : pages // ignore: cast_nullable_to_non_nullable
+as int,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on

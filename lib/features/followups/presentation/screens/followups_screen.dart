@@ -82,7 +82,7 @@ class _FollowUpsScreenState extends ConsumerState<FollowUpsScreen> {
     // in the search box impossible — the TextField itself got unmounted
     // mid-input). Only the very first load (no data at all yet) falls back
     // to the full skeleton/error views.
-    final state = stateAsync.valueOrNull;
+    final state = stateAsync.value;
     final isRefreshing = stateAsync.isLoading;
 
     return Scaffold(

@@ -7,7 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'photo_service.g.dart';
 
 @Riverpod(keepAlive: true)
-PhotoService photoService(ProviderRef<PhotoService> ref) => PhotoService();
+PhotoService photoService(Ref ref) => PhotoService();
 
 /// Captures a photo (camera) and compresses it client-side before it's ever
 /// uploaded — per app-pre/mobile/DEPENDENCIES.MD's `flutter_image_compress`

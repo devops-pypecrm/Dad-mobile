@@ -14,7 +14,7 @@ part 'app_notification.g.dart';
 /// deep-linking today (the web app doesn't do this either, see
 /// Dad-frontend/src/components/shared/NotificationPopover.tsx).
 @freezed
-class AppNotification with _$AppNotification {
+abstract class AppNotification with _$AppNotification {
   const factory AppNotification({
     required String id,
     required String title,

@@ -6,8 +6,10 @@ part of 'branch.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$BranchImpl _$$BranchImplFromJson(Map<String, dynamic> json) =>
-    _$BranchImpl(id: json['id'] as String, name: json['name'] as String);
+_Branch _$BranchFromJson(Map<String, dynamic> json) =>
+    _Branch(id: json['id'] as String, name: json['name'] as String);
 
-Map<String, dynamic> _$$BranchImplToJson(_$BranchImpl instance) =>
-    <String, dynamic>{'id': instance.id, 'name': instance.name};
+Map<String, dynamic> _$BranchToJson(_Branch instance) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+};

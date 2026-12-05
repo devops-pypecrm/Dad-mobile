@@ -107,7 +107,7 @@ class FollowUpsListController extends _$FollowUpsListController {
     required String sortBy,
     required String sortOrder,
   }) async {
-    // `.copyWithPrevious` keeps `state.valueOrNull` returning the *old*
+    // `.copyWithPrevious` keeps `state.value` returning the *old*
     // list/counts while this fetch is in flight (and if it fails) instead
     // of wiping to a bare loading/error with nothing to show — otherwise
     // every keystroke in the search box tore down the whole screen
@@ -195,7 +195,7 @@ class FollowUpsListController extends _$FollowUpsListController {
   }
 
   Future<void> refresh() async {
-    final current = state.valueOrNull ?? const FollowUpsListState();
+    final current = state.value ?? const FollowUpsListState();
     await applyFilters(
       search: current.search,
       status: current.status,
@@ -217,7 +217,7 @@ class FollowUpsListController extends _$FollowUpsListController {
   /// filter (the two are alternate "when" views, same as web's single
   /// `filter` URL param). Tapping the already-active card clears it.
   Future<void> setQuickFilter(FollowUpQuickFilter? filter) {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return Future.value();
     final next = current.quickFilter == filter ? null : filter;
     return applyFilters(
@@ -277,7 +277,7 @@ class FollowUpsListController extends _$FollowUpsListController {
   /// Optimistic status change, same "Quick Status" menu as
   /// `FollowUpMobileCard.tsx`. Rolls back on failure.
   Future<void> updateStatus(String id, String status) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
 
     state = AsyncValue.data(current.copyWith(
@@ -303,7 +303,7 @@ class FollowUpsListController extends _$FollowUpsListController {
   /// no error surfaced to the user, nothing on screen changed, and it
   /// looked exactly like "Reschedule doesn't do anything."
   Future<void> reschedule(String id, DateTime dueDate) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) {
       await ref.read(followUpsRepositoryProvider).reschedule(id, dueDate);
       await refresh();

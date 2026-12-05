@@ -7,7 +7,7 @@ part 'call_stats.g.dart';
 /// (Dad-backend/src/controllers/callController.ts `getCallStats`) — same
 /// figures the web `/calls` page's four stat cards show.
 @freezed
-class CallStats with _$CallStats {
+abstract class CallStats with _$CallStats {
   const factory CallStats({
     @Default(0) int totalCalls,
     @Default(0) int outboundCalls,

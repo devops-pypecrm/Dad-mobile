@@ -8,7 +8,7 @@ import '../domain/call_settings.dart';
 part 'call_settings_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-CallSettingsRepository callSettingsRepository(ProviderRef<CallSettingsRepository> ref) =>
+CallSettingsRepository callSettingsRepository(Ref ref) =>
     CallSettingsRepository(ref.watch(dioProvider));
 
 /// `GET`/`PUT /api/call-settings` (Dad-backend/src/controllers/callSettingsController.ts,

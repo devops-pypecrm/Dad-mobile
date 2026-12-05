@@ -10,7 +10,7 @@ import '../domain/user_profile.dart';
 part 'settings_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-SettingsRepository settingsRepository(ProviderRef<SettingsRepository> ref) =>
+SettingsRepository settingsRepository(Ref ref) =>
     SettingsRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/profile` routes

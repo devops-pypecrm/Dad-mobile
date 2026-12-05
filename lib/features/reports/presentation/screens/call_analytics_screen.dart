@@ -125,9 +125,9 @@ class _CallAnalyticsScreenState extends ConsumerState<CallAnalyticsScreen> {
     final end = _apiDate.format(range.end);
     final provider = callBreakdownProvider((startDate: start, endDate: end, branchId: _branchId, userId: null));
     final reportAsync = ref.watch(provider);
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
+    final session = ref.watch(sessionControllerProvider).value;
     final isAdmin = isAdminRole(session?.role);
-    final branches = isAdmin ? ref.watch(dashboardBranchesProvider).valueOrNull : null;
+    final branches = isAdmin ? ref.watch(dashboardBranchesProvider).value : null;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Call Analytics')),

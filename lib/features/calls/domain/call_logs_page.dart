@@ -8,7 +8,7 @@ part 'call_logs_page.g.dart';
 /// `GET /api/calls` response — `{ calls, pagination: { page, limit, total, totalPages } }`
 /// (Dad-backend/src/controllers/callController.ts:240-390).
 @freezed
-class CallLogsPage with _$CallLogsPage {
+abstract class CallLogsPage with _$CallLogsPage {
   const factory CallLogsPage({
     @Default(<CallLog>[]) List<CallLog> calls,
     required CallLogsPagination pagination,
@@ -18,7 +18,7 @@ class CallLogsPage with _$CallLogsPage {
 }
 
 @freezed
-class CallLogsPagination with _$CallLogsPagination {
+abstract class CallLogsPagination with _$CallLogsPagination {
   const factory CallLogsPagination({
     @Default(1) int page,
     @Default(20) int limit,

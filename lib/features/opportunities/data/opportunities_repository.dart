@@ -12,7 +12,7 @@ import '../domain/opportunity_timeline_item.dart';
 part 'opportunities_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-OpportunitiesRepository opportunitiesRepository(ProviderRef<OpportunitiesRepository> ref) =>
+OpportunitiesRepository opportunitiesRepository(Ref ref) =>
     OpportunitiesRepository(ref.watch(dioProvider));
 
 /// Talks to Dad-backend's `/api/opportunities` routes
@@ -158,6 +158,37 @@ class OpportunitiesRepository {
         data: {'stage': 'closed_lost', 'lostReason': lostReason},
       );
       return Opportunity.fromJson(response.data!);
+    } on DioException catch (e) {
+      throw ApiException.fromDioException(e);
+    }
+  }
+
+  /// `GET /api/opportunities/lost-approvals` — pending Closed Lost approvals
+  /// for the manager directly above in hierarchy (or admin).
+  Future<List<Map<String, dynamic>>> getPendingLostApprovals() async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>('/opportunities/lost-approvals');
+      final list = response.data?['opportunities'] as List? ?? const [];
+      return list.cast<Map<String, dynamic>>();
+    } on DioException catch (e) {
+      throw ApiException.fromDioException(e);
+    }
+  }
+
+  Future<void> approveLostOpportunity(String id) async {
+    try {
+      await _dio.post<Map<String, dynamic>>('/opportunities/$id/approve-lost');
+    } on DioException catch (e) {
+      throw ApiException.fromDioException(e);
+    }
+  }
+
+  Future<void> rejectLostOpportunity(String id, {String? reason}) async {
+    try {
+      await _dio.post<Map<String, dynamic>>(
+        '/opportunities/$id/reject-lost',
+        data: {if (reason != null && reason.trim().isNotEmpty) 'reason': reason.trim()},
+      );
     } on DioException catch (e) {
       throw ApiException.fromDioException(e);
     }

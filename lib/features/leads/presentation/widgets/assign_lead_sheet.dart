@@ -66,7 +66,7 @@ class _AssignLeadSheetState extends ConsumerState<_AssignLeadSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
+    final session = ref.watch(sessionControllerProvider).value;
     final usersAsync = ref.watch(hierarchyUsersProvider);
     final assignState = ref.watch(assignLeadControllerProvider(widget.lead.id));
 

@@ -6,15 +6,15 @@ part of 'call_log_person.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$CallLogAgentImpl _$$CallLogAgentImplFromJson(Map<String, dynamic> json) =>
-    _$CallLogAgentImpl(
+_CallLogAgent _$CallLogAgentFromJson(Map<String, dynamic> json) =>
+    _CallLogAgent(
       id: json['id'] as String,
       firstName: json['firstName'] as String,
       lastName: json['lastName'] as String?,
       email: json['email'] as String?,
     );
 
-Map<String, dynamic> _$$CallLogAgentImplToJson(_$CallLogAgentImpl instance) =>
+Map<String, dynamic> _$CallLogAgentToJson(_CallLogAgent instance) =>
     <String, dynamic>{
       'id': instance.id,
       'firstName': instance.firstName,
@@ -22,16 +22,15 @@ Map<String, dynamic> _$$CallLogAgentImplToJson(_$CallLogAgentImpl instance) =>
       'email': instance.email,
     };
 
-_$CallLogLeadImpl _$$CallLogLeadImplFromJson(Map<String, dynamic> json) =>
-    _$CallLogLeadImpl(
-      id: json['id'] as String,
-      firstName: json['firstName'] as String?,
-      lastName: json['lastName'] as String?,
-      phone: json['phone'] as String?,
-      company: json['company'] as String?,
-    );
+_CallLogLead _$CallLogLeadFromJson(Map<String, dynamic> json) => _CallLogLead(
+  id: json['id'] as String,
+  firstName: json['firstName'] as String?,
+  lastName: json['lastName'] as String?,
+  phone: json['phone'] as String?,
+  company: json['company'] as String?,
+);
 
-Map<String, dynamic> _$$CallLogLeadImplToJson(_$CallLogLeadImpl instance) =>
+Map<String, dynamic> _$CallLogLeadToJson(_CallLogLead instance) =>
     <String, dynamic>{
       'id': instance.id,
       'firstName': instance.firstName,
@@ -40,17 +39,16 @@ Map<String, dynamic> _$$CallLogLeadImplToJson(_$CallLogLeadImpl instance) =>
       'company': instance.company,
     };
 
-_$CallLogContactImpl _$$CallLogContactImplFromJson(Map<String, dynamic> json) =>
-    _$CallLogContactImpl(
+_CallLogContact _$CallLogContactFromJson(Map<String, dynamic> json) =>
+    _CallLogContact(
       id: json['id'] as String,
       firstName: json['firstName'] as String?,
       lastName: json['lastName'] as String?,
     );
 
-Map<String, dynamic> _$$CallLogContactImplToJson(
-  _$CallLogContactImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'firstName': instance.firstName,
-  'lastName': instance.lastName,
-};
+Map<String, dynamic> _$CallLogContactToJson(_CallLogContact instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+    };

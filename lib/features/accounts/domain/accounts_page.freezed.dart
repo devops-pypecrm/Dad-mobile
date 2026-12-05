@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'accounts_page.dart';
@@ -9,233 +9,292 @@ part of 'accounts_page.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-AccountsPage _$AccountsPageFromJson(Map<String, dynamic> json) {
-  return _AccountsPage.fromJson(json);
-}
 
 /// @nodoc
 mixin _$AccountsPage {
-  List<Account> get accounts => throw _privateConstructorUsedError;
-  int get page => throw _privateConstructorUsedError;
-  int get pages => throw _privateConstructorUsedError;
-  int get total => throw _privateConstructorUsedError;
+
+ List<Account> get accounts; int get page; int get pages; int get total;
+/// Create a copy of AccountsPage
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AccountsPageCopyWith<AccountsPage> get copyWith => _$AccountsPageCopyWithImpl<AccountsPage>(this as AccountsPage, _$identity);
 
   /// Serializes this AccountsPage to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of AccountsPage
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $AccountsPageCopyWith<AccountsPage> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as AccountsPage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccountsPage&&const DeepCollectionEquality().equals(other.accounts, _this.accounts)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.pages, _this.pages) || other.pages == _this.pages)&&(identical(other.total, _this.total) || other.total == _this.total));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as AccountsPage;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.accounts),_this.page,_this.pages,_this.total);
+}
+
+@override
+String toString() {
+  final _this = this as AccountsPage;
+  return 'AccountsPage(accounts: ${_this.accounts}, page: ${_this.page}, pages: ${_this.pages}, total: ${_this.total})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $AccountsPageCopyWith<$Res> {
-  factory $AccountsPageCopyWith(
-    AccountsPage value,
-    $Res Function(AccountsPage) then,
-  ) = _$AccountsPageCopyWithImpl<$Res, AccountsPage>;
-  @useResult
-  $Res call({List<Account> accounts, int page, int pages, int total});
-}
+abstract mixin class $AccountsPageCopyWith<$Res>  {
+  factory $AccountsPageCopyWith(AccountsPage value, $Res Function(AccountsPage) _then) = _$AccountsPageCopyWithImpl;
+@useResult
+$Res call({
+ List<Account> accounts, int page, int pages, int total
+});
 
+
+
+
+}
 /// @nodoc
-class _$AccountsPageCopyWithImpl<$Res, $Val extends AccountsPage>
+class _$AccountsPageCopyWithImpl<$Res>
     implements $AccountsPageCopyWith<$Res> {
-  _$AccountsPageCopyWithImpl(this._value, this._then);
+  _$AccountsPageCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final AccountsPage _self;
+  final $Res Function(AccountsPage) _then;
 
-  /// Create a copy of AccountsPage
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? accounts = null,
-    Object? page = null,
-    Object? pages = null,
-    Object? total = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            accounts: null == accounts
-                ? _value.accounts
-                : accounts // ignore: cast_nullable_to_non_nullable
-                      as List<Account>,
-            page: null == page
-                ? _value.page
-                : page // ignore: cast_nullable_to_non_nullable
-                      as int,
-            pages: null == pages
-                ? _value.pages
-                : pages // ignore: cast_nullable_to_non_nullable
-                      as int,
-            total: null == total
-                ? _value.total
-                : total // ignore: cast_nullable_to_non_nullable
-                      as int,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of AccountsPage
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? accounts = null,Object? page = null,Object? pages = null,Object? total = null,}) {
+  return _then(AccountsPage(
+accounts: null == accounts ? _self.accounts : accounts // ignore: cast_nullable_to_non_nullable
+as List<Account>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,pages: null == pages ? _self.pages : pages // ignore: cast_nullable_to_non_nullable
+as int,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
-abstract class _$$AccountsPageImplCopyWith<$Res>
-    implements $AccountsPageCopyWith<$Res> {
-  factory _$$AccountsPageImplCopyWith(
-    _$AccountsPageImpl value,
-    $Res Function(_$AccountsPageImpl) then,
-  ) = __$$AccountsPageImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({List<Account> accounts, int page, int pages, int total});
 }
 
-/// @nodoc
-class __$$AccountsPageImplCopyWithImpl<$Res>
-    extends _$AccountsPageCopyWithImpl<$Res, _$AccountsPageImpl>
-    implements _$$AccountsPageImplCopyWith<$Res> {
-  __$$AccountsPageImplCopyWithImpl(
-    _$AccountsPageImpl _value,
-    $Res Function(_$AccountsPageImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of AccountsPage
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? accounts = null,
-    Object? page = null,
-    Object? pages = null,
-    Object? total = null,
-  }) {
-    return _then(
-      _$AccountsPageImpl(
-        accounts: null == accounts
-            ? _value._accounts
-            : accounts // ignore: cast_nullable_to_non_nullable
-                  as List<Account>,
-        page: null == page
-            ? _value.page
-            : page // ignore: cast_nullable_to_non_nullable
-                  as int,
-        pages: null == pages
-            ? _value.pages
-            : pages // ignore: cast_nullable_to_non_nullable
-                  as int,
-        total: null == total
-            ? _value.total
-            : total // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [AccountsPage].
+extension AccountsPagePatterns on AccountsPage {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AccountsPage value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AccountsPage() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AccountsPage value)  $default,){
+final _that = this;
+switch (_that) {
+case _AccountsPage():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AccountsPage value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AccountsPage() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Account> accounts,  int page,  int pages,  int total)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AccountsPage() when $default != null:
+return $default(_that.accounts,_that.page,_that.pages,_that.total);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Account> accounts,  int page,  int pages,  int total)  $default,) {final _that = this;
+switch (_that) {
+case _AccountsPage():
+return $default(_that.accounts,_that.page,_that.pages,_that.total);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Account> accounts,  int page,  int pages,  int total)?  $default,) {final _that = this;
+switch (_that) {
+case _AccountsPage() when $default != null:
+return $default(_that.accounts,_that.page,_that.pages,_that.total);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$AccountsPageImpl implements _AccountsPage {
-  const _$AccountsPageImpl({
-    required final List<Account> accounts,
-    required this.page,
-    required this.pages,
-    required this.total,
-  }) : _accounts = accounts;
 
-  factory _$AccountsPageImpl.fromJson(Map<String, dynamic> json) =>
-      _$$AccountsPageImplFromJson(json);
+class _AccountsPage implements AccountsPage {
+  const _AccountsPage({required  List<Account> accounts, required this.page, required this.pages, required this.total}): _accounts = accounts;
+  factory _AccountsPage.fromJson(Map<String, dynamic> json) => _$AccountsPageFromJson(json);
 
-  final List<Account> _accounts;
-  @override
-  List<Account> get accounts {
-    if (_accounts is EqualUnmodifiableListView) return _accounts;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_accounts);
-  }
+ final  List<Account> _accounts;
+@override List<Account> get accounts {
+  if (_accounts is EqualUnmodifiableListView) return _accounts;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_accounts);
+}
 
-  @override
-  final int page;
-  @override
-  final int pages;
-  @override
-  final int total;
+@override final  int page;
+@override final  int pages;
+@override final  int total;
 
-  @override
-  String toString() {
+/// Create a copy of AccountsPage
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AccountsPageCopyWith<_AccountsPage> get copyWith => __$AccountsPageCopyWithImpl<_AccountsPage>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AccountsPageToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AccountsPage&&const DeepCollectionEquality().equals(other.accounts, _accounts)&&(identical(other.page, page) || other.page == page)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_accounts),page,pages,total);
+}
+
+@override
+String toString() {
     return 'AccountsPage(accounts: $accounts, page: $page, pages: $pages, total: $total)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AccountsPageImpl &&
-            const DeepCollectionEquality().equals(other._accounts, _accounts) &&
-            (identical(other.page, page) || other.page == page) &&
-            (identical(other.pages, pages) || other.pages == pages) &&
-            (identical(other.total, total) || other.total == total));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_accounts),
-    page,
-    pages,
-    total,
-  );
-
-  /// Create a copy of AccountsPage
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AccountsPageImplCopyWith<_$AccountsPageImpl> get copyWith =>
-      __$$AccountsPageImplCopyWithImpl<_$AccountsPageImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$AccountsPageImplToJson(this);
-  }
 }
 
-abstract class _AccountsPage implements AccountsPage {
-  const factory _AccountsPage({
-    required final List<Account> accounts,
-    required final int page,
-    required final int pages,
-    required final int total,
-  }) = _$AccountsPageImpl;
 
-  factory _AccountsPage.fromJson(Map<String, dynamic> json) =
-      _$AccountsPageImpl.fromJson;
-
-  @override
-  List<Account> get accounts;
-  @override
-  int get page;
-  @override
-  int get pages;
-  @override
-  int get total;
-
-  /// Create a copy of AccountsPage
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AccountsPageImplCopyWith<_$AccountsPageImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$AccountsPageCopyWith<$Res> implements $AccountsPageCopyWith<$Res> {
+  factory _$AccountsPageCopyWith(_AccountsPage value, $Res Function(_AccountsPage) _then) = __$AccountsPageCopyWithImpl;
+@override @useResult
+$Res call({
+ List<Account> accounts, int page, int pages, int total
+});
+
+
+
+
+}
+/// @nodoc
+class __$AccountsPageCopyWithImpl<$Res>
+    implements _$AccountsPageCopyWith<$Res> {
+  __$AccountsPageCopyWithImpl(this._self, this._then);
+
+  final _AccountsPage _self;
+  final $Res Function(_AccountsPage) _then;
+
+/// Create a copy of AccountsPage
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? accounts = null,Object? page = null,Object? pages = null,Object? total = null,}) {
+  return _then(_AccountsPage(
+accounts: null == accounts ? _self._accounts : accounts // ignore: cast_nullable_to_non_nullable
+as List<Account>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,pages: null == pages ? _self.pages : pages // ignore: cast_nullable_to_non_nullable
+as int,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+// dart format on

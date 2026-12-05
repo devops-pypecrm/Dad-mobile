@@ -6,22 +6,46 @@ part of 'apk_installer.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$apkInstallerHash() => r'd7ef8fe6fc4fd27bc237859e0c5e0ac1540005ee';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [apkInstaller].
 @ProviderFor(apkInstaller)
-final apkInstallerProvider = Provider<ApkInstaller>.internal(
-  apkInstaller,
-  name: r'apkInstallerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$apkInstallerHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final apkInstallerProvider = ApkInstallerProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef ApkInstallerRef = ProviderRef<ApkInstaller>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class ApkInstallerProvider
+    extends $FunctionalProvider<ApkInstaller, ApkInstaller, ApkInstaller>
+    with $Provider<ApkInstaller> {
+  ApkInstallerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'apkInstallerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$apkInstallerHash();
+
+  @$internal
+  @override
+  $ProviderElement<ApkInstaller> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ApkInstaller create(Ref ref) {
+    return apkInstaller(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ApkInstaller value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ApkInstaller>(value),
+    );
+  }
+}
+
+String _$apkInstallerHash() => r'b2fdea4d79cc75df0b37c2ed35c10bb3ab759fd1';

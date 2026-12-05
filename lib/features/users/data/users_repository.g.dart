@@ -6,22 +6,47 @@ part of 'users_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$usersRepositoryHash() => r'e492add3456a944494565e99652b04e0495a41fd';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [usersRepository].
 @ProviderFor(usersRepository)
-final usersRepositoryProvider = Provider<UsersRepository>.internal(
-  usersRepository,
-  name: r'usersRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$usersRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final usersRepositoryProvider = UsersRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef UsersRepositoryRef = ProviderRef<UsersRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class UsersRepositoryProvider
+    extends
+        $FunctionalProvider<UsersRepository, UsersRepository, UsersRepository>
+    with $Provider<UsersRepository> {
+  UsersRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'usersRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$usersRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<UsersRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  UsersRepository create(Ref ref) {
+    return usersRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(UsersRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<UsersRepository>(value),
+    );
+  }
+}
+
+String _$usersRepositoryHash() => r'd9654f072b87aaec48c8730f9fc46a004387f092';

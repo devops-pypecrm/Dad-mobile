@@ -6,22 +6,47 @@ part of 'leads_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$leadsRepositoryHash() => r'30367b7076490e047f90f142ad2284c09058c92c';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [leadsRepository].
 @ProviderFor(leadsRepository)
-final leadsRepositoryProvider = Provider<LeadsRepository>.internal(
-  leadsRepository,
-  name: r'leadsRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$leadsRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final leadsRepositoryProvider = LeadsRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef LeadsRepositoryRef = ProviderRef<LeadsRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class LeadsRepositoryProvider
+    extends
+        $FunctionalProvider<LeadsRepository, LeadsRepository, LeadsRepository>
+    with $Provider<LeadsRepository> {
+  LeadsRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'leadsRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$leadsRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<LeadsRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  LeadsRepository create(Ref ref) {
+    return leadsRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LeadsRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LeadsRepository>(value),
+    );
+  }
+}
+
+String _$leadsRepositoryHash() => r'65ffa59129a1db2572211f510faed45d7f1a6c2e';

@@ -8,7 +8,7 @@ part 'accounts_page.g.dart';
 /// `GET /api/accounts` response shape — `{ accounts, page, pages, total }`
 /// (Dad-backend/src/controllers/accountController.ts).
 @freezed
-class AccountsPage with _$AccountsPage {
+abstract class AccountsPage with _$AccountsPage {
   const factory AccountsPage({
     required List<Account> accounts,
     required int page,

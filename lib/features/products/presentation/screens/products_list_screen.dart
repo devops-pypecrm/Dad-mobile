@@ -87,7 +87,7 @@ class _ProductsListScreenState extends ConsumerState<ProductsListScreen> {
     // Create/update/delete are org-admin-only server-side (403 otherwise) —
     // hide the Add button and per-card Edit/Delete menu for anyone else
     // rather than let every tap fail.
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
+    final session = ref.watch(sessionControllerProvider).value;
     final isOrgAdmin = isOrgAdminRole(session?.role);
     final currency = session?.organisation.currency;
 

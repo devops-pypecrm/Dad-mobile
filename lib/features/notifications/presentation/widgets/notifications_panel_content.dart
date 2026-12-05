@@ -80,7 +80,7 @@ class _NotificationsPanelContentState extends ConsumerState<NotificationsPanelCo
             ],
           ),
         ),
-        if ((pageAsync.valueOrNull?.unreadCount ?? 0) > 0)
+        if ((pageAsync.value?.unreadCount ?? 0) > 0)
           Padding(
             padding: const EdgeInsets.only(right: 8, bottom: 4),
             child: Align(
@@ -120,7 +120,7 @@ class _NotificationsPanelContentState extends ConsumerState<NotificationsPanelCo
             ),
           ),
         ),
-        if (pageAsync.valueOrNull != null && pageAsync.valueOrNull!.totalPages > 1)
+        if (pageAsync.value != null && pageAsync.value!.totalPages > 1)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Row(

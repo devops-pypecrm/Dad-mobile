@@ -6,8 +6,8 @@ part of 'call_logs_page.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$CallLogsPageImpl _$$CallLogsPageImplFromJson(Map<String, dynamic> json) =>
-    _$CallLogsPageImpl(
+_CallLogsPage _$CallLogsPageFromJson(Map<String, dynamic> json) =>
+    _CallLogsPage(
       calls:
           (json['calls'] as List<dynamic>?)
               ?.map((e) => CallLog.fromJson(e as Map<String, dynamic>))
@@ -18,26 +18,24 @@ _$CallLogsPageImpl _$$CallLogsPageImplFromJson(Map<String, dynamic> json) =>
       ),
     );
 
-Map<String, dynamic> _$$CallLogsPageImplToJson(_$CallLogsPageImpl instance) =>
+Map<String, dynamic> _$CallLogsPageToJson(_CallLogsPage instance) =>
     <String, dynamic>{
       'calls': instance.calls,
       'pagination': instance.pagination,
     };
 
-_$CallLogsPaginationImpl _$$CallLogsPaginationImplFromJson(
-  Map<String, dynamic> json,
-) => _$CallLogsPaginationImpl(
-  page: (json['page'] as num?)?.toInt() ?? 1,
-  limit: (json['limit'] as num?)?.toInt() ?? 20,
-  total: (json['total'] as num?)?.toInt() ?? 0,
-  totalPages: (json['totalPages'] as num?)?.toInt() ?? 1,
-);
+_CallLogsPagination _$CallLogsPaginationFromJson(Map<String, dynamic> json) =>
+    _CallLogsPagination(
+      page: (json['page'] as num?)?.toInt() ?? 1,
+      limit: (json['limit'] as num?)?.toInt() ?? 20,
+      total: (json['total'] as num?)?.toInt() ?? 0,
+      totalPages: (json['totalPages'] as num?)?.toInt() ?? 1,
+    );
 
-Map<String, dynamic> _$$CallLogsPaginationImplToJson(
-  _$CallLogsPaginationImpl instance,
-) => <String, dynamic>{
-  'page': instance.page,
-  'limit': instance.limit,
-  'total': instance.total,
-  'totalPages': instance.totalPages,
-};
+Map<String, dynamic> _$CallLogsPaginationToJson(_CallLogsPagination instance) =>
+    <String, dynamic>{
+      'page': instance.page,
+      'limit': instance.limit,
+      'total': instance.total,
+      'totalPages': instance.totalPages,
+    };

@@ -50,7 +50,7 @@ class _LeadDistributionScreenState extends ConsumerState<LeadDistributionScreen>
     final reportAsync = ref.watch(
       leadDistributionReportProvider(startDate: startDate, endDate: endDate, branchId: _branchId),
     );
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
+    final session = ref.watch(sessionControllerProvider).value;
     final isAdmin = isAdminRole(session?.role);
     final branchesAsync = isAdmin ? ref.watch(dashboardBranchesProvider) : null;
     final theme = Theme.of(context);
@@ -78,7 +78,7 @@ class _LeadDistributionScreenState extends ConsumerState<LeadDistributionScreen>
                 ),
               ],
             ),
-            if (isAdmin && (branchesAsync?.valueOrNull?.isNotEmpty ?? false)) ...[
+            if (isAdmin && (branchesAsync?.value?.isNotEmpty ?? false)) ...[
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -94,7 +94,7 @@ class _LeadDistributionScreenState extends ConsumerState<LeadDistributionScreen>
                     hint: const Text('All Branches'),
                     items: [
                       const DropdownMenuItem(value: null, child: Text('All Branches')),
-                      for (final b in branchesAsync!.valueOrNull!) DropdownMenuItem(value: b.id, child: Text(b.name)),
+                      for (final b in branchesAsync!.value!) DropdownMenuItem(value: b.id, child: Text(b.name)),
                     ],
                     onChanged: (v) => setState(() => _branchId = v),
                   ),

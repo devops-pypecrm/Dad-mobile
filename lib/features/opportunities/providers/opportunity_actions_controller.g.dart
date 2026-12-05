@@ -6,209 +6,133 @@ part of 'opportunity_actions_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$opportunityActionsControllerHash() =>
-    r'd18c47eb52c9063d93f66f05d1c47ccef15d1be6';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-abstract class _$OpportunityActionsController
-    extends BuildlessAutoDisposeAsyncNotifier<void> {
-  late final String opportunityId;
-
-  FutureOr<void> build(String opportunityId);
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// Stage change, edit (amount/probability/close date), linked-lead status
 /// sync, amount-sync-to-products, and Close Won/Lost — all funnel through
 /// `OpportunitiesRepository`. See that class's doc comments for the
 /// `stage` vs `leadStatus` distinction, the terminal-stage 400 the backend
 /// returns, and the exact payment-type contract `closeWon` wraps.
-///
-/// Copied from [OpportunityActionsController].
+
 @ProviderFor(OpportunityActionsController)
-const opportunityActionsControllerProvider =
-    OpportunityActionsControllerFamily();
+final opportunityActionsControllerProvider =
+    OpportunityActionsControllerFamily._();
 
 /// Stage change, edit (amount/probability/close date), linked-lead status
 /// sync, amount-sync-to-products, and Close Won/Lost — all funnel through
 /// `OpportunitiesRepository`. See that class's doc comments for the
 /// `stage` vs `leadStatus` distinction, the terminal-stage 400 the backend
 /// returns, and the exact payment-type contract `closeWon` wraps.
-///
-/// Copied from [OpportunityActionsController].
-class OpportunityActionsControllerFamily extends Family<AsyncValue<void>> {
+final class OpportunityActionsControllerProvider
+    extends $AsyncNotifierProvider<OpportunityActionsController, void> {
   /// Stage change, edit (amount/probability/close date), linked-lead status
   /// sync, amount-sync-to-products, and Close Won/Lost — all funnel through
   /// `OpportunitiesRepository`. See that class's doc comments for the
   /// `stage` vs `leadStatus` distinction, the terminal-stage 400 the backend
   /// returns, and the exact payment-type contract `closeWon` wraps.
-  ///
-  /// Copied from [OpportunityActionsController].
-  const OpportunityActionsControllerFamily();
+  OpportunityActionsControllerProvider._({
+    required OpportunityActionsControllerFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'opportunityActionsControllerProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// Stage change, edit (amount/probability/close date), linked-lead status
-  /// sync, amount-sync-to-products, and Close Won/Lost — all funnel through
-  /// `OpportunitiesRepository`. See that class's doc comments for the
-  /// `stage` vs `leadStatus` distinction, the terminal-stage 400 the backend
-  /// returns, and the exact payment-type contract `closeWon` wraps.
-  ///
-  /// Copied from [OpportunityActionsController].
-  OpportunityActionsControllerProvider call(String opportunityId) {
-    return OpportunityActionsControllerProvider(opportunityId);
+  @override
+  String debugGetCreateSourceHash() => _$opportunityActionsControllerHash();
+
+  @override
+  String toString() {
+    return r'opportunityActionsControllerProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  OpportunityActionsControllerProvider getProviderOverride(
-    covariant OpportunityActionsControllerProvider provider,
-  ) {
-    return call(provider.opportunityId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'opportunityActionsControllerProvider';
-}
-
-/// Stage change, edit (amount/probability/close date), linked-lead status
-/// sync, amount-sync-to-products, and Close Won/Lost — all funnel through
-/// `OpportunitiesRepository`. See that class's doc comments for the
-/// `stage` vs `leadStatus` distinction, the terminal-stage 400 the backend
-/// returns, and the exact payment-type contract `closeWon` wraps.
-///
-/// Copied from [OpportunityActionsController].
-class OpportunityActionsControllerProvider
-    extends
-        AutoDisposeAsyncNotifierProviderImpl<
-          OpportunityActionsController,
-          void
-        > {
-  /// Stage change, edit (amount/probability/close date), linked-lead status
-  /// sync, amount-sync-to-products, and Close Won/Lost — all funnel through
-  /// `OpportunitiesRepository`. See that class's doc comments for the
-  /// `stage` vs `leadStatus` distinction, the terminal-stage 400 the backend
-  /// returns, and the exact payment-type contract `closeWon` wraps.
-  ///
-  /// Copied from [OpportunityActionsController].
-  OpportunityActionsControllerProvider(String opportunityId)
-    : this._internal(
-        () => OpportunityActionsController()..opportunityId = opportunityId,
-        from: opportunityActionsControllerProvider,
-        name: r'opportunityActionsControllerProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$opportunityActionsControllerHash,
-        dependencies: OpportunityActionsControllerFamily._dependencies,
-        allTransitiveDependencies:
-            OpportunityActionsControllerFamily._allTransitiveDependencies,
-        opportunityId: opportunityId,
-      );
-
-  OpportunityActionsControllerProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.opportunityId,
-  }) : super.internal();
-
-  final String opportunityId;
-
-  @override
-  FutureOr<void> runNotifierBuild(
-    covariant OpportunityActionsController notifier,
-  ) {
-    return notifier.build(opportunityId);
-  }
-
-  @override
-  Override overrideWith(OpportunityActionsController Function() create) {
-    return ProviderOverride(
-      origin: this,
-      override: OpportunityActionsControllerProvider._internal(
-        () => create()..opportunityId = opportunityId,
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        opportunityId: opportunityId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeAsyncNotifierProviderElement<OpportunityActionsController, void>
-  createElement() {
-    return _OpportunityActionsControllerProviderElement(this);
-  }
+  OpportunityActionsController create() => OpportunityActionsController();
 
   @override
   bool operator ==(Object other) {
     return other is OpportunityActionsControllerProvider &&
-        other.opportunityId == opportunityId;
+        other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, opportunityId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin OpportunityActionsControllerRef
-    on AutoDisposeAsyncNotifierProviderRef<void> {
-  /// The parameter `opportunityId` of this provider.
-  String get opportunityId;
-}
+String _$opportunityActionsControllerHash() =>
+    r'7a14053c2efd8bb85bc7d341f143f9ee9425805c';
 
-class _OpportunityActionsControllerProviderElement
-    extends
-        AutoDisposeAsyncNotifierProviderElement<
+/// Stage change, edit (amount/probability/close date), linked-lead status
+/// sync, amount-sync-to-products, and Close Won/Lost — all funnel through
+/// `OpportunitiesRepository`. See that class's doc comments for the
+/// `stage` vs `leadStatus` distinction, the terminal-stage 400 the backend
+/// returns, and the exact payment-type contract `closeWon` wraps.
+
+final class OpportunityActionsControllerFamily extends $Family
+    with
+        $ClassFamilyOverride<
           OpportunityActionsController,
-          void
-        >
-    with OpportunityActionsControllerRef {
-  _OpportunityActionsControllerProviderElement(super.provider);
+          AsyncValue<void>,
+          void,
+          FutureOr<void>,
+          String
+        > {
+  OpportunityActionsControllerFamily._()
+    : super(
+        retry: null,
+        name: r'opportunityActionsControllerProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Stage change, edit (amount/probability/close date), linked-lead status
+  /// sync, amount-sync-to-products, and Close Won/Lost — all funnel through
+  /// `OpportunitiesRepository`. See that class's doc comments for the
+  /// `stage` vs `leadStatus` distinction, the terminal-stage 400 the backend
+  /// returns, and the exact payment-type contract `closeWon` wraps.
+
+  OpportunityActionsControllerProvider call(String opportunityId) =>
+      OpportunityActionsControllerProvider._(
+        argument: opportunityId,
+        from: this,
+      );
 
   @override
-  String get opportunityId =>
-      (origin as OpportunityActionsControllerProvider).opportunityId;
+  String toString() => r'opportunityActionsControllerProvider';
 }
 
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+/// Stage change, edit (amount/probability/close date), linked-lead status
+/// sync, amount-sync-to-products, and Close Won/Lost — all funnel through
+/// `OpportunitiesRepository`. See that class's doc comments for the
+/// `stage` vs `leadStatus` distinction, the terminal-stage 400 the backend
+/// returns, and the exact payment-type contract `closeWon` wraps.
+
+abstract class _$OpportunityActionsController extends $AsyncNotifier<void> {
+  late final _$args = ref.$arg as String;
+  String get opportunityId => _$args;
+
+  FutureOr<void> build(String opportunityId);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<void>, void>,
+              AsyncValue<void>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}

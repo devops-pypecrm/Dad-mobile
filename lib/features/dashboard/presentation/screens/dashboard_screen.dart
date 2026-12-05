@@ -56,7 +56,7 @@ class DashboardScreen extends ConsumerWidget {
     // learns the backend wants to (see SALES_TARGET_ANALYSIS.MD). Only
     // fires on an actual state transition, not every rebuild.
     ref.listen(dailyAchievementControllerProvider, (previous, next) {
-      final data = next.valueOrNull;
+      final data = next.value;
       if (data != null && data.showNotification && data.target != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!context.mounted) return;
@@ -84,11 +84,11 @@ class DashboardScreen extends ConsumerWidget {
     final leadSourcesAsync = ref.watch(leadSourcesProvider);
     final salesBookAsync = ref.watch(salesBookThisMonthProvider);
     // final checkInsAsync = ref.watch(checkInsFeedProvider); // Field Force hidden for now
-    final session = ref.watch(sessionControllerProvider).valueOrNull;
+    final session = ref.watch(sessionControllerProvider).value;
     final selectedRange = ref.watch(dashboardDateRangeProvider);
     final selectedBranchId = ref.watch(dashboardBranchProvider);
     final branches =
-        ref.watch(dashboardBranchesProvider).valueOrNull ?? const [];
+        ref.watch(dashboardBranchesProvider).value ?? const [];
     final theme = Theme.of(context);
     final currency = session?.organisation.currency;
 
@@ -300,9 +300,9 @@ class DashboardScreen extends ConsumerWidget {
                   children: [
                     StatTile(
                       label: 'Exp. Revenue',
-                      value: forecastAsync.valueOrNull != null
+                      value: forecastAsync.value != null
                           ? CurrencyFormatter.compact(
-                              forecastAsync.valueOrNull!.totalPipeline,
+                              forecastAsync.value!.totalPipeline,
                               currency,
                             )
                           : '—',
@@ -411,8 +411,8 @@ class DashboardScreen extends ConsumerWidget {
                   subtitle: 'Transaction logs & history',
                   icon: Icons.menu_book_outlined,
                   color: const Color(0xFF00A8D6),
-                  badge: salesBookAsync.valueOrNull != null
-                      ? '${salesBookAsync.valueOrNull!.summary.totalDeals} entries'
+                  badge: salesBookAsync.value != null
+                      ? '${salesBookAsync.value!.summary.totalDeals} entries'
                       : null,
                   onTap: () => context.push(AppRoutes.reports),
                 ),
@@ -430,8 +430,8 @@ class DashboardScreen extends ConsumerWidget {
                 //   subtitle: 'Agent tracking & activity',
                 //   icon: Icons.location_on_outlined,
                 //   color: const Color(0xFF00A8D6),
-                //   badge: checkInsAsync.valueOrNull != null
-                //       ? '${checkInsAsync.valueOrNull!.map((c) => c.user?.firstName).toSet().length} active'
+                //   badge: checkInsAsync.value != null
+                //       ? '${checkInsAsync.value!.map((c) => c.user?.firstName).toSet().length} active'
                 //       : null,
                 //   onTap: () => context.push(AppRoutes.checkins),
                 // ),

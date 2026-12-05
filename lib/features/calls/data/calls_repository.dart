@@ -9,7 +9,7 @@ import '../domain/call_stats.dart';
 part 'calls_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-CallsRepository callsRepository(ProviderRef<CallsRepository> ref) => CallsRepository(ref.watch(dioProvider));
+CallsRepository callsRepository(Ref ref) => CallsRepository(ref.watch(dioProvider));
 
 /// Talks to `GET /api/calls` + `GET /api/calls/stats` + `DELETE
 /// /api/calls/:id/recording` (Dad-backend/src/controllers/callController.ts)

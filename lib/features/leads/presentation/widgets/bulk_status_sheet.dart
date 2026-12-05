@@ -43,7 +43,7 @@ class _BulkStatusSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final leadStatuses = ref.watch(sessionControllerProvider).valueOrNull?.organisation.leadStatuses;
+    final leadStatuses = ref.watch(sessionControllerProvider).value?.organisation.leadStatuses;
     final isLoading = ref.watch(bulkLeadActionsControllerProvider).isLoading;
 
     final options = (leadStatuses != null && leadStatuses.isNotEmpty)

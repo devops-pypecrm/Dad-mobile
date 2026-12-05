@@ -11,7 +11,7 @@ import '../domain/notifications_page.dart';
 part 'notifications_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-NotificationsRepository notificationsRepository(ProviderRef<NotificationsRepository> ref) =>
+NotificationsRepository notificationsRepository(Ref ref) =>
     NotificationsRepository(ref.watch(dioProvider));
 
 /// Talks to `/api/notifications/*`

@@ -6,294 +6,173 @@ part of 'opportunity_notes_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$opportunityNotesHash() => r'4efc72e25d0a4438e71b34012a095e24cca9c01b';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// See also [opportunityNotes].
 @ProviderFor(opportunityNotes)
-const opportunityNotesProvider = OpportunityNotesFamily();
+final opportunityNotesProvider = OpportunityNotesFamily._();
 
-/// See also [opportunityNotes].
-class OpportunityNotesFamily extends Family<AsyncValue<List<OpportunityNote>>> {
-  /// See also [opportunityNotes].
-  const OpportunityNotesFamily();
+final class OpportunityNotesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<OpportunityNote>>,
+          List<OpportunityNote>,
+          FutureOr<List<OpportunityNote>>
+        >
+    with
+        $FutureModifier<List<OpportunityNote>>,
+        $FutureProvider<List<OpportunityNote>> {
+  OpportunityNotesProvider._({
+    required OpportunityNotesFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'opportunityNotesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// See also [opportunityNotes].
-  OpportunityNotesProvider call(String opportunityId) {
-    return OpportunityNotesProvider(opportunityId);
+  @override
+  String debugGetCreateSourceHash() => _$opportunityNotesHash();
+
+  @override
+  String toString() {
+    return r'opportunityNotesProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  OpportunityNotesProvider getProviderOverride(
-    covariant OpportunityNotesProvider provider,
-  ) {
-    return call(provider.opportunityId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<List<OpportunityNote>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'opportunityNotesProvider';
-}
-
-/// See also [opportunityNotes].
-class OpportunityNotesProvider
-    extends AutoDisposeFutureProvider<List<OpportunityNote>> {
-  /// See also [opportunityNotes].
-  OpportunityNotesProvider(String opportunityId)
-    : this._internal(
-        (ref) => opportunityNotes(ref as OpportunityNotesRef, opportunityId),
-        from: opportunityNotesProvider,
-        name: r'opportunityNotesProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$opportunityNotesHash,
-        dependencies: OpportunityNotesFamily._dependencies,
-        allTransitiveDependencies:
-            OpportunityNotesFamily._allTransitiveDependencies,
-        opportunityId: opportunityId,
-      );
-
-  OpportunityNotesProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.opportunityId,
-  }) : super.internal();
-
-  final String opportunityId;
-
-  @override
-  Override overrideWith(
-    FutureOr<List<OpportunityNote>> Function(OpportunityNotesRef provider)
-    create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: OpportunityNotesProvider._internal(
-        (ref) => create(ref as OpportunityNotesRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        opportunityId: opportunityId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<List<OpportunityNote>> createElement() {
-    return _OpportunityNotesProviderElement(this);
+  FutureOr<List<OpportunityNote>> create(Ref ref) {
+    final argument = this.argument as String;
+    return opportunityNotes(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is OpportunityNotesProvider &&
-        other.opportunityId == opportunityId;
+    return other is OpportunityNotesProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, opportunityId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin OpportunityNotesRef
-    on AutoDisposeFutureProviderRef<List<OpportunityNote>> {
-  /// The parameter `opportunityId` of this provider.
-  String get opportunityId;
-}
+String _$opportunityNotesHash() => r'54f78b0f9f5e5307fc56d850677c38f4d3f68277';
 
-class _OpportunityNotesProviderElement
-    extends AutoDisposeFutureProviderElement<List<OpportunityNote>>
-    with OpportunityNotesRef {
-  _OpportunityNotesProviderElement(super.provider);
+final class OpportunityNotesFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<OpportunityNote>>, String> {
+  OpportunityNotesFamily._()
+    : super(
+        retry: null,
+        name: r'opportunityNotesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  OpportunityNotesProvider call(String opportunityId) =>
+      OpportunityNotesProvider._(argument: opportunityId, from: this);
 
   @override
-  String get opportunityId =>
-      (origin as OpportunityNotesProvider).opportunityId;
+  String toString() => r'opportunityNotesProvider';
+}
+
+@ProviderFor(OpportunityNotesController)
+final opportunityNotesControllerProvider = OpportunityNotesControllerFamily._();
+
+final class OpportunityNotesControllerProvider
+    extends $AsyncNotifierProvider<OpportunityNotesController, void> {
+  OpportunityNotesControllerProvider._({
+    required OpportunityNotesControllerFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'opportunityNotesControllerProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$opportunityNotesControllerHash();
+
+  @override
+  String toString() {
+    return r'opportunityNotesControllerProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  OpportunityNotesController create() => OpportunityNotesController();
+
+  @override
+  bool operator ==(Object other) {
+    return other is OpportunityNotesControllerProvider &&
+        other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$opportunityNotesControllerHash() =>
     r'bb8d030506fa37545c25e2a62cb5d9df9e2777d2';
 
-abstract class _$OpportunityNotesController
-    extends BuildlessAutoDisposeAsyncNotifier<void> {
-  late final String opportunityId;
-
-  FutureOr<void> build(String opportunityId);
-}
-
-/// See also [OpportunityNotesController].
-@ProviderFor(OpportunityNotesController)
-const opportunityNotesControllerProvider = OpportunityNotesControllerFamily();
-
-/// See also [OpportunityNotesController].
-class OpportunityNotesControllerFamily extends Family<AsyncValue<void>> {
-  /// See also [OpportunityNotesController].
-  const OpportunityNotesControllerFamily();
-
-  /// See also [OpportunityNotesController].
-  OpportunityNotesControllerProvider call(String opportunityId) {
-    return OpportunityNotesControllerProvider(opportunityId);
-  }
-
-  @override
-  OpportunityNotesControllerProvider getProviderOverride(
-    covariant OpportunityNotesControllerProvider provider,
-  ) {
-    return call(provider.opportunityId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'opportunityNotesControllerProvider';
-}
-
-/// See also [OpportunityNotesController].
-class OpportunityNotesControllerProvider
-    extends
-        AutoDisposeAsyncNotifierProviderImpl<OpportunityNotesController, void> {
-  /// See also [OpportunityNotesController].
-  OpportunityNotesControllerProvider(String opportunityId)
-    : this._internal(
-        () => OpportunityNotesController()..opportunityId = opportunityId,
-        from: opportunityNotesControllerProvider,
+final class OpportunityNotesControllerFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          OpportunityNotesController,
+          AsyncValue<void>,
+          void,
+          FutureOr<void>,
+          String
+        > {
+  OpportunityNotesControllerFamily._()
+    : super(
+        retry: null,
         name: r'opportunityNotesControllerProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$opportunityNotesControllerHash,
-        dependencies: OpportunityNotesControllerFamily._dependencies,
-        allTransitiveDependencies:
-            OpportunityNotesControllerFamily._allTransitiveDependencies,
-        opportunityId: opportunityId,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  OpportunityNotesControllerProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.opportunityId,
-  }) : super.internal();
-
-  final String opportunityId;
+  OpportunityNotesControllerProvider call(String opportunityId) =>
+      OpportunityNotesControllerProvider._(argument: opportunityId, from: this);
 
   @override
-  FutureOr<void> runNotifierBuild(
-    covariant OpportunityNotesController notifier,
-  ) {
-    return notifier.build(opportunityId);
-  }
-
-  @override
-  Override overrideWith(OpportunityNotesController Function() create) {
-    return ProviderOverride(
-      origin: this,
-      override: OpportunityNotesControllerProvider._internal(
-        () => create()..opportunityId = opportunityId,
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        opportunityId: opportunityId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeAsyncNotifierProviderElement<OpportunityNotesController, void>
-  createElement() {
-    return _OpportunityNotesControllerProviderElement(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is OpportunityNotesControllerProvider &&
-        other.opportunityId == opportunityId;
-  }
-
-  @override
-  int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, opportunityId.hashCode);
-
-    return _SystemHash.finish(hash);
-  }
+  String toString() => r'opportunityNotesControllerProvider';
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin OpportunityNotesControllerRef
-    on AutoDisposeAsyncNotifierProviderRef<void> {
-  /// The parameter `opportunityId` of this provider.
-  String get opportunityId;
-}
+abstract class _$OpportunityNotesController extends $AsyncNotifier<void> {
+  late final _$args = ref.$arg as String;
+  String get opportunityId => _$args;
 
-class _OpportunityNotesControllerProviderElement
-    extends
-        AutoDisposeAsyncNotifierProviderElement<
-          OpportunityNotesController,
-          void
-        >
-    with OpportunityNotesControllerRef {
-  _OpportunityNotesControllerProviderElement(super.provider);
-
+  FutureOr<void> build(String opportunityId);
+  @$mustCallSuper
   @override
-  String get opportunityId =>
-      (origin as OpportunityNotesControllerProvider).opportunityId;
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<void>, void>,
+              AsyncValue<void>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

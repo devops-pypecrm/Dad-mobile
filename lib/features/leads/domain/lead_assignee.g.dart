@@ -6,15 +6,15 @@ part of 'lead_assignee.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$LeadAssigneeImpl _$$LeadAssigneeImplFromJson(Map<String, dynamic> json) =>
-    _$LeadAssigneeImpl(
+_LeadAssignee _$LeadAssigneeFromJson(Map<String, dynamic> json) =>
+    _LeadAssignee(
       id: json['id'] as String?,
       firstName: json['firstName'] as String? ?? '',
       lastName: json['lastName'] as String? ?? '',
       email: json['email'] as String? ?? '',
     );
 
-Map<String, dynamic> _$$LeadAssigneeImplToJson(_$LeadAssigneeImpl instance) =>
+Map<String, dynamic> _$LeadAssigneeToJson(_LeadAssignee instance) =>
     <String, dynamic>{
       'id': instance.id,
       'firstName': instance.firstName,

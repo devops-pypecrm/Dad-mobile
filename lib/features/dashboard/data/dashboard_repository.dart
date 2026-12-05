@@ -14,7 +14,7 @@ import '../domain/sales_target.dart';
 part 'dashboard_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-DashboardRepository dashboardRepository(ProviderRef<DashboardRepository> ref) =>
+DashboardRepository dashboardRepository(Ref ref) =>
     DashboardRepository(ref.watch(dioProvider));
 
 /// Composes the mobile Dashboard from whatever real endpoints exist today.

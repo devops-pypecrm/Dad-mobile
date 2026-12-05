@@ -6,21 +6,20 @@ part of 'opportunity_payments.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$EmiScheduleImpl _$$EmiScheduleImplFromJson(Map<String, dynamic> json) =>
-    _$EmiScheduleImpl(
-      id: json['id'] as String,
-      totalAmount: (json['totalAmount'] as num?)?.toDouble() ?? 0,
-      paidAmount: (json['paidAmount'] as num?)?.toDouble() ?? 0,
-      remainingAmount: (json['remainingAmount'] as num?)?.toDouble() ?? 0,
-      status: json['status'] as String? ?? 'active',
-      installments:
-          (json['installments'] as List<dynamic>?)
-              ?.map((e) => EmiInstallment.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const <EmiInstallment>[],
-    );
+_EmiSchedule _$EmiScheduleFromJson(Map<String, dynamic> json) => _EmiSchedule(
+  id: json['id'] as String,
+  totalAmount: (json['totalAmount'] as num?)?.toDouble() ?? 0,
+  paidAmount: (json['paidAmount'] as num?)?.toDouble() ?? 0,
+  remainingAmount: (json['remainingAmount'] as num?)?.toDouble() ?? 0,
+  status: json['status'] as String? ?? 'active',
+  installments:
+      (json['installments'] as List<dynamic>?)
+          ?.map((e) => EmiInstallment.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <EmiInstallment>[],
+);
 
-Map<String, dynamic> _$$EmiScheduleImplToJson(_$EmiScheduleImpl instance) =>
+Map<String, dynamic> _$EmiScheduleToJson(_EmiSchedule instance) =>
     <String, dynamic>{
       'id': instance.id,
       'totalAmount': instance.totalAmount,
@@ -30,8 +29,8 @@ Map<String, dynamic> _$$EmiScheduleImplToJson(_$EmiScheduleImpl instance) =>
       'installments': instance.installments,
     };
 
-_$EmiInstallmentImpl _$$EmiInstallmentImplFromJson(Map<String, dynamic> json) =>
-    _$EmiInstallmentImpl(
+_EmiInstallment _$EmiInstallmentFromJson(Map<String, dynamic> json) =>
+    _EmiInstallment(
       id: json['id'] as String,
       installmentNumber: (json['installmentNumber'] as num).toInt(),
       amount: (json['amount'] as num).toDouble(),
@@ -43,20 +42,19 @@ _$EmiInstallmentImpl _$$EmiInstallmentImplFromJson(Map<String, dynamic> json) =>
           : DateTime.parse(json['paidDate'] as String),
     );
 
-Map<String, dynamic> _$$EmiInstallmentImplToJson(
-  _$EmiInstallmentImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'installmentNumber': instance.installmentNumber,
-  'amount': instance.amount,
-  'paidAmount': instance.paidAmount,
-  'dueDate': instance.dueDate.toIso8601String(),
-  'status': instance.status,
-  'paidDate': instance.paidDate?.toIso8601String(),
-};
+Map<String, dynamic> _$EmiInstallmentToJson(_EmiInstallment instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'installmentNumber': instance.installmentNumber,
+      'amount': instance.amount,
+      'paidAmount': instance.paidAmount,
+      'dueDate': instance.dueDate.toIso8601String(),
+      'status': instance.status,
+      'paidDate': instance.paidDate?.toIso8601String(),
+    };
 
-_$PaymentRecordImpl _$$PaymentRecordImplFromJson(Map<String, dynamic> json) =>
-    _$PaymentRecordImpl(
+_PaymentRecord _$PaymentRecordFromJson(Map<String, dynamic> json) =>
+    _PaymentRecord(
       id: json['id'] as String,
       amount: (json['amount'] as num).toDouble(),
       paymentDate: DateTime.parse(json['paymentDate'] as String),
@@ -65,7 +63,7 @@ _$PaymentRecordImpl _$$PaymentRecordImplFromJson(Map<String, dynamic> json) =>
       notes: json['notes'] as String?,
     );
 
-Map<String, dynamic> _$$PaymentRecordImplToJson(_$PaymentRecordImpl instance) =>
+Map<String, dynamic> _$PaymentRecordToJson(_PaymentRecord instance) =>
     <String, dynamic>{
       'id': instance.id,
       'amount': instance.amount,

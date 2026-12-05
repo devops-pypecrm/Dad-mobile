@@ -6,29 +6,62 @@ part of 'saved_accounts_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$savedAccountsHash() => r'd989efa87a231e0fd2e5aedb75e350bb9a5c9a6b';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Every logged-in-but-not-active account saved on this device — the list
+/// the account switcher screen renders. Not `keepAlive` — callers
+/// `ref.invalidate(savedAccountsProvider)` after add/switch/remove, same
+/// invalidate-after-mutate pattern used everywhere else in this app, so
+/// there's no need to keep this alive across screens.
+
+@ProviderFor(savedAccounts)
+final savedAccountsProvider = SavedAccountsProvider._();
 
 /// Every logged-in-but-not-active account saved on this device — the list
 /// the account switcher screen renders. Not `keepAlive` — callers
 /// `ref.invalidate(savedAccountsProvider)` after add/switch/remove, same
 /// invalidate-after-mutate pattern used everywhere else in this app, so
 /// there's no need to keep this alive across screens.
-///
-/// Copied from [savedAccounts].
-@ProviderFor(savedAccounts)
-final savedAccountsProvider =
-    AutoDisposeFutureProvider<List<UserSession>>.internal(
-      savedAccounts,
-      name: r'savedAccountsProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$savedAccountsHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef SavedAccountsRef = AutoDisposeFutureProviderRef<List<UserSession>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class SavedAccountsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<UserSession>>,
+          List<UserSession>,
+          FutureOr<List<UserSession>>
+        >
+    with
+        $FutureModifier<List<UserSession>>,
+        $FutureProvider<List<UserSession>> {
+  /// Every logged-in-but-not-active account saved on this device — the list
+  /// the account switcher screen renders. Not `keepAlive` — callers
+  /// `ref.invalidate(savedAccountsProvider)` after add/switch/remove, same
+  /// invalidate-after-mutate pattern used everywhere else in this app, so
+  /// there's no need to keep this alive across screens.
+  SavedAccountsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'savedAccountsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$savedAccountsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<UserSession>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<UserSession>> create(Ref ref) {
+    return savedAccounts(ref);
+  }
+}
+
+String _$savedAccountsHash() => r'40b8d94cd30aa5fd6545b0f335085227b6862850';

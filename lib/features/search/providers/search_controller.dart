@@ -10,7 +10,7 @@ part 'search_controller.g.dart';
 part 'search_controller.freezed.dart';
 
 @freezed
-class SearchState with _$SearchState {
+abstract class SearchState with _$SearchState {
   const factory SearchState({
     @Default('') String query,
     @Default(<String>[]) List<String> recent,
@@ -53,7 +53,7 @@ class SearchController extends _$SearchController {
   /// types instead of requiring an explicit Enter/submit first.
   void onQueryChanged(String query) {
     _debounce?.cancel();
-    final current = state.valueOrNull ?? const SearchState();
+    final current = state.value ?? const SearchState();
     final trimmed = query.trim();
 
     if (trimmed.isEmpty) {
@@ -68,7 +68,7 @@ class SearchController extends _$SearchController {
       _debounce = Timer(const Duration(milliseconds: 200), () async {
         try {
           final suggestions = await ref.read(searchRepositoryProvider).suggestions(trimmed);
-          final latest = state.valueOrNull;
+          final latest = state.value;
           if (latest != null && latest.query == query) {
             state = AsyncValue.data(latest.copyWith(suggestions: suggestions));
           }
@@ -82,16 +82,16 @@ class SearchController extends _$SearchController {
 
     state = AsyncValue.data(current.copyWith(query: query));
     _debounce = Timer(const Duration(milliseconds: 300), () async {
-      final beforeFetch = state.valueOrNull ?? current;
+      final beforeFetch = state.value ?? current;
       state = AsyncValue.data(beforeFetch.copyWith(isSearching: true, searchError: null));
       try {
         final results = await ref.read(searchRepositoryProvider).globalSearch(trimmed);
-        final latest = state.valueOrNull;
+        final latest = state.value;
         if (latest != null && latest.query == query) {
           state = AsyncValue.data(latest.copyWith(results: results, isSearching: false, suggestions: []));
         }
       } catch (e) {
-        final latest = state.valueOrNull;
+        final latest = state.value;
         if (latest != null && latest.query == query) {
           state = AsyncValue.data(latest.copyWith(isSearching: false, searchError: e));
         }
@@ -104,23 +104,23 @@ class SearchController extends _$SearchController {
     if (trimmed.isEmpty) return;
     _debounce?.cancel();
 
-    final current = state.valueOrNull ?? const SearchState();
+    final current = state.value ?? const SearchState();
     state = AsyncValue.data(
       current.copyWith(query: trimmed, isSearching: true, suggestions: [], searchError: null),
     );
 
     try {
       final results = await ref.read(searchRepositoryProvider).globalSearch(trimmed);
-      final latest = state.valueOrNull ?? current;
+      final latest = state.value ?? current;
       state = AsyncValue.data(latest.copyWith(results: results, isSearching: false, searchError: null));
     } catch (e) {
-      final latest = state.valueOrNull ?? current;
+      final latest = state.value ?? current;
       state = AsyncValue.data(latest.copyWith(isSearching: false, results: null, searchError: e));
     }
   }
 
   void retryLastSearch() {
-    final query = state.valueOrNull?.query;
+    final query = state.value?.query;
     if (query != null && query.isNotEmpty) submit(query);
   }
 }

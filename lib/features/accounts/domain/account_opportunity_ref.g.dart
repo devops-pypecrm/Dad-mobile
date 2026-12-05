@@ -6,17 +6,17 @@ part of 'account_opportunity_ref.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$AccountOpportunityRefImpl _$$AccountOpportunityRefImplFromJson(
+_AccountOpportunityRef _$AccountOpportunityRefFromJson(
   Map<String, dynamic> json,
-) => _$AccountOpportunityRefImpl(
+) => _AccountOpportunityRef(
   id: json['id'] as String,
   name: json['name'] as String,
   amount: (json['amount'] as num).toDouble(),
   stage: json['stage'] as String,
 );
 
-Map<String, dynamic> _$$AccountOpportunityRefImplToJson(
-  _$AccountOpportunityRefImpl instance,
+Map<String, dynamic> _$AccountOpportunityRefToJson(
+  _AccountOpportunityRef instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,

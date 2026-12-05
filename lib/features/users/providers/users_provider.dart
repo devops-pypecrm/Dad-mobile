@@ -13,7 +13,7 @@ part 'users_provider.g.dart';
 /// rules, not a "full" version of the same data.
 @Riverpod(keepAlive: true)
 Future<List<HierarchyUser>> hierarchyUsers(
-  FutureProviderRef<List<HierarchyUser>> ref,
+  Ref ref,
 ) {
   return ref.watch(usersRepositoryProvider).getHierarchyUsers();
 }
@@ -26,7 +26,7 @@ Future<List<HierarchyUser>> hierarchyUsers(
 /// [hierarchyUsersProvider]'s unrestricted list.
 @Riverpod(keepAlive: true)
 Future<List<HierarchyUser>> scopedUsers(
-  FutureProviderRef<List<HierarchyUser>> ref,
+  Ref ref,
 ) {
   return ref.watch(usersRepositoryProvider).getScopedUsers();
 }

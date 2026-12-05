@@ -8,7 +8,7 @@ part 'checkin_history_provider.g.dart';
 part 'checkin_history_provider.freezed.dart';
 
 @freezed
-class CheckInHistoryState with _$CheckInHistoryState {
+abstract class CheckInHistoryState with _$CheckInHistoryState {
   const factory CheckInHistoryState({
     @Default(<CheckIn>[]) List<CheckIn> items,
     @Default(1) int page,
@@ -51,25 +51,25 @@ class CheckInHistory extends _$CheckInHistory {
   }
 
   Future<void> nextPage() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || !current.hasNextPage) return;
     await _load(page: current.page + 1, sortOrder: current.sortOrder);
   }
 
   Future<void> prevPage() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || !current.hasPrevPage) return;
     await _load(page: current.page - 1, sortOrder: current.sortOrder);
   }
 
   Future<void> toggleSort() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     final next = (current?.sortOrder ?? 'desc') == 'asc' ? 'desc' : 'asc';
     await _load(page: 1, sortOrder: next);
   }
 
   Future<void> _load({required int page, required String sortOrder}) async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current != null) {
       state = AsyncValue.data(current.copyWith(isLoadingPage: true));
     }

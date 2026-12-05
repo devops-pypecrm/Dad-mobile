@@ -8,7 +8,7 @@ part 'sales_book_summary.g.dart';
 /// is intentionally left unparsed (per .claude/skills/ui.md: summary cards
 /// over dense tables — the web portal is where you'd want the full list).
 @freezed
-class SalesBookSummary with _$SalesBookSummary {
+abstract class SalesBookSummary with _$SalesBookSummary {
   const factory SalesBookSummary({
     required String period,
     required SalesBookTotals summary,
@@ -18,7 +18,7 @@ class SalesBookSummary with _$SalesBookSummary {
 }
 
 @freezed
-class SalesBookTotals with _$SalesBookTotals {
+abstract class SalesBookTotals with _$SalesBookTotals {
   const factory SalesBookTotals({
     @Default(0) int totalDeals,
     @Default(0) double totalValue,

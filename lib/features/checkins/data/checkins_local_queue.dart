@@ -16,7 +16,7 @@ const kPendingCheckInsBoxName = 'pending_checkins';
 /// rather than a typed Hive adapter to avoid a second codegen step on top
 /// of Freezed.
 @Riverpod(keepAlive: true)
-Future<CheckInsLocalQueue> checkInsLocalQueue(FutureProviderRef<CheckInsLocalQueue> ref) async {
+Future<CheckInsLocalQueue> checkInsLocalQueue(Ref ref) async {
   await ensureBackgroundServicesInitialized();
   final box = await Hive.openBox<String>(kPendingCheckInsBoxName);
   return CheckInsLocalQueue(box);

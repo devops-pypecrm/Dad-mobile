@@ -27,7 +27,7 @@ class _UpdateCheckerState extends ConsumerState<UpdateChecker> {
   @override
   Widget build(BuildContext context) {
     ref.listen(pendingUpdatePromptProvider, (previous, next) {
-      final release = next.valueOrNull;
+      final release = next.value;
       if (release == null || _shownForVersionCode == release.versionCode) return;
       _shownForVersionCode = release.versionCode;
       WidgetsBinding.instance.addPostFrameCallback((_) {

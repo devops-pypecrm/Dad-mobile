@@ -16,7 +16,7 @@ import '../../providers/leads_list_provider.dart';
 /// Leads list uses (Dad-frontend/src/pages/leads/index.tsx). Staged locally
 /// until "Apply", same UX as a filter panel, not applied per-tap.
 Future<void> showLeadsFilterSheet(BuildContext context, WidgetRef ref) {
-  final current = ref.read(leadsListProvider).valueOrNull;
+  final current = ref.read(leadsListProvider).value;
   return showModalBottomSheet<void>(
     context: context,
     // The Leads tab lives inside `AppShell`'s `ShellRoute` — without this,
@@ -89,7 +89,7 @@ class _LeadsFilterSheetState extends ConsumerState<_LeadsFilterSheet> {
     final theme = Theme.of(context);
     final leadStatuses = ref
         .watch(sessionControllerProvider)
-        .valueOrNull
+        .value
         ?.organisation
         .leadStatuses;
     // Server-scoped list (self+subordinates, or everyone for admin) — NOT
@@ -206,8 +206,8 @@ class _LeadsFilterSheetState extends ConsumerState<_LeadsFilterSheet> {
               ),
               const SizedBox(height: 16),
 
-              branchesAsync.valueOrNull != null &&
-                      branchesAsync.valueOrNull!.isNotEmpty
+              branchesAsync.value != null &&
+                      branchesAsync.value!.isNotEmpty
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [

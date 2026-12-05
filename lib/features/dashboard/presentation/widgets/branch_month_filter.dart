@@ -20,7 +20,7 @@ class BranchMonthFilter extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final branchesAsync = ref.watch(dashboardBranchesProvider);
-    final branches = branchesAsync.valueOrNull ?? const [];
+    final branches = branchesAsync.value ?? const [];
 
     return Row(
       children: [

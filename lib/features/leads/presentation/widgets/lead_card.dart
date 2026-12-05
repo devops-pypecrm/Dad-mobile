@@ -61,7 +61,7 @@ class LeadCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final leadStatuses = ref
         .watch(sessionControllerProvider)
-        .valueOrNull
+        .value
         ?.organisation
         .leadStatuses;
 

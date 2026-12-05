@@ -10,7 +10,7 @@ part 'lead_ownership_history_item.g.dart';
 /// reassignment) — `oldOwner`/`newOwner` are only populated when the change
 /// was actually an assignment change.
 @freezed
-class LeadOwnershipHistoryItem with _$LeadOwnershipHistoryItem {
+abstract class LeadOwnershipHistoryItem with _$LeadOwnershipHistoryItem {
   const factory LeadOwnershipHistoryItem({
     required String id,
     LeadHistoryUser? oldOwner,
@@ -25,7 +25,7 @@ class LeadOwnershipHistoryItem with _$LeadOwnershipHistoryItem {
 }
 
 @freezed
-class LeadHistoryUser with _$LeadHistoryUser {
+abstract class LeadHistoryUser with _$LeadHistoryUser {
   const factory LeadHistoryUser({required String firstName, String? lastName}) =
       _LeadHistoryUser;
 

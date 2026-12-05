@@ -6,7 +6,7 @@ part of 'lead.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$LeadImpl _$$LeadImplFromJson(Map<String, dynamic> json) => _$LeadImpl(
+_Lead _$LeadFromJson(Map<String, dynamic> json) => _Lead(
   id: json['id'] as String,
   firstName: json['firstName'] as String? ?? '',
   lastName: json['lastName'] as String?,
@@ -51,34 +51,33 @@ _$LeadImpl _$$LeadImplFromJson(Map<String, dynamic> json) => _$LeadImpl(
   wonTeamName: json['wonTeamName'] as String?,
 );
 
-Map<String, dynamic> _$$LeadImplToJson(_$LeadImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'firstName': instance.firstName,
-      'lastName': instance.lastName,
-      'email': instance.email,
-      'phone': instance.phone,
-      'phoneCountryCode': instance.phoneCountryCode,
-      'secondaryPhone': instance.secondaryPhone,
-      'company': instance.company,
-      'jobTitle': instance.jobTitle,
-      'enquiryAbout': instance.enquiryAbout,
-      'status': instance.status,
-      'source': instance.source,
-      'sourceDetails': instance.sourceDetails,
-      'potentialValue': instance.potentialValue,
-      'leadScore': instance.leadScore,
-      'isHotLead': instance.isHotLead,
-      'tags': instance.tags,
-      'isReEnquiry': instance.isReEnquiry,
-      'reEnquiryCount': instance.reEnquiryCount,
-      'lastEnquiryDate': instance.lastEnquiryDate?.toIso8601String(),
-      'nextFollowUp': instance.nextFollowUp?.toIso8601String(),
-      'createdAt': instance.createdAt?.toIso8601String(),
-      'updatedAt': instance.updatedAt?.toIso8601String(),
-      'branchId': instance.branchId,
-      'assignedTo': instance.assignedTo,
-      'products': instance.products,
-      'closedOpportunityStatus': instance.closedOpportunityStatus,
-      'wonTeamName': instance.wonTeamName,
-    };
+Map<String, dynamic> _$LeadToJson(_Lead instance) => <String, dynamic>{
+  'id': instance.id,
+  'firstName': instance.firstName,
+  'lastName': instance.lastName,
+  'email': instance.email,
+  'phone': instance.phone,
+  'phoneCountryCode': instance.phoneCountryCode,
+  'secondaryPhone': instance.secondaryPhone,
+  'company': instance.company,
+  'jobTitle': instance.jobTitle,
+  'enquiryAbout': instance.enquiryAbout,
+  'status': instance.status,
+  'source': instance.source,
+  'sourceDetails': instance.sourceDetails,
+  'potentialValue': instance.potentialValue,
+  'leadScore': instance.leadScore,
+  'isHotLead': instance.isHotLead,
+  'tags': instance.tags,
+  'isReEnquiry': instance.isReEnquiry,
+  'reEnquiryCount': instance.reEnquiryCount,
+  'lastEnquiryDate': instance.lastEnquiryDate?.toIso8601String(),
+  'nextFollowUp': instance.nextFollowUp?.toIso8601String(),
+  'createdAt': instance.createdAt?.toIso8601String(),
+  'updatedAt': instance.updatedAt?.toIso8601String(),
+  'branchId': instance.branchId,
+  'assignedTo': instance.assignedTo,
+  'products': instance.products,
+  'closedOpportunityStatus': instance.closedOpportunityStatus,
+  'wonTeamName': instance.wonTeamName,
+};

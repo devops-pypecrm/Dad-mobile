@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_performance.dart';
@@ -9,686 +9,877 @@ part of 'user_performance.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-PerformanceEntry _$PerformanceEntryFromJson(Map<String, dynamic> json) {
-  return _PerformanceEntry.fromJson(json);
-}
 
 /// @nodoc
 mixin _$PerformanceEntry {
-  PerformanceUserRef get user => throw _privateConstructorUsedError;
-  PerformanceMetrics get metrics => throw _privateConstructorUsedError;
+
+ PerformanceUserRef get user; PerformanceMetrics get metrics;
+/// Create a copy of PerformanceEntry
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PerformanceEntryCopyWith<PerformanceEntry> get copyWith => _$PerformanceEntryCopyWithImpl<PerformanceEntry>(this as PerformanceEntry, _$identity);
 
   /// Serializes this PerformanceEntry to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of PerformanceEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PerformanceEntryCopyWith<PerformanceEntry> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PerformanceEntry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PerformanceEntry&&(identical(other.user, _this.user) || other.user == _this.user)&&(identical(other.metrics, _this.metrics) || other.metrics == _this.metrics));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PerformanceEntry;
+  return Object.hash(runtimeType,_this.user,_this.metrics);
+}
+
+@override
+String toString() {
+  final _this = this as PerformanceEntry;
+  return 'PerformanceEntry(user: ${_this.user}, metrics: ${_this.metrics})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $PerformanceEntryCopyWith<$Res> {
-  factory $PerformanceEntryCopyWith(
-    PerformanceEntry value,
-    $Res Function(PerformanceEntry) then,
-  ) = _$PerformanceEntryCopyWithImpl<$Res, PerformanceEntry>;
-  @useResult
-  $Res call({PerformanceUserRef user, PerformanceMetrics metrics});
+abstract mixin class $PerformanceEntryCopyWith<$Res>  {
+  factory $PerformanceEntryCopyWith(PerformanceEntry value, $Res Function(PerformanceEntry) _then) = _$PerformanceEntryCopyWithImpl;
+@useResult
+$Res call({
+ PerformanceUserRef user, PerformanceMetrics metrics
+});
 
-  $PerformanceUserRefCopyWith<$Res> get user;
-  $PerformanceMetricsCopyWith<$Res> get metrics;
+
+$PerformanceUserRefCopyWith<$Res> get user;$PerformanceMetricsCopyWith<$Res> get metrics;
+
 }
-
 /// @nodoc
-class _$PerformanceEntryCopyWithImpl<$Res, $Val extends PerformanceEntry>
+class _$PerformanceEntryCopyWithImpl<$Res>
     implements $PerformanceEntryCopyWith<$Res> {
-  _$PerformanceEntryCopyWithImpl(this._value, this._then);
+  _$PerformanceEntryCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final PerformanceEntry _self;
+  final $Res Function(PerformanceEntry) _then;
 
-  /// Create a copy of PerformanceEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? user = null, Object? metrics = null}) {
-    return _then(
-      _value.copyWith(
-            user: null == user
-                ? _value.user
-                : user // ignore: cast_nullable_to_non_nullable
-                      as PerformanceUserRef,
-            metrics: null == metrics
-                ? _value.metrics
-                : metrics // ignore: cast_nullable_to_non_nullable
-                      as PerformanceMetrics,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of PerformanceEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PerformanceUserRefCopyWith<$Res> get user {
-    return $PerformanceUserRefCopyWith<$Res>(_value.user, (value) {
-      return _then(_value.copyWith(user: value) as $Val);
-    });
-  }
-
-  /// Create a copy of PerformanceEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $PerformanceMetricsCopyWith<$Res> get metrics {
-    return $PerformanceMetricsCopyWith<$Res>(_value.metrics, (value) {
-      return _then(_value.copyWith(metrics: value) as $Val);
-    });
-  }
+/// Create a copy of PerformanceEntry
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? user = null,Object? metrics = null,}) {
+  return _then(PerformanceEntry(
+user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as PerformanceUserRef,metrics: null == metrics ? _self.metrics : metrics // ignore: cast_nullable_to_non_nullable
+as PerformanceMetrics,
+  ));
+}
+/// Create a copy of PerformanceEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PerformanceUserRefCopyWith<$Res> get user {
+  
+  return $PerformanceUserRefCopyWith<$Res>(_self.user, (value) {
+    return _then(_self.copyWith(user: value));
+  });
+}/// Create a copy of PerformanceEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PerformanceMetricsCopyWith<$Res> get metrics {
+  
+  return $PerformanceMetricsCopyWith<$Res>(_self.metrics, (value) {
+    return _then(_self.copyWith(metrics: value));
+  });
+}
 }
 
-/// @nodoc
-abstract class _$$PerformanceEntryImplCopyWith<$Res>
-    implements $PerformanceEntryCopyWith<$Res> {
-  factory _$$PerformanceEntryImplCopyWith(
-    _$PerformanceEntryImpl value,
-    $Res Function(_$PerformanceEntryImpl) then,
-  ) = __$$PerformanceEntryImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({PerformanceUserRef user, PerformanceMetrics metrics});
 
-  @override
-  $PerformanceUserRefCopyWith<$Res> get user;
-  @override
-  $PerformanceMetricsCopyWith<$Res> get metrics;
+/// Adds pattern-matching-related methods to [PerformanceEntry].
+extension PerformanceEntryPatterns on PerformanceEntry {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PerformanceEntry value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PerformanceEntry() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PerformanceEntry value)  $default,){
+final _that = this;
+switch (_that) {
+case _PerformanceEntry():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PerformanceEntry value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PerformanceEntry() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PerformanceUserRef user,  PerformanceMetrics metrics)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PerformanceEntry() when $default != null:
+return $default(_that.user,_that.metrics);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PerformanceUserRef user,  PerformanceMetrics metrics)  $default,) {final _that = this;
+switch (_that) {
+case _PerformanceEntry():
+return $default(_that.user,_that.metrics);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PerformanceUserRef user,  PerformanceMetrics metrics)?  $default,) {final _that = this;
+switch (_that) {
+case _PerformanceEntry() when $default != null:
+return $default(_that.user,_that.metrics);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-class __$$PerformanceEntryImplCopyWithImpl<$Res>
-    extends _$PerformanceEntryCopyWithImpl<$Res, _$PerformanceEntryImpl>
-    implements _$$PerformanceEntryImplCopyWith<$Res> {
-  __$$PerformanceEntryImplCopyWithImpl(
-    _$PerformanceEntryImpl _value,
-    $Res Function(_$PerformanceEntryImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of PerformanceEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? user = null, Object? metrics = null}) {
-    return _then(
-      _$PerformanceEntryImpl(
-        user: null == user
-            ? _value.user
-            : user // ignore: cast_nullable_to_non_nullable
-                  as PerformanceUserRef,
-        metrics: null == metrics
-            ? _value.metrics
-            : metrics // ignore: cast_nullable_to_non_nullable
-                  as PerformanceMetrics,
-      ),
-    );
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$PerformanceEntryImpl implements _PerformanceEntry {
-  const _$PerformanceEntryImpl({required this.user, required this.metrics});
 
-  factory _$PerformanceEntryImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PerformanceEntryImplFromJson(json);
+class _PerformanceEntry implements PerformanceEntry {
+  const _PerformanceEntry({required this.user, required this.metrics});
+  factory _PerformanceEntry.fromJson(Map<String, dynamic> json) => _$PerformanceEntryFromJson(json);
 
-  @override
-  final PerformanceUserRef user;
-  @override
-  final PerformanceMetrics metrics;
+@override final  PerformanceUserRef user;
+@override final  PerformanceMetrics metrics;
 
-  @override
-  String toString() {
+/// Create a copy of PerformanceEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PerformanceEntryCopyWith<_PerformanceEntry> get copyWith => __$PerformanceEntryCopyWithImpl<_PerformanceEntry>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PerformanceEntryToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PerformanceEntry&&(identical(other.user, user) || other.user == user)&&(identical(other.metrics, metrics) || other.metrics == metrics));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,user,metrics);
+}
+
+@override
+String toString() {
     return 'PerformanceEntry(user: $user, metrics: $metrics)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PerformanceEntryImpl &&
-            (identical(other.user, user) || other.user == user) &&
-            (identical(other.metrics, metrics) || other.metrics == metrics));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, user, metrics);
-
-  /// Create a copy of PerformanceEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PerformanceEntryImplCopyWith<_$PerformanceEntryImpl> get copyWith =>
-      __$$PerformanceEntryImplCopyWithImpl<_$PerformanceEntryImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PerformanceEntryImplToJson(this);
-  }
 }
 
-abstract class _PerformanceEntry implements PerformanceEntry {
-  const factory _PerformanceEntry({
-    required final PerformanceUserRef user,
-    required final PerformanceMetrics metrics,
-  }) = _$PerformanceEntryImpl;
 
-  factory _PerformanceEntry.fromJson(Map<String, dynamic> json) =
-      _$PerformanceEntryImpl.fromJson;
-
-  @override
-  PerformanceUserRef get user;
-  @override
-  PerformanceMetrics get metrics;
-
-  /// Create a copy of PerformanceEntry
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PerformanceEntryImplCopyWith<_$PerformanceEntryImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-PerformanceUserRef _$PerformanceUserRefFromJson(Map<String, dynamic> json) {
-  return _PerformanceUserRef.fromJson(json);
+/// @nodoc
+abstract mixin class _$PerformanceEntryCopyWith<$Res> implements $PerformanceEntryCopyWith<$Res> {
+  factory _$PerformanceEntryCopyWith(_PerformanceEntry value, $Res Function(_PerformanceEntry) _then) = __$PerformanceEntryCopyWithImpl;
+@override @useResult
+$Res call({
+ PerformanceUserRef user, PerformanceMetrics metrics
+});
+
+
+@override $PerformanceUserRefCopyWith<$Res> get user;@override $PerformanceMetricsCopyWith<$Res> get metrics;
+
 }
+/// @nodoc
+class __$PerformanceEntryCopyWithImpl<$Res>
+    implements _$PerformanceEntryCopyWith<$Res> {
+  __$PerformanceEntryCopyWithImpl(this._self, this._then);
+
+  final _PerformanceEntry _self;
+  final $Res Function(_PerformanceEntry) _then;
+
+/// Create a copy of PerformanceEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? user = null,Object? metrics = null,}) {
+  return _then(_PerformanceEntry(
+user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as PerformanceUserRef,metrics: null == metrics ? _self.metrics : metrics // ignore: cast_nullable_to_non_nullable
+as PerformanceMetrics,
+  ));
+}
+
+/// Create a copy of PerformanceEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PerformanceUserRefCopyWith<$Res> get user {
+  
+  return $PerformanceUserRefCopyWith<$Res>(_self.user, (value) {
+    return _then(_self.copyWith(user: value));
+  });
+}/// Create a copy of PerformanceEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PerformanceMetricsCopyWith<$Res> get metrics {
+  
+  return $PerformanceMetricsCopyWith<$Res>(_self.metrics, (value) {
+    return _then(_self.copyWith(metrics: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$PerformanceUserRef {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String? get role => throw _privateConstructorUsedError;
-  String? get branch => throw _privateConstructorUsedError;
+
+ String get id; String get name; String? get role; String? get branch;
+/// Create a copy of PerformanceUserRef
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PerformanceUserRefCopyWith<PerformanceUserRef> get copyWith => _$PerformanceUserRefCopyWithImpl<PerformanceUserRef>(this as PerformanceUserRef, _$identity);
 
   /// Serializes this PerformanceUserRef to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of PerformanceUserRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PerformanceUserRefCopyWith<PerformanceUserRef> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PerformanceUserRef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PerformanceUserRef&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.branch, _this.branch) || other.branch == _this.branch));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PerformanceUserRef;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.role,_this.branch);
+}
+
+@override
+String toString() {
+  final _this = this as PerformanceUserRef;
+  return 'PerformanceUserRef(id: ${_this.id}, name: ${_this.name}, role: ${_this.role}, branch: ${_this.branch})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $PerformanceUserRefCopyWith<$Res> {
-  factory $PerformanceUserRefCopyWith(
-    PerformanceUserRef value,
-    $Res Function(PerformanceUserRef) then,
-  ) = _$PerformanceUserRefCopyWithImpl<$Res, PerformanceUserRef>;
-  @useResult
-  $Res call({String id, String name, String? role, String? branch});
-}
+abstract mixin class $PerformanceUserRefCopyWith<$Res>  {
+  factory $PerformanceUserRefCopyWith(PerformanceUserRef value, $Res Function(PerformanceUserRef) _then) = _$PerformanceUserRefCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name, String? role, String? branch
+});
 
+
+
+
+}
 /// @nodoc
-class _$PerformanceUserRefCopyWithImpl<$Res, $Val extends PerformanceUserRef>
+class _$PerformanceUserRefCopyWithImpl<$Res>
     implements $PerformanceUserRefCopyWith<$Res> {
-  _$PerformanceUserRefCopyWithImpl(this._value, this._then);
+  _$PerformanceUserRefCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final PerformanceUserRef _self;
+  final $Res Function(PerformanceUserRef) _then;
 
-  /// Create a copy of PerformanceUserRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? role = freezed,
-    Object? branch = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            role: freezed == role
-                ? _value.role
-                : role // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            branch: freezed == branch
-                ? _value.branch
-                : branch // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of PerformanceUserRef
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? role = freezed,Object? branch = freezed,}) {
+  return _then(PerformanceUserRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,role: freezed == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String?,branch: freezed == branch ? _self.branch : branch // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$PerformanceUserRefImplCopyWith<$Res>
-    implements $PerformanceUserRefCopyWith<$Res> {
-  factory _$$PerformanceUserRefImplCopyWith(
-    _$PerformanceUserRefImpl value,
-    $Res Function(_$PerformanceUserRefImpl) then,
-  ) = __$$PerformanceUserRefImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String id, String name, String? role, String? branch});
 }
 
-/// @nodoc
-class __$$PerformanceUserRefImplCopyWithImpl<$Res>
-    extends _$PerformanceUserRefCopyWithImpl<$Res, _$PerformanceUserRefImpl>
-    implements _$$PerformanceUserRefImplCopyWith<$Res> {
-  __$$PerformanceUserRefImplCopyWithImpl(
-    _$PerformanceUserRefImpl _value,
-    $Res Function(_$PerformanceUserRefImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of PerformanceUserRef
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? role = freezed,
-    Object? branch = freezed,
-  }) {
-    return _then(
-      _$PerformanceUserRefImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        role: freezed == role
-            ? _value.role
-            : role // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        branch: freezed == branch
-            ? _value.branch
-            : branch // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [PerformanceUserRef].
+extension PerformanceUserRefPatterns on PerformanceUserRef {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PerformanceUserRef value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PerformanceUserRef() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PerformanceUserRef value)  $default,){
+final _that = this;
+switch (_that) {
+case _PerformanceUserRef():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PerformanceUserRef value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PerformanceUserRef() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? role,  String? branch)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PerformanceUserRef() when $default != null:
+return $default(_that.id,_that.name,_that.role,_that.branch);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? role,  String? branch)  $default,) {final _that = this;
+switch (_that) {
+case _PerformanceUserRef():
+return $default(_that.id,_that.name,_that.role,_that.branch);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? role,  String? branch)?  $default,) {final _that = this;
+switch (_that) {
+case _PerformanceUserRef() when $default != null:
+return $default(_that.id,_that.name,_that.role,_that.branch);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$PerformanceUserRefImpl implements _PerformanceUserRef {
-  const _$PerformanceUserRefImpl({
-    required this.id,
-    required this.name,
-    this.role,
-    this.branch,
-  });
 
-  factory _$PerformanceUserRefImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PerformanceUserRefImplFromJson(json);
+class _PerformanceUserRef implements PerformanceUserRef {
+  const _PerformanceUserRef({required this.id, required this.name, this.role, this.branch});
+  factory _PerformanceUserRef.fromJson(Map<String, dynamic> json) => _$PerformanceUserRefFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final String name;
-  @override
-  final String? role;
-  @override
-  final String? branch;
+@override final  String id;
+@override final  String name;
+@override final  String? role;
+@override final  String? branch;
 
-  @override
-  String toString() {
+/// Create a copy of PerformanceUserRef
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PerformanceUserRefCopyWith<_PerformanceUserRef> get copyWith => __$PerformanceUserRefCopyWithImpl<_PerformanceUserRef>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PerformanceUserRefToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PerformanceUserRef&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.role, role) || other.role == role)&&(identical(other.branch, branch) || other.branch == branch));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,role,branch);
+}
+
+@override
+String toString() {
     return 'PerformanceUserRef(id: $id, name: $name, role: $role, branch: $branch)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PerformanceUserRefImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.role, role) || other.role == role) &&
-            (identical(other.branch, branch) || other.branch == branch));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, name, role, branch);
-
-  /// Create a copy of PerformanceUserRef
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PerformanceUserRefImplCopyWith<_$PerformanceUserRefImpl> get copyWith =>
-      __$$PerformanceUserRefImplCopyWithImpl<_$PerformanceUserRefImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PerformanceUserRefImplToJson(this);
-  }
 }
 
-abstract class _PerformanceUserRef implements PerformanceUserRef {
-  const factory _PerformanceUserRef({
-    required final String id,
-    required final String name,
-    final String? role,
-    final String? branch,
-  }) = _$PerformanceUserRefImpl;
 
-  factory _PerformanceUserRef.fromJson(Map<String, dynamic> json) =
-      _$PerformanceUserRefImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get name;
-  @override
-  String? get role;
-  @override
-  String? get branch;
-
-  /// Create a copy of PerformanceUserRef
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PerformanceUserRefImplCopyWith<_$PerformanceUserRefImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
-PerformanceMetrics _$PerformanceMetricsFromJson(Map<String, dynamic> json) {
-  return _PerformanceMetrics.fromJson(json);
+/// @nodoc
+abstract mixin class _$PerformanceUserRefCopyWith<$Res> implements $PerformanceUserRefCopyWith<$Res> {
+  factory _$PerformanceUserRefCopyWith(_PerformanceUserRef value, $Res Function(_PerformanceUserRef) _then) = __$PerformanceUserRefCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name, String? role, String? branch
+});
+
+
+
+
 }
+/// @nodoc
+class __$PerformanceUserRefCopyWithImpl<$Res>
+    implements _$PerformanceUserRefCopyWith<$Res> {
+  __$PerformanceUserRefCopyWithImpl(this._self, this._then);
+
+  final _PerformanceUserRef _self;
+  final $Res Function(_PerformanceUserRef) _then;
+
+/// Create a copy of PerformanceUserRef
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? role = freezed,Object? branch = freezed,}) {
+  return _then(_PerformanceUserRef(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,role: freezed == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
+as String?,branch: freezed == branch ? _self.branch : branch // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$PerformanceMetrics {
-  int get leadsAssigned => throw _privateConstructorUsedError;
-  int get leadsConverted => throw _privateConstructorUsedError;
-  double get conversionRate => throw _privateConstructorUsedError;
-  int get callsMade => throw _privateConstructorUsedError;
-  int get meetingsHeld => throw _privateConstructorUsedError;
+
+ int get leadsAssigned; int get leadsConverted; double get conversionRate; int get callsMade; int get meetingsHeld;
+/// Create a copy of PerformanceMetrics
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PerformanceMetricsCopyWith<PerformanceMetrics> get copyWith => _$PerformanceMetricsCopyWithImpl<PerformanceMetrics>(this as PerformanceMetrics, _$identity);
 
   /// Serializes this PerformanceMetrics to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of PerformanceMetrics
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PerformanceMetricsCopyWith<PerformanceMetrics> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PerformanceMetrics;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PerformanceMetrics&&(identical(other.leadsAssigned, _this.leadsAssigned) || other.leadsAssigned == _this.leadsAssigned)&&(identical(other.leadsConverted, _this.leadsConverted) || other.leadsConverted == _this.leadsConverted)&&(identical(other.conversionRate, _this.conversionRate) || other.conversionRate == _this.conversionRate)&&(identical(other.callsMade, _this.callsMade) || other.callsMade == _this.callsMade)&&(identical(other.meetingsHeld, _this.meetingsHeld) || other.meetingsHeld == _this.meetingsHeld));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PerformanceMetrics;
+  return Object.hash(runtimeType,_this.leadsAssigned,_this.leadsConverted,_this.conversionRate,_this.callsMade,_this.meetingsHeld);
+}
+
+@override
+String toString() {
+  final _this = this as PerformanceMetrics;
+  return 'PerformanceMetrics(leadsAssigned: ${_this.leadsAssigned}, leadsConverted: ${_this.leadsConverted}, conversionRate: ${_this.conversionRate}, callsMade: ${_this.callsMade}, meetingsHeld: ${_this.meetingsHeld})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $PerformanceMetricsCopyWith<$Res> {
-  factory $PerformanceMetricsCopyWith(
-    PerformanceMetrics value,
-    $Res Function(PerformanceMetrics) then,
-  ) = _$PerformanceMetricsCopyWithImpl<$Res, PerformanceMetrics>;
-  @useResult
-  $Res call({
-    int leadsAssigned,
-    int leadsConverted,
-    double conversionRate,
-    int callsMade,
-    int meetingsHeld,
-  });
-}
+abstract mixin class $PerformanceMetricsCopyWith<$Res>  {
+  factory $PerformanceMetricsCopyWith(PerformanceMetrics value, $Res Function(PerformanceMetrics) _then) = _$PerformanceMetricsCopyWithImpl;
+@useResult
+$Res call({
+ int leadsAssigned, int leadsConverted, double conversionRate, int callsMade, int meetingsHeld
+});
 
+
+
+
+}
 /// @nodoc
-class _$PerformanceMetricsCopyWithImpl<$Res, $Val extends PerformanceMetrics>
+class _$PerformanceMetricsCopyWithImpl<$Res>
     implements $PerformanceMetricsCopyWith<$Res> {
-  _$PerformanceMetricsCopyWithImpl(this._value, this._then);
+  _$PerformanceMetricsCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final PerformanceMetrics _self;
+  final $Res Function(PerformanceMetrics) _then;
 
-  /// Create a copy of PerformanceMetrics
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? leadsAssigned = null,
-    Object? leadsConverted = null,
-    Object? conversionRate = null,
-    Object? callsMade = null,
-    Object? meetingsHeld = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            leadsAssigned: null == leadsAssigned
-                ? _value.leadsAssigned
-                : leadsAssigned // ignore: cast_nullable_to_non_nullable
-                      as int,
-            leadsConverted: null == leadsConverted
-                ? _value.leadsConverted
-                : leadsConverted // ignore: cast_nullable_to_non_nullable
-                      as int,
-            conversionRate: null == conversionRate
-                ? _value.conversionRate
-                : conversionRate // ignore: cast_nullable_to_non_nullable
-                      as double,
-            callsMade: null == callsMade
-                ? _value.callsMade
-                : callsMade // ignore: cast_nullable_to_non_nullable
-                      as int,
-            meetingsHeld: null == meetingsHeld
-                ? _value.meetingsHeld
-                : meetingsHeld // ignore: cast_nullable_to_non_nullable
-                      as int,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of PerformanceMetrics
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? leadsAssigned = null,Object? leadsConverted = null,Object? conversionRate = null,Object? callsMade = null,Object? meetingsHeld = null,}) {
+  return _then(PerformanceMetrics(
+leadsAssigned: null == leadsAssigned ? _self.leadsAssigned : leadsAssigned // ignore: cast_nullable_to_non_nullable
+as int,leadsConverted: null == leadsConverted ? _self.leadsConverted : leadsConverted // ignore: cast_nullable_to_non_nullable
+as int,conversionRate: null == conversionRate ? _self.conversionRate : conversionRate // ignore: cast_nullable_to_non_nullable
+as double,callsMade: null == callsMade ? _self.callsMade : callsMade // ignore: cast_nullable_to_non_nullable
+as int,meetingsHeld: null == meetingsHeld ? _self.meetingsHeld : meetingsHeld // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
-abstract class _$$PerformanceMetricsImplCopyWith<$Res>
-    implements $PerformanceMetricsCopyWith<$Res> {
-  factory _$$PerformanceMetricsImplCopyWith(
-    _$PerformanceMetricsImpl value,
-    $Res Function(_$PerformanceMetricsImpl) then,
-  ) = __$$PerformanceMetricsImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    int leadsAssigned,
-    int leadsConverted,
-    double conversionRate,
-    int callsMade,
-    int meetingsHeld,
-  });
 }
 
-/// @nodoc
-class __$$PerformanceMetricsImplCopyWithImpl<$Res>
-    extends _$PerformanceMetricsCopyWithImpl<$Res, _$PerformanceMetricsImpl>
-    implements _$$PerformanceMetricsImplCopyWith<$Res> {
-  __$$PerformanceMetricsImplCopyWithImpl(
-    _$PerformanceMetricsImpl _value,
-    $Res Function(_$PerformanceMetricsImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of PerformanceMetrics
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? leadsAssigned = null,
-    Object? leadsConverted = null,
-    Object? conversionRate = null,
-    Object? callsMade = null,
-    Object? meetingsHeld = null,
-  }) {
-    return _then(
-      _$PerformanceMetricsImpl(
-        leadsAssigned: null == leadsAssigned
-            ? _value.leadsAssigned
-            : leadsAssigned // ignore: cast_nullable_to_non_nullable
-                  as int,
-        leadsConverted: null == leadsConverted
-            ? _value.leadsConverted
-            : leadsConverted // ignore: cast_nullable_to_non_nullable
-                  as int,
-        conversionRate: null == conversionRate
-            ? _value.conversionRate
-            : conversionRate // ignore: cast_nullable_to_non_nullable
-                  as double,
-        callsMade: null == callsMade
-            ? _value.callsMade
-            : callsMade // ignore: cast_nullable_to_non_nullable
-                  as int,
-        meetingsHeld: null == meetingsHeld
-            ? _value.meetingsHeld
-            : meetingsHeld // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [PerformanceMetrics].
+extension PerformanceMetricsPatterns on PerformanceMetrics {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PerformanceMetrics value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PerformanceMetrics() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PerformanceMetrics value)  $default,){
+final _that = this;
+switch (_that) {
+case _PerformanceMetrics():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PerformanceMetrics value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PerformanceMetrics() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int leadsAssigned,  int leadsConverted,  double conversionRate,  int callsMade,  int meetingsHeld)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PerformanceMetrics() when $default != null:
+return $default(_that.leadsAssigned,_that.leadsConverted,_that.conversionRate,_that.callsMade,_that.meetingsHeld);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int leadsAssigned,  int leadsConverted,  double conversionRate,  int callsMade,  int meetingsHeld)  $default,) {final _that = this;
+switch (_that) {
+case _PerformanceMetrics():
+return $default(_that.leadsAssigned,_that.leadsConverted,_that.conversionRate,_that.callsMade,_that.meetingsHeld);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int leadsAssigned,  int leadsConverted,  double conversionRate,  int callsMade,  int meetingsHeld)?  $default,) {final _that = this;
+switch (_that) {
+case _PerformanceMetrics() when $default != null:
+return $default(_that.leadsAssigned,_that.leadsConverted,_that.conversionRate,_that.callsMade,_that.meetingsHeld);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$PerformanceMetricsImpl implements _PerformanceMetrics {
-  const _$PerformanceMetricsImpl({
-    this.leadsAssigned = 0,
-    this.leadsConverted = 0,
-    this.conversionRate = 0,
-    this.callsMade = 0,
-    this.meetingsHeld = 0,
-  });
 
-  factory _$PerformanceMetricsImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PerformanceMetricsImplFromJson(json);
+class _PerformanceMetrics implements PerformanceMetrics {
+  const _PerformanceMetrics({this.leadsAssigned = 0, this.leadsConverted = 0, this.conversionRate = 0, this.callsMade = 0, this.meetingsHeld = 0});
+  factory _PerformanceMetrics.fromJson(Map<String, dynamic> json) => _$PerformanceMetricsFromJson(json);
 
-  @override
-  @JsonKey()
-  final int leadsAssigned;
-  @override
-  @JsonKey()
-  final int leadsConverted;
-  @override
-  @JsonKey()
-  final double conversionRate;
-  @override
-  @JsonKey()
-  final int callsMade;
-  @override
-  @JsonKey()
-  final int meetingsHeld;
+@override@JsonKey() final  int leadsAssigned;
+@override@JsonKey() final  int leadsConverted;
+@override@JsonKey() final  double conversionRate;
+@override@JsonKey() final  int callsMade;
+@override@JsonKey() final  int meetingsHeld;
 
-  @override
-  String toString() {
+/// Create a copy of PerformanceMetrics
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PerformanceMetricsCopyWith<_PerformanceMetrics> get copyWith => __$PerformanceMetricsCopyWithImpl<_PerformanceMetrics>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PerformanceMetricsToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PerformanceMetrics&&(identical(other.leadsAssigned, leadsAssigned) || other.leadsAssigned == leadsAssigned)&&(identical(other.leadsConverted, leadsConverted) || other.leadsConverted == leadsConverted)&&(identical(other.conversionRate, conversionRate) || other.conversionRate == conversionRate)&&(identical(other.callsMade, callsMade) || other.callsMade == callsMade)&&(identical(other.meetingsHeld, meetingsHeld) || other.meetingsHeld == meetingsHeld));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,leadsAssigned,leadsConverted,conversionRate,callsMade,meetingsHeld);
+}
+
+@override
+String toString() {
     return 'PerformanceMetrics(leadsAssigned: $leadsAssigned, leadsConverted: $leadsConverted, conversionRate: $conversionRate, callsMade: $callsMade, meetingsHeld: $meetingsHeld)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PerformanceMetricsImpl &&
-            (identical(other.leadsAssigned, leadsAssigned) ||
-                other.leadsAssigned == leadsAssigned) &&
-            (identical(other.leadsConverted, leadsConverted) ||
-                other.leadsConverted == leadsConverted) &&
-            (identical(other.conversionRate, conversionRate) ||
-                other.conversionRate == conversionRate) &&
-            (identical(other.callsMade, callsMade) ||
-                other.callsMade == callsMade) &&
-            (identical(other.meetingsHeld, meetingsHeld) ||
-                other.meetingsHeld == meetingsHeld));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    leadsAssigned,
-    leadsConverted,
-    conversionRate,
-    callsMade,
-    meetingsHeld,
-  );
-
-  /// Create a copy of PerformanceMetrics
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PerformanceMetricsImplCopyWith<_$PerformanceMetricsImpl> get copyWith =>
-      __$$PerformanceMetricsImplCopyWithImpl<_$PerformanceMetricsImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PerformanceMetricsImplToJson(this);
-  }
 }
 
-abstract class _PerformanceMetrics implements PerformanceMetrics {
-  const factory _PerformanceMetrics({
-    final int leadsAssigned,
-    final int leadsConverted,
-    final double conversionRate,
-    final int callsMade,
-    final int meetingsHeld,
-  }) = _$PerformanceMetricsImpl;
 
-  factory _PerformanceMetrics.fromJson(Map<String, dynamic> json) =
-      _$PerformanceMetricsImpl.fromJson;
-
-  @override
-  int get leadsAssigned;
-  @override
-  int get leadsConverted;
-  @override
-  double get conversionRate;
-  @override
-  int get callsMade;
-  @override
-  int get meetingsHeld;
-
-  /// Create a copy of PerformanceMetrics
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PerformanceMetricsImplCopyWith<_$PerformanceMetricsImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$PerformanceMetricsCopyWith<$Res> implements $PerformanceMetricsCopyWith<$Res> {
+  factory _$PerformanceMetricsCopyWith(_PerformanceMetrics value, $Res Function(_PerformanceMetrics) _then) = __$PerformanceMetricsCopyWithImpl;
+@override @useResult
+$Res call({
+ int leadsAssigned, int leadsConverted, double conversionRate, int callsMade, int meetingsHeld
+});
+
+
+
+
+}
+/// @nodoc
+class __$PerformanceMetricsCopyWithImpl<$Res>
+    implements _$PerformanceMetricsCopyWith<$Res> {
+  __$PerformanceMetricsCopyWithImpl(this._self, this._then);
+
+  final _PerformanceMetrics _self;
+  final $Res Function(_PerformanceMetrics) _then;
+
+/// Create a copy of PerformanceMetrics
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? leadsAssigned = null,Object? leadsConverted = null,Object? conversionRate = null,Object? callsMade = null,Object? meetingsHeld = null,}) {
+  return _then(_PerformanceMetrics(
+leadsAssigned: null == leadsAssigned ? _self.leadsAssigned : leadsAssigned // ignore: cast_nullable_to_non_nullable
+as int,leadsConverted: null == leadsConverted ? _self.leadsConverted : leadsConverted // ignore: cast_nullable_to_non_nullable
+as int,conversionRate: null == conversionRate ? _self.conversionRate : conversionRate // ignore: cast_nullable_to_non_nullable
+as double,callsMade: null == callsMade ? _self.callsMade : callsMade // ignore: cast_nullable_to_non_nullable
+as int,meetingsHeld: null == meetingsHeld ? _self.meetingsHeld : meetingsHeld // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+// dart format on

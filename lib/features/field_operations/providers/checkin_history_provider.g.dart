@@ -6,30 +6,71 @@ part of 'checkin_history_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$checkInHistoryHash() => r'd29202a239960a2730623706a04c5153994c6aab';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Paginated/sortable check-in history — the "Check-in History" table on
+/// the Field Operations dashboard, matching Dad-frontend's
+/// `recentCheckIns` query on `pages/field-force/index.tsx` (page size 10,
+/// sorted by `createdAt`, independent of the "today" date filter the feed
+/// screen/`checkInsFeedProvider` uses).
+
+@ProviderFor(CheckInHistory)
+final checkInHistoryProvider = CheckInHistoryProvider._();
 
 /// Paginated/sortable check-in history — the "Check-in History" table on
 /// the Field Operations dashboard, matching Dad-frontend's
 /// `recentCheckIns` query on `pages/field-force/index.tsx` (page size 10,
 /// sorted by `createdAt`, independent of the "today" date filter the feed
 /// screen/`checkInsFeedProvider` uses).
-///
-/// Copied from [CheckInHistory].
-@ProviderFor(CheckInHistory)
-final checkInHistoryProvider =
-    AutoDisposeAsyncNotifierProvider<
-      CheckInHistory,
-      CheckInHistoryState
-    >.internal(
-      CheckInHistory.new,
-      name: r'checkInHistoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$checkInHistoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class CheckInHistoryProvider
+    extends $AsyncNotifierProvider<CheckInHistory, CheckInHistoryState> {
+  /// Paginated/sortable check-in history — the "Check-in History" table on
+  /// the Field Operations dashboard, matching Dad-frontend's
+  /// `recentCheckIns` query on `pages/field-force/index.tsx` (page size 10,
+  /// sorted by `createdAt`, independent of the "today" date filter the feed
+  /// screen/`checkInsFeedProvider` uses).
+  CheckInHistoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'checkInHistoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$CheckInHistory = AutoDisposeAsyncNotifier<CheckInHistoryState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$checkInHistoryHash();
+
+  @$internal
+  @override
+  CheckInHistory create() => CheckInHistory();
+}
+
+String _$checkInHistoryHash() => r'f30cab69bb27f0574a99186f11bbb063f886f3be';
+
+/// Paginated/sortable check-in history — the "Check-in History" table on
+/// the Field Operations dashboard, matching Dad-frontend's
+/// `recentCheckIns` query on `pages/field-force/index.tsx` (page size 10,
+/// sorted by `createdAt`, independent of the "today" date filter the feed
+/// screen/`checkInsFeedProvider` uses).
+
+abstract class _$CheckInHistory extends $AsyncNotifier<CheckInHistoryState> {
+  FutureOr<CheckInHistoryState> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref as $Ref<AsyncValue<CheckInHistoryState>, CheckInHistoryState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<CheckInHistoryState>, CheckInHistoryState>,
+              AsyncValue<CheckInHistoryState>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

@@ -6,9 +6,9 @@ part of 'expected_revenue_report.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ExpectedRevenueReportImpl _$$ExpectedRevenueReportImplFromJson(
+_ExpectedRevenueReport _$ExpectedRevenueReportFromJson(
   Map<String, dynamic> json,
-) => _$ExpectedRevenueReportImpl(
+) => _ExpectedRevenueReport(
   periodLabel: json['periodLabel'] as String,
   summary: ExpectedRevenueSummary.fromJson(
     json['summary'] as Map<String, dynamic>,
@@ -20,17 +20,17 @@ _$ExpectedRevenueReportImpl _$$ExpectedRevenueReportImplFromJson(
       const <ExpectedRevenueDeal>[],
 );
 
-Map<String, dynamic> _$$ExpectedRevenueReportImplToJson(
-  _$ExpectedRevenueReportImpl instance,
+Map<String, dynamic> _$ExpectedRevenueReportToJson(
+  _ExpectedRevenueReport instance,
 ) => <String, dynamic>{
   'periodLabel': instance.periodLabel,
   'summary': instance.summary,
   'deals': instance.deals,
 };
 
-_$ExpectedRevenueSummaryImpl _$$ExpectedRevenueSummaryImplFromJson(
+_ExpectedRevenueSummary _$ExpectedRevenueSummaryFromJson(
   Map<String, dynamic> json,
-) => _$ExpectedRevenueSummaryImpl(
+) => _ExpectedRevenueSummary(
   totalExpectedRevenue: (json['totalExpectedRevenue'] as num?)?.toDouble() ?? 0,
   currentPeriodAmount: (json['currentPeriodAmount'] as num?)?.toDouble() ?? 0,
   currentPeriodCount: (json['currentPeriodCount'] as num?)?.toInt() ?? 0,
@@ -42,8 +42,8 @@ _$ExpectedRevenueSummaryImpl _$$ExpectedRevenueSummaryImplFromJson(
   noCloseDateCount: (json['noCloseDateCount'] as num?)?.toInt() ?? 0,
 );
 
-Map<String, dynamic> _$$ExpectedRevenueSummaryImplToJson(
-  _$ExpectedRevenueSummaryImpl instance,
+Map<String, dynamic> _$ExpectedRevenueSummaryToJson(
+  _ExpectedRevenueSummary instance,
 ) => <String, dynamic>{
   'totalExpectedRevenue': instance.totalExpectedRevenue,
   'currentPeriodAmount': instance.currentPeriodAmount,
@@ -56,25 +56,24 @@ Map<String, dynamic> _$$ExpectedRevenueSummaryImplToJson(
   'noCloseDateCount': instance.noCloseDateCount,
 };
 
-_$ExpectedRevenueDealImpl _$$ExpectedRevenueDealImplFromJson(
-  Map<String, dynamic> json,
-) => _$ExpectedRevenueDealImpl(
-  id: json['id'] as String,
-  name: json['name'] as String,
-  customerName: json['customerName'] as String,
-  ownerName: json['ownerName'] as String,
-  branchName: json['branchName'] as String,
-  stage: json['stage'] as String,
-  amount: (json['amount'] as num?)?.toDouble() ?? 0,
-  probability: (json['probability'] as num?)?.toInt() ?? 0,
-  closeDate: json['closeDate'] == null
-      ? null
-      : DateTime.parse(json['closeDate'] as String),
-  status: $enumDecode(_$ExpectedRevenueDealStatusEnumMap, json['status']),
-);
+_ExpectedRevenueDeal _$ExpectedRevenueDealFromJson(Map<String, dynamic> json) =>
+    _ExpectedRevenueDeal(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      customerName: json['customerName'] as String,
+      ownerName: json['ownerName'] as String,
+      branchName: json['branchName'] as String,
+      stage: json['stage'] as String,
+      amount: (json['amount'] as num?)?.toDouble() ?? 0,
+      probability: (json['probability'] as num?)?.toInt() ?? 0,
+      closeDate: json['closeDate'] == null
+          ? null
+          : DateTime.parse(json['closeDate'] as String),
+      status: $enumDecode(_$ExpectedRevenueDealStatusEnumMap, json['status']),
+    );
 
-Map<String, dynamic> _$$ExpectedRevenueDealImplToJson(
-  _$ExpectedRevenueDealImpl instance,
+Map<String, dynamic> _$ExpectedRevenueDealToJson(
+  _ExpectedRevenueDeal instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,

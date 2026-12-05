@@ -6,6 +6,51 @@ part of 'profile_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Backs the Account and Notification Settings screens — fetches the full
+/// `UserProfile` once, then applies partial updates via `PUT /api/profile`.
+/// Every successful write also calls `SessionController.refreshFromServer()`
+/// so the drawer header (name/photo) and anything else reading
+/// `sessionControllerProvider` picks up the change immediately, not just
+/// this screen's own state.
+
+@ProviderFor(ProfileController)
+final profileControllerProvider = ProfileControllerProvider._();
+
+/// Backs the Account and Notification Settings screens — fetches the full
+/// `UserProfile` once, then applies partial updates via `PUT /api/profile`.
+/// Every successful write also calls `SessionController.refreshFromServer()`
+/// so the drawer header (name/photo) and anything else reading
+/// `sessionControllerProvider` picks up the change immediately, not just
+/// this screen's own state.
+final class ProfileControllerProvider
+    extends $AsyncNotifierProvider<ProfileController, UserProfile> {
+  /// Backs the Account and Notification Settings screens — fetches the full
+  /// `UserProfile` once, then applies partial updates via `PUT /api/profile`.
+  /// Every successful write also calls `SessionController.refreshFromServer()`
+  /// so the drawer header (name/photo) and anything else reading
+  /// `sessionControllerProvider` picks up the change immediately, not just
+  /// this screen's own state.
+  ProfileControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'profileControllerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$profileControllerHash();
+
+  @$internal
+  @override
+  ProfileController create() => ProfileController();
+}
+
 String _$profileControllerHash() => r'0a3b7dc05999cad2cd3a622f83d43e8d6c683afd';
 
 /// Backs the Account and Notification Settings screens — fetches the full
@@ -14,20 +59,21 @@ String _$profileControllerHash() => r'0a3b7dc05999cad2cd3a622f83d43e8d6c683afd';
 /// so the drawer header (name/photo) and anything else reading
 /// `sessionControllerProvider` picks up the change immediately, not just
 /// this screen's own state.
-///
-/// Copied from [ProfileController].
-@ProviderFor(ProfileController)
-final profileControllerProvider =
-    AutoDisposeAsyncNotifierProvider<ProfileController, UserProfile>.internal(
-      ProfileController.new,
-      name: r'profileControllerProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$profileControllerHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$ProfileController = AutoDisposeAsyncNotifier<UserProfile>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$ProfileController extends $AsyncNotifier<UserProfile> {
+  FutureOr<UserProfile> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<UserProfile>, UserProfile>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<UserProfile>, UserProfile>,
+              AsyncValue<UserProfile>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

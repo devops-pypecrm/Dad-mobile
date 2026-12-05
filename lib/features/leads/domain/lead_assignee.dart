@@ -15,7 +15,7 @@ part 'lead_assignee.g.dart';
 /// field is a worse failure mode than rendering a blank name, and this
 /// guards against any endpoint/shape drift we haven't caught yet.
 @freezed
-class LeadAssignee with _$LeadAssignee {
+abstract class LeadAssignee with _$LeadAssignee {
   const factory LeadAssignee({
     String? id,
     @Default('') String firstName,

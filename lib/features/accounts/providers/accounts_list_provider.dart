@@ -8,7 +8,7 @@ part 'accounts_list_provider.g.dart';
 part 'accounts_list_provider.freezed.dart';
 
 @freezed
-class AccountsListState with _$AccountsListState {
+abstract class AccountsListState with _$AccountsListState {
   const factory AccountsListState({
     @Default(<Account>[]) List<Account> accounts,
     @Default(1) int page,
@@ -34,7 +34,7 @@ class AccountsList extends _$AccountsList {
   }
 
   Future<void> loadMore() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || current.isLoadingMore || !current.hasMore) return;
 
     state = AsyncValue.data(current.copyWith(isLoadingMore: true));
@@ -69,7 +69,7 @@ class AccountsList extends _$AccountsList {
   }
 
   Future<void> refresh() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     state = await AsyncValue.guard(() async {
       final repository = ref.read(accountsRepositoryProvider);
       final result = await repository.getAccounts(page: 1, search: current?.search);

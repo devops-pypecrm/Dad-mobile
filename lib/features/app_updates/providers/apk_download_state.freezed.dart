@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'apk_download_state.dart';
@@ -9,877 +9,495 @@ part of 'apk_download_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$ApkDownloadState {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() idle,
-    required TResult Function(double progress) downloading,
-    required TResult Function(String filePath) permissionNeeded,
-    required TResult Function(String filePath) installLaunched,
-    required TResult Function(String message) error,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? idle,
-    TResult? Function(double progress)? downloading,
-    TResult? Function(String filePath)? permissionNeeded,
-    TResult? Function(String filePath)? installLaunched,
-    TResult? Function(String message)? error,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? idle,
-    TResult Function(double progress)? downloading,
-    TResult Function(String filePath)? permissionNeeded,
-    TResult Function(String filePath)? installLaunched,
-    TResult Function(String message)? error,
-    required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ApkDownloadIdle value) idle,
-    required TResult Function(ApkDownloadInProgress value) downloading,
-    required TResult Function(ApkDownloadPermissionNeeded value)
-    permissionNeeded,
-    required TResult Function(ApkDownloadInstallLaunched value) installLaunched,
-    required TResult Function(ApkDownloadError value) error,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ApkDownloadIdle value)? idle,
-    TResult? Function(ApkDownloadInProgress value)? downloading,
-    TResult? Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult? Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult? Function(ApkDownloadError value)? error,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ApkDownloadIdle value)? idle,
-    TResult Function(ApkDownloadInProgress value)? downloading,
-    TResult Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult Function(ApkDownloadError value)? error,
-    required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApkDownloadState);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ApkDownloadState()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ApkDownloadStateCopyWith<$Res> {
-  factory $ApkDownloadStateCopyWith(
-    ApkDownloadState value,
-    $Res Function(ApkDownloadState) then,
-  ) = _$ApkDownloadStateCopyWithImpl<$Res, ApkDownloadState>;
+class $ApkDownloadStateCopyWith<$Res>  {
+$ApkDownloadStateCopyWith(ApkDownloadState _, $Res Function(ApkDownloadState) __);
+}
+
+
+/// Adds pattern-matching-related methods to [ApkDownloadState].
+extension ApkDownloadStatePatterns on ApkDownloadState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ApkDownloadIdle value)?  idle,TResult Function( ApkDownloadInProgress value)?  downloading,TResult Function( ApkDownloadPermissionNeeded value)?  permissionNeeded,TResult Function( ApkDownloadInstallLaunched value)?  installLaunched,TResult Function( ApkDownloadError value)?  error,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case ApkDownloadIdle() when idle != null:
+return idle(_that);case ApkDownloadInProgress() when downloading != null:
+return downloading(_that);case ApkDownloadPermissionNeeded() when permissionNeeded != null:
+return permissionNeeded(_that);case ApkDownloadInstallLaunched() when installLaunched != null:
+return installLaunched(_that);case ApkDownloadError() when error != null:
+return error(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ApkDownloadIdle value)  idle,required TResult Function( ApkDownloadInProgress value)  downloading,required TResult Function( ApkDownloadPermissionNeeded value)  permissionNeeded,required TResult Function( ApkDownloadInstallLaunched value)  installLaunched,required TResult Function( ApkDownloadError value)  error,}){
+final _that = this;
+switch (_that) {
+case ApkDownloadIdle():
+return idle(_that);case ApkDownloadInProgress():
+return downloading(_that);case ApkDownloadPermissionNeeded():
+return permissionNeeded(_that);case ApkDownloadInstallLaunched():
+return installLaunched(_that);case ApkDownloadError():
+return error(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ApkDownloadIdle value)?  idle,TResult? Function( ApkDownloadInProgress value)?  downloading,TResult? Function( ApkDownloadPermissionNeeded value)?  permissionNeeded,TResult? Function( ApkDownloadInstallLaunched value)?  installLaunched,TResult? Function( ApkDownloadError value)?  error,}){
+final _that = this;
+switch (_that) {
+case ApkDownloadIdle() when idle != null:
+return idle(_that);case ApkDownloadInProgress() when downloading != null:
+return downloading(_that);case ApkDownloadPermissionNeeded() when permissionNeeded != null:
+return permissionNeeded(_that);case ApkDownloadInstallLaunched() when installLaunched != null:
+return installLaunched(_that);case ApkDownloadError() when error != null:
+return error(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  idle,TResult Function( double progress)?  downloading,TResult Function( String filePath)?  permissionNeeded,TResult Function( String filePath)?  installLaunched,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case ApkDownloadIdle() when idle != null:
+return idle();case ApkDownloadInProgress() when downloading != null:
+return downloading(_that.progress);case ApkDownloadPermissionNeeded() when permissionNeeded != null:
+return permissionNeeded(_that.filePath);case ApkDownloadInstallLaunched() when installLaunched != null:
+return installLaunched(_that.filePath);case ApkDownloadError() when error != null:
+return error(_that.message);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  idle,required TResult Function( double progress)  downloading,required TResult Function( String filePath)  permissionNeeded,required TResult Function( String filePath)  installLaunched,required TResult Function( String message)  error,}) {final _that = this;
+switch (_that) {
+case ApkDownloadIdle():
+return idle();case ApkDownloadInProgress():
+return downloading(_that.progress);case ApkDownloadPermissionNeeded():
+return permissionNeeded(_that.filePath);case ApkDownloadInstallLaunched():
+return installLaunched(_that.filePath);case ApkDownloadError():
+return error(_that.message);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  idle,TResult? Function( double progress)?  downloading,TResult? Function( String filePath)?  permissionNeeded,TResult? Function( String filePath)?  installLaunched,TResult? Function( String message)?  error,}) {final _that = this;
+switch (_that) {
+case ApkDownloadIdle() when idle != null:
+return idle();case ApkDownloadInProgress() when downloading != null:
+return downloading(_that.progress);case ApkDownloadPermissionNeeded() when permissionNeeded != null:
+return permissionNeeded(_that.filePath);case ApkDownloadInstallLaunched() when installLaunched != null:
+return installLaunched(_that.filePath);case ApkDownloadError() when error != null:
+return error(_that.message);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-class _$ApkDownloadStateCopyWithImpl<$Res, $Val extends ApkDownloadState>
-    implements $ApkDownloadStateCopyWith<$Res> {
-  _$ApkDownloadStateCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
 
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
+class ApkDownloadIdle implements ApkDownloadState {
+  const ApkDownloadIdle();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApkDownloadIdle);
 }
 
-/// @nodoc
-abstract class _$$ApkDownloadIdleImplCopyWith<$Res> {
-  factory _$$ApkDownloadIdleImplCopyWith(
-    _$ApkDownloadIdleImpl value,
-    $Res Function(_$ApkDownloadIdleImpl) then,
-  ) = __$$ApkDownloadIdleImplCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$ApkDownloadIdleImplCopyWithImpl<$Res>
-    extends _$ApkDownloadStateCopyWithImpl<$Res, _$ApkDownloadIdleImpl>
-    implements _$$ApkDownloadIdleImplCopyWith<$Res> {
-  __$$ApkDownloadIdleImplCopyWithImpl(
-    _$ApkDownloadIdleImpl _value,
-    $Res Function(_$ApkDownloadIdleImpl) _then,
-  ) : super(_value, _then);
+@override
+int get hashCode => runtimeType.hashCode;
 
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-}
-
-/// @nodoc
-
-class _$ApkDownloadIdleImpl implements ApkDownloadIdle {
-  const _$ApkDownloadIdleImpl();
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'ApkDownloadState.idle()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$ApkDownloadIdleImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() idle,
-    required TResult Function(double progress) downloading,
-    required TResult Function(String filePath) permissionNeeded,
-    required TResult Function(String filePath) installLaunched,
-    required TResult Function(String message) error,
-  }) {
-    return idle();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? idle,
-    TResult? Function(double progress)? downloading,
-    TResult? Function(String filePath)? permissionNeeded,
-    TResult? Function(String filePath)? installLaunched,
-    TResult? Function(String message)? error,
-  }) {
-    return idle?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? idle,
-    TResult Function(double progress)? downloading,
-    TResult Function(String filePath)? permissionNeeded,
-    TResult Function(String filePath)? installLaunched,
-    TResult Function(String message)? error,
-    required TResult orElse(),
-  }) {
-    if (idle != null) {
-      return idle();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ApkDownloadIdle value) idle,
-    required TResult Function(ApkDownloadInProgress value) downloading,
-    required TResult Function(ApkDownloadPermissionNeeded value)
-    permissionNeeded,
-    required TResult Function(ApkDownloadInstallLaunched value) installLaunched,
-    required TResult Function(ApkDownloadError value) error,
-  }) {
-    return idle(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ApkDownloadIdle value)? idle,
-    TResult? Function(ApkDownloadInProgress value)? downloading,
-    TResult? Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult? Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult? Function(ApkDownloadError value)? error,
-  }) {
-    return idle?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ApkDownloadIdle value)? idle,
-    TResult Function(ApkDownloadInProgress value)? downloading,
-    TResult Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult Function(ApkDownloadError value)? error,
-    required TResult orElse(),
-  }) {
-    if (idle != null) {
-      return idle(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class ApkDownloadIdle implements ApkDownloadState {
-  const factory ApkDownloadIdle() = _$ApkDownloadIdleImpl;
+
 }
 
-/// @nodoc
-abstract class _$$ApkDownloadInProgressImplCopyWith<$Res> {
-  factory _$$ApkDownloadInProgressImplCopyWith(
-    _$ApkDownloadInProgressImpl value,
-    $Res Function(_$ApkDownloadInProgressImpl) then,
-  ) = __$$ApkDownloadInProgressImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({double progress});
-}
 
-/// @nodoc
-class __$$ApkDownloadInProgressImplCopyWithImpl<$Res>
-    extends _$ApkDownloadStateCopyWithImpl<$Res, _$ApkDownloadInProgressImpl>
-    implements _$$ApkDownloadInProgressImplCopyWith<$Res> {
-  __$$ApkDownloadInProgressImplCopyWithImpl(
-    _$ApkDownloadInProgressImpl _value,
-    $Res Function(_$ApkDownloadInProgressImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? progress = null}) {
-    return _then(
-      _$ApkDownloadInProgressImpl(
-        progress: null == progress
-            ? _value.progress
-            : progress // ignore: cast_nullable_to_non_nullable
-                  as double,
-      ),
-    );
-  }
-}
 
 /// @nodoc
 
-class _$ApkDownloadInProgressImpl implements ApkDownloadInProgress {
-  const _$ApkDownloadInProgressImpl({required this.progress});
 
-  @override
-  final double progress;
+class ApkDownloadInProgress implements ApkDownloadState {
+  const ApkDownloadInProgress({required this.progress});
+  
 
-  @override
-  String toString() {
+ final  double progress;
+
+/// Create a copy of ApkDownloadState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ApkDownloadInProgressCopyWith<ApkDownloadInProgress> get copyWith => _$ApkDownloadInProgressCopyWithImpl<ApkDownloadInProgress>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApkDownloadInProgress&&(identical(other.progress, progress) || other.progress == progress));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,progress);
+}
+
+@override
+String toString() {
     return 'ApkDownloadState.downloading(progress: $progress)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ApkDownloadInProgressImpl &&
-            (identical(other.progress, progress) ||
-                other.progress == progress));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, progress);
-
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ApkDownloadInProgressImplCopyWith<_$ApkDownloadInProgressImpl>
-  get copyWith =>
-      __$$ApkDownloadInProgressImplCopyWithImpl<_$ApkDownloadInProgressImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() idle,
-    required TResult Function(double progress) downloading,
-    required TResult Function(String filePath) permissionNeeded,
-    required TResult Function(String filePath) installLaunched,
-    required TResult Function(String message) error,
-  }) {
-    return downloading(progress);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? idle,
-    TResult? Function(double progress)? downloading,
-    TResult? Function(String filePath)? permissionNeeded,
-    TResult? Function(String filePath)? installLaunched,
-    TResult? Function(String message)? error,
-  }) {
-    return downloading?.call(progress);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? idle,
-    TResult Function(double progress)? downloading,
-    TResult Function(String filePath)? permissionNeeded,
-    TResult Function(String filePath)? installLaunched,
-    TResult Function(String message)? error,
-    required TResult orElse(),
-  }) {
-    if (downloading != null) {
-      return downloading(progress);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ApkDownloadIdle value) idle,
-    required TResult Function(ApkDownloadInProgress value) downloading,
-    required TResult Function(ApkDownloadPermissionNeeded value)
-    permissionNeeded,
-    required TResult Function(ApkDownloadInstallLaunched value) installLaunched,
-    required TResult Function(ApkDownloadError value) error,
-  }) {
-    return downloading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ApkDownloadIdle value)? idle,
-    TResult? Function(ApkDownloadInProgress value)? downloading,
-    TResult? Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult? Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult? Function(ApkDownloadError value)? error,
-  }) {
-    return downloading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ApkDownloadIdle value)? idle,
-    TResult Function(ApkDownloadInProgress value)? downloading,
-    TResult Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult Function(ApkDownloadError value)? error,
-    required TResult orElse(),
-  }) {
-    if (downloading != null) {
-      return downloading(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class ApkDownloadInProgress implements ApkDownloadState {
-  const factory ApkDownloadInProgress({required final double progress}) =
-      _$ApkDownloadInProgressImpl;
 
-  double get progress;
-
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ApkDownloadInProgressImplCopyWith<_$ApkDownloadInProgressImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$ApkDownloadPermissionNeededImplCopyWith<$Res> {
-  factory _$$ApkDownloadPermissionNeededImplCopyWith(
-    _$ApkDownloadPermissionNeededImpl value,
-    $Res Function(_$ApkDownloadPermissionNeededImpl) then,
-  ) = __$$ApkDownloadPermissionNeededImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String filePath});
+abstract mixin class $ApkDownloadInProgressCopyWith<$Res> implements $ApkDownloadStateCopyWith<$Res> {
+  factory $ApkDownloadInProgressCopyWith(ApkDownloadInProgress value, $Res Function(ApkDownloadInProgress) _then) = _$ApkDownloadInProgressCopyWithImpl;
+@useResult
+$Res call({
+ double progress
+});
+
+
+
+
+}
+/// @nodoc
+class _$ApkDownloadInProgressCopyWithImpl<$Res>
+    implements $ApkDownloadInProgressCopyWith<$Res> {
+  _$ApkDownloadInProgressCopyWithImpl(this._self, this._then);
+
+  final ApkDownloadInProgress _self;
+  final $Res Function(ApkDownloadInProgress) _then;
+
+/// Create a copy of ApkDownloadState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? progress = null,}) {
+  return _then(ApkDownloadInProgress(
+progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
 }
 
-/// @nodoc
-class __$$ApkDownloadPermissionNeededImplCopyWithImpl<$Res>
-    extends
-        _$ApkDownloadStateCopyWithImpl<$Res, _$ApkDownloadPermissionNeededImpl>
-    implements _$$ApkDownloadPermissionNeededImplCopyWith<$Res> {
-  __$$ApkDownloadPermissionNeededImplCopyWithImpl(
-    _$ApkDownloadPermissionNeededImpl _value,
-    $Res Function(_$ApkDownloadPermissionNeededImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? filePath = null}) {
-    return _then(
-      _$ApkDownloadPermissionNeededImpl(
-        filePath: null == filePath
-            ? _value.filePath
-            : filePath // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
 }
 
 /// @nodoc
 
-class _$ApkDownloadPermissionNeededImpl implements ApkDownloadPermissionNeeded {
-  const _$ApkDownloadPermissionNeededImpl({required this.filePath});
 
-  @override
-  final String filePath;
+class ApkDownloadPermissionNeeded implements ApkDownloadState {
+  const ApkDownloadPermissionNeeded({required this.filePath});
+  
 
-  @override
-  String toString() {
+ final  String filePath;
+
+/// Create a copy of ApkDownloadState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ApkDownloadPermissionNeededCopyWith<ApkDownloadPermissionNeeded> get copyWith => _$ApkDownloadPermissionNeededCopyWithImpl<ApkDownloadPermissionNeeded>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApkDownloadPermissionNeeded&&(identical(other.filePath, filePath) || other.filePath == filePath));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,filePath);
+}
+
+@override
+String toString() {
     return 'ApkDownloadState.permissionNeeded(filePath: $filePath)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ApkDownloadPermissionNeededImpl &&
-            (identical(other.filePath, filePath) ||
-                other.filePath == filePath));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, filePath);
-
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ApkDownloadPermissionNeededImplCopyWith<_$ApkDownloadPermissionNeededImpl>
-  get copyWith =>
-      __$$ApkDownloadPermissionNeededImplCopyWithImpl<
-        _$ApkDownloadPermissionNeededImpl
-      >(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() idle,
-    required TResult Function(double progress) downloading,
-    required TResult Function(String filePath) permissionNeeded,
-    required TResult Function(String filePath) installLaunched,
-    required TResult Function(String message) error,
-  }) {
-    return permissionNeeded(filePath);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? idle,
-    TResult? Function(double progress)? downloading,
-    TResult? Function(String filePath)? permissionNeeded,
-    TResult? Function(String filePath)? installLaunched,
-    TResult? Function(String message)? error,
-  }) {
-    return permissionNeeded?.call(filePath);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? idle,
-    TResult Function(double progress)? downloading,
-    TResult Function(String filePath)? permissionNeeded,
-    TResult Function(String filePath)? installLaunched,
-    TResult Function(String message)? error,
-    required TResult orElse(),
-  }) {
-    if (permissionNeeded != null) {
-      return permissionNeeded(filePath);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ApkDownloadIdle value) idle,
-    required TResult Function(ApkDownloadInProgress value) downloading,
-    required TResult Function(ApkDownloadPermissionNeeded value)
-    permissionNeeded,
-    required TResult Function(ApkDownloadInstallLaunched value) installLaunched,
-    required TResult Function(ApkDownloadError value) error,
-  }) {
-    return permissionNeeded(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ApkDownloadIdle value)? idle,
-    TResult? Function(ApkDownloadInProgress value)? downloading,
-    TResult? Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult? Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult? Function(ApkDownloadError value)? error,
-  }) {
-    return permissionNeeded?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ApkDownloadIdle value)? idle,
-    TResult Function(ApkDownloadInProgress value)? downloading,
-    TResult Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult Function(ApkDownloadError value)? error,
-    required TResult orElse(),
-  }) {
-    if (permissionNeeded != null) {
-      return permissionNeeded(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class ApkDownloadPermissionNeeded implements ApkDownloadState {
-  const factory ApkDownloadPermissionNeeded({required final String filePath}) =
-      _$ApkDownloadPermissionNeededImpl;
 
-  String get filePath;
-
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ApkDownloadPermissionNeededImplCopyWith<_$ApkDownloadPermissionNeededImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$ApkDownloadInstallLaunchedImplCopyWith<$Res> {
-  factory _$$ApkDownloadInstallLaunchedImplCopyWith(
-    _$ApkDownloadInstallLaunchedImpl value,
-    $Res Function(_$ApkDownloadInstallLaunchedImpl) then,
-  ) = __$$ApkDownloadInstallLaunchedImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String filePath});
+abstract mixin class $ApkDownloadPermissionNeededCopyWith<$Res> implements $ApkDownloadStateCopyWith<$Res> {
+  factory $ApkDownloadPermissionNeededCopyWith(ApkDownloadPermissionNeeded value, $Res Function(ApkDownloadPermissionNeeded) _then) = _$ApkDownloadPermissionNeededCopyWithImpl;
+@useResult
+$Res call({
+ String filePath
+});
+
+
+
+
+}
+/// @nodoc
+class _$ApkDownloadPermissionNeededCopyWithImpl<$Res>
+    implements $ApkDownloadPermissionNeededCopyWith<$Res> {
+  _$ApkDownloadPermissionNeededCopyWithImpl(this._self, this._then);
+
+  final ApkDownloadPermissionNeeded _self;
+  final $Res Function(ApkDownloadPermissionNeeded) _then;
+
+/// Create a copy of ApkDownloadState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? filePath = null,}) {
+  return _then(ApkDownloadPermissionNeeded(
+filePath: null == filePath ? _self.filePath : filePath // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$ApkDownloadInstallLaunchedImplCopyWithImpl<$Res>
-    extends
-        _$ApkDownloadStateCopyWithImpl<$Res, _$ApkDownloadInstallLaunchedImpl>
-    implements _$$ApkDownloadInstallLaunchedImplCopyWith<$Res> {
-  __$$ApkDownloadInstallLaunchedImplCopyWithImpl(
-    _$ApkDownloadInstallLaunchedImpl _value,
-    $Res Function(_$ApkDownloadInstallLaunchedImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? filePath = null}) {
-    return _then(
-      _$ApkDownloadInstallLaunchedImpl(
-        filePath: null == filePath
-            ? _value.filePath
-            : filePath // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
 }
 
 /// @nodoc
 
-class _$ApkDownloadInstallLaunchedImpl implements ApkDownloadInstallLaunched {
-  const _$ApkDownloadInstallLaunchedImpl({required this.filePath});
 
-  @override
-  final String filePath;
+class ApkDownloadInstallLaunched implements ApkDownloadState {
+  const ApkDownloadInstallLaunched({required this.filePath});
+  
 
-  @override
-  String toString() {
+ final  String filePath;
+
+/// Create a copy of ApkDownloadState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ApkDownloadInstallLaunchedCopyWith<ApkDownloadInstallLaunched> get copyWith => _$ApkDownloadInstallLaunchedCopyWithImpl<ApkDownloadInstallLaunched>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApkDownloadInstallLaunched&&(identical(other.filePath, filePath) || other.filePath == filePath));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,filePath);
+}
+
+@override
+String toString() {
     return 'ApkDownloadState.installLaunched(filePath: $filePath)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ApkDownloadInstallLaunchedImpl &&
-            (identical(other.filePath, filePath) ||
-                other.filePath == filePath));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, filePath);
-
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ApkDownloadInstallLaunchedImplCopyWith<_$ApkDownloadInstallLaunchedImpl>
-  get copyWith =>
-      __$$ApkDownloadInstallLaunchedImplCopyWithImpl<
-        _$ApkDownloadInstallLaunchedImpl
-      >(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() idle,
-    required TResult Function(double progress) downloading,
-    required TResult Function(String filePath) permissionNeeded,
-    required TResult Function(String filePath) installLaunched,
-    required TResult Function(String message) error,
-  }) {
-    return installLaunched(filePath);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? idle,
-    TResult? Function(double progress)? downloading,
-    TResult? Function(String filePath)? permissionNeeded,
-    TResult? Function(String filePath)? installLaunched,
-    TResult? Function(String message)? error,
-  }) {
-    return installLaunched?.call(filePath);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? idle,
-    TResult Function(double progress)? downloading,
-    TResult Function(String filePath)? permissionNeeded,
-    TResult Function(String filePath)? installLaunched,
-    TResult Function(String message)? error,
-    required TResult orElse(),
-  }) {
-    if (installLaunched != null) {
-      return installLaunched(filePath);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ApkDownloadIdle value) idle,
-    required TResult Function(ApkDownloadInProgress value) downloading,
-    required TResult Function(ApkDownloadPermissionNeeded value)
-    permissionNeeded,
-    required TResult Function(ApkDownloadInstallLaunched value) installLaunched,
-    required TResult Function(ApkDownloadError value) error,
-  }) {
-    return installLaunched(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ApkDownloadIdle value)? idle,
-    TResult? Function(ApkDownloadInProgress value)? downloading,
-    TResult? Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult? Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult? Function(ApkDownloadError value)? error,
-  }) {
-    return installLaunched?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ApkDownloadIdle value)? idle,
-    TResult Function(ApkDownloadInProgress value)? downloading,
-    TResult Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult Function(ApkDownloadError value)? error,
-    required TResult orElse(),
-  }) {
-    if (installLaunched != null) {
-      return installLaunched(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class ApkDownloadInstallLaunched implements ApkDownloadState {
-  const factory ApkDownloadInstallLaunched({required final String filePath}) =
-      _$ApkDownloadInstallLaunchedImpl;
 
-  String get filePath;
-
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ApkDownloadInstallLaunchedImplCopyWith<_$ApkDownloadInstallLaunchedImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$ApkDownloadErrorImplCopyWith<$Res> {
-  factory _$$ApkDownloadErrorImplCopyWith(
-    _$ApkDownloadErrorImpl value,
-    $Res Function(_$ApkDownloadErrorImpl) then,
-  ) = __$$ApkDownloadErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
+abstract mixin class $ApkDownloadInstallLaunchedCopyWith<$Res> implements $ApkDownloadStateCopyWith<$Res> {
+  factory $ApkDownloadInstallLaunchedCopyWith(ApkDownloadInstallLaunched value, $Res Function(ApkDownloadInstallLaunched) _then) = _$ApkDownloadInstallLaunchedCopyWithImpl;
+@useResult
+$Res call({
+ String filePath
+});
+
+
+
+
+}
+/// @nodoc
+class _$ApkDownloadInstallLaunchedCopyWithImpl<$Res>
+    implements $ApkDownloadInstallLaunchedCopyWith<$Res> {
+  _$ApkDownloadInstallLaunchedCopyWithImpl(this._self, this._then);
+
+  final ApkDownloadInstallLaunched _self;
+  final $Res Function(ApkDownloadInstallLaunched) _then;
+
+/// Create a copy of ApkDownloadState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? filePath = null,}) {
+  return _then(ApkDownloadInstallLaunched(
+filePath: null == filePath ? _self.filePath : filePath // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$ApkDownloadErrorImplCopyWithImpl<$Res>
-    extends _$ApkDownloadStateCopyWithImpl<$Res, _$ApkDownloadErrorImpl>
-    implements _$$ApkDownloadErrorImplCopyWith<$Res> {
-  __$$ApkDownloadErrorImplCopyWithImpl(
-    _$ApkDownloadErrorImpl _value,
-    $Res Function(_$ApkDownloadErrorImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? message = null}) {
-    return _then(
-      _$ApkDownloadErrorImpl(
-        message: null == message
-            ? _value.message
-            : message // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
 }
 
 /// @nodoc
 
-class _$ApkDownloadErrorImpl implements ApkDownloadError {
-  const _$ApkDownloadErrorImpl({required this.message});
 
-  @override
-  final String message;
+class ApkDownloadError implements ApkDownloadState {
+  const ApkDownloadError({required this.message});
+  
 
-  @override
-  String toString() {
+ final  String message;
+
+/// Create a copy of ApkDownloadState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ApkDownloadErrorCopyWith<ApkDownloadError> get copyWith => _$ApkDownloadErrorCopyWithImpl<ApkDownloadError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApkDownloadError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,message);
+}
+
+@override
+String toString() {
     return 'ApkDownloadState.error(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ApkDownloadErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ApkDownloadErrorImplCopyWith<_$ApkDownloadErrorImpl> get copyWith =>
-      __$$ApkDownloadErrorImplCopyWithImpl<_$ApkDownloadErrorImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() idle,
-    required TResult Function(double progress) downloading,
-    required TResult Function(String filePath) permissionNeeded,
-    required TResult Function(String filePath) installLaunched,
-    required TResult Function(String message) error,
-  }) {
-    return error(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? idle,
-    TResult? Function(double progress)? downloading,
-    TResult? Function(String filePath)? permissionNeeded,
-    TResult? Function(String filePath)? installLaunched,
-    TResult? Function(String message)? error,
-  }) {
-    return error?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? idle,
-    TResult Function(double progress)? downloading,
-    TResult Function(String filePath)? permissionNeeded,
-    TResult Function(String filePath)? installLaunched,
-    TResult Function(String message)? error,
-    required TResult orElse(),
-  }) {
-    if (error != null) {
-      return error(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ApkDownloadIdle value) idle,
-    required TResult Function(ApkDownloadInProgress value) downloading,
-    required TResult Function(ApkDownloadPermissionNeeded value)
-    permissionNeeded,
-    required TResult Function(ApkDownloadInstallLaunched value) installLaunched,
-    required TResult Function(ApkDownloadError value) error,
-  }) {
-    return error(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ApkDownloadIdle value)? idle,
-    TResult? Function(ApkDownloadInProgress value)? downloading,
-    TResult? Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult? Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult? Function(ApkDownloadError value)? error,
-  }) {
-    return error?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ApkDownloadIdle value)? idle,
-    TResult Function(ApkDownloadInProgress value)? downloading,
-    TResult Function(ApkDownloadPermissionNeeded value)? permissionNeeded,
-    TResult Function(ApkDownloadInstallLaunched value)? installLaunched,
-    TResult Function(ApkDownloadError value)? error,
-    required TResult orElse(),
-  }) {
-    if (error != null) {
-      return error(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class ApkDownloadError implements ApkDownloadState {
-  const factory ApkDownloadError({required final String message}) =
-      _$ApkDownloadErrorImpl;
 
-  String get message;
-
-  /// Create a copy of ApkDownloadState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ApkDownloadErrorImplCopyWith<_$ApkDownloadErrorImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class $ApkDownloadErrorCopyWith<$Res> implements $ApkDownloadStateCopyWith<$Res> {
+  factory $ApkDownloadErrorCopyWith(ApkDownloadError value, $Res Function(ApkDownloadError) _then) = _$ApkDownloadErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class _$ApkDownloadErrorCopyWithImpl<$Res>
+    implements $ApkDownloadErrorCopyWith<$Res> {
+  _$ApkDownloadErrorCopyWithImpl(this._self, this._then);
+
+  final ApkDownloadError _self;
+  final $Res Function(ApkDownloadError) _then;
+
+/// Create a copy of ApkDownloadState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(ApkDownloadError(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

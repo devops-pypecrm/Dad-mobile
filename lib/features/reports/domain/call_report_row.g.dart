@@ -6,8 +6,8 @@ part of 'call_report_row.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$CallReportRowImpl _$$CallReportRowImplFromJson(Map<String, dynamic> json) =>
-    _$CallReportRowImpl(
+_CallReportRow _$CallReportRowFromJson(Map<String, dynamic> json) =>
+    _CallReportRow(
       userId: json['userId'] as String,
       agentName: json['agentName'] as String,
       branch: json['branch'] as String?,
@@ -17,7 +17,7 @@ _$CallReportRowImpl _$$CallReportRowImplFromJson(Map<String, dynamic> json) =>
           (json['totalDurationSeconds'] as num?)?.toDouble() ?? 0,
     );
 
-Map<String, dynamic> _$$CallReportRowImplToJson(_$CallReportRowImpl instance) =>
+Map<String, dynamic> _$CallReportRowToJson(_CallReportRow instance) =>
     <String, dynamic>{
       'userId': instance.userId,
       'agentName': instance.agentName,
@@ -27,18 +27,17 @@ Map<String, dynamic> _$$CallReportRowImplToJson(_$CallReportRowImpl instance) =>
       'totalDurationSeconds': instance.totalDurationSeconds,
     };
 
-_$CallReportImpl _$$CallReportImplFromJson(Map<String, dynamic> json) =>
-    _$CallReportImpl(
-      reportData:
-          (json['reportData'] as List<dynamic>?)
-              ?.map((e) => CallReportRow.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const <CallReportRow>[],
-      period: json['period'] as String? ?? 'today',
-      direction: json['direction'] as String? ?? 'all',
-    );
+_CallReport _$CallReportFromJson(Map<String, dynamic> json) => _CallReport(
+  reportData:
+      (json['reportData'] as List<dynamic>?)
+          ?.map((e) => CallReportRow.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <CallReportRow>[],
+  period: json['period'] as String? ?? 'today',
+  direction: json['direction'] as String? ?? 'all',
+);
 
-Map<String, dynamic> _$$CallReportImplToJson(_$CallReportImpl instance) =>
+Map<String, dynamic> _$CallReportToJson(_CallReport instance) =>
     <String, dynamic>{
       'reportData': instance.reportData,
       'period': instance.period,

@@ -6,23 +6,53 @@ part of 'checkins_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$checkInsRepositoryHash() =>
-    r'c28d79b5b5d117e7a4e6d821dccd1f982e6c6861';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [checkInsRepository].
 @ProviderFor(checkInsRepository)
-final checkInsRepositoryProvider = Provider<CheckInsRepository>.internal(
-  checkInsRepository,
-  name: r'checkInsRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$checkInsRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final checkInsRepositoryProvider = CheckInsRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef CheckInsRepositoryRef = ProviderRef<CheckInsRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class CheckInsRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CheckInsRepository,
+          CheckInsRepository,
+          CheckInsRepository
+        >
+    with $Provider<CheckInsRepository> {
+  CheckInsRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'checkInsRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$checkInsRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CheckInsRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CheckInsRepository create(Ref ref) {
+    return checkInsRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CheckInsRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CheckInsRepository>(value),
+    );
+  }
+}
+
+String _$checkInsRepositoryHash() =>
+    r'cb3a2227974f0b2f595461d19efaad109a275518';

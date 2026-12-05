@@ -6,25 +6,62 @@ part of 'session_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$sessionControllerHash() => r'90fcda82c37cf50ae0e4845e52c385340c17a1d6';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Single source of truth for "who is logged in". The router guard, the
+/// authenticated shell, and every screen that needs the current user watch
+/// this instead of re-reading storage themselves.
+
+@ProviderFor(SessionController)
+final sessionControllerProvider = SessionControllerProvider._();
 
 /// Single source of truth for "who is logged in". The router guard, the
 /// authenticated shell, and every screen that needs the current user watch
 /// this instead of re-reading storage themselves.
-///
-/// Copied from [SessionController].
-@ProviderFor(SessionController)
-final sessionControllerProvider =
-    AsyncNotifierProvider<SessionController, UserSession?>.internal(
-      SessionController.new,
-      name: r'sessionControllerProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$sessionControllerHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class SessionControllerProvider
+    extends $AsyncNotifierProvider<SessionController, UserSession?> {
+  /// Single source of truth for "who is logged in". The router guard, the
+  /// authenticated shell, and every screen that needs the current user watch
+  /// this instead of re-reading storage themselves.
+  SessionControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sessionControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$SessionController = AsyncNotifier<UserSession?>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$sessionControllerHash();
+
+  @$internal
+  @override
+  SessionController create() => SessionController();
+}
+
+String _$sessionControllerHash() => r'58fa58407145031484bb9f0b420a531aba041855';
+
+/// Single source of truth for "who is logged in". The router guard, the
+/// authenticated shell, and every screen that needs the current user watch
+/// this instead of re-reading storage themselves.
+
+abstract class _$SessionController extends $AsyncNotifier<UserSession?> {
+  FutureOr<UserSession?> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<UserSession?>, UserSession?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<UserSession?>, UserSession?>,
+              AsyncValue<UserSession?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

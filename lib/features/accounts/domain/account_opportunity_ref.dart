@@ -7,7 +7,7 @@ part 'account_opportunity_ref.g.dart';
 /// (`select: { id, name, amount, stage }` — Dad-backend/src/controllers/accountController.ts),
 /// not the full Opportunity object.
 @freezed
-class AccountOpportunityRef with _$AccountOpportunityRef {
+abstract class AccountOpportunityRef with _$AccountOpportunityRef {
   const factory AccountOpportunityRef({
     required String id,
     required String name,

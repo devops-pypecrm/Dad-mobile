@@ -1,0 +1,19 @@
+Pype CRM is the mobile companion to your organisation's Pype CRM workspace. It gives sales and field teams quick access to their leads, follow-ups and deals from their phone.
+
+Important: Pype CRM is a business app. You sign in with the email and password your organisation's administrator created for you in Pype CRM. The app does not offer self-sign-up.
+
+What you can do
+
+• Leads – browse and search your leads, see status, source and owner, call or message a lead with one tap, add new leads, change status, assign leads and review each lead's timeline and history.
+• Follow-ups – see what is overdue, due today and coming up, and mark follow-ups done or reschedule them.
+• Opportunities – track deals through your pipeline stages, with account, amount and expected close date.
+• Dashboard and reports – see your performance at a glance: leads, pipeline, win rate, targets and lead sources, for the period you choose.
+• Targets – follow your sales target progress.
+• Field check-ins – record a visit with your location and an optional photo (location is read only when you tap Check-in).
+• Notifications – get alerts when a lead is assigned to you, a follow-up is due or a lead enquires again. You can sign in on more than one phone.
+• Re-enquiries – see leads that came back so nothing is missed.
+• Multiple accounts – switch between accounts you are signed in to.
+
+Your data stays in your organisation's Pype CRM account and is protected in transit with HTTPS. Privacy policy: https://pypecrm.com/privacy-policy
+
+Support: support@pypecrm.com

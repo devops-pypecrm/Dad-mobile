@@ -47,8 +47,8 @@ class _CallLogsScreenState extends ConsumerState<CallLogsScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(callLogsListProvider);
-    final isAdmin = isAdminRole(ref.watch(sessionControllerProvider).valueOrNull?.role);
-    final hasActiveFilters = state.valueOrNull?.hasActiveFilters ?? false;
+    final isAdmin = isAdminRole(ref.watch(sessionControllerProvider).value?.role);
+    final hasActiveFilters = state.value?.hasActiveFilters ?? false;
 
     return Scaffold(
       appBar: AppBar(

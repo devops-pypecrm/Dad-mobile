@@ -21,7 +21,7 @@ class DailyAchievementController extends _$DailyAchievementController {
   /// backend doesn't ask again today (`Organisation`-independent per-user
   /// `SalesTarget.lastNotifiedDate`).
   Future<void> acknowledge() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     try {
       await ref.read(targetsRepositoryProvider).acknowledgeDailyNotification();

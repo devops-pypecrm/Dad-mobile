@@ -7,7 +7,7 @@ part 'followup_assignee.g.dart';
 /// only, no `id` (Dad-backend/src/controllers/followUpController.ts:114
 /// `select: { firstName: true, lastName: true, email: true }`).
 @freezed
-class FollowUpAssignee with _$FollowUpAssignee {
+abstract class FollowUpAssignee with _$FollowUpAssignee {
   const FollowUpAssignee._();
 
   const factory FollowUpAssignee({

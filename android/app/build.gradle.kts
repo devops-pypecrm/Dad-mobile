@@ -48,7 +48,7 @@ run {
 
 android {
     namespace = "com.pypecrm.dad_mobile"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

@@ -6,22 +6,46 @@ part of 'photo_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$photoServiceHash() => r'b10cd54e52fe83f7a27125b83e7bb83e884aa46a';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [photoService].
 @ProviderFor(photoService)
-final photoServiceProvider = Provider<PhotoService>.internal(
-  photoService,
-  name: r'photoServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$photoServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final photoServiceProvider = PhotoServiceProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef PhotoServiceRef = ProviderRef<PhotoService>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class PhotoServiceProvider
+    extends $FunctionalProvider<PhotoService, PhotoService, PhotoService>
+    with $Provider<PhotoService> {
+  PhotoServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'photoServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$photoServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<PhotoService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  PhotoService create(Ref ref) {
+    return photoService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PhotoService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PhotoService>(value),
+    );
+  }
+}
+
+String _$photoServiceHash() => r'b3f1f07c28ac4b72289e2e27fba711007dd76988';
