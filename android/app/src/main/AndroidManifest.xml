@@ -73,6 +73,13 @@
              see whether it is installed and launch it (Android 11+ package
              visibility). -->
         <package android:name="com.pypecrm.dialer" />
+        <!-- WhatsApp / WhatsApp Business: so the direct whatsapp:// chat link can be opened -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="whatsapp"/>
+        </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

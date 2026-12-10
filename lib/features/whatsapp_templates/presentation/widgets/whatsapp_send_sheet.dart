@@ -33,13 +33,7 @@ Future<void> showWhatsAppSendSheet(
 }
 
 void _openWhatsApp(BuildContext context, String phone, String? phoneCountryCode, String? text) {
-  final number = formatWhatsAppNumber(phone, phoneCountryCode);
-  final uri = Uri.parse(
-    text == null || text.isEmpty
-        ? 'https://wa.me/$number'
-        : 'https://wa.me/$number?text=${Uri.encodeComponent(text)}',
-  );
-  launchUriWithFeedback(context, uri);
+  openWhatsAppChat(context, number: formatWhatsAppNumber(phone, phoneCountryCode), text: text);
 }
 
 class _WhatsAppSendSheet extends ConsumerWidget {

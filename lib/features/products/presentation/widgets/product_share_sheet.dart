@@ -88,12 +88,7 @@ class _ProductShareSheetState extends ConsumerState<_ProductShareSheet> {
         : null;
     if (!mounted) return;
     Navigator.of(context).pop();
-    await launchUriWithFeedback(
-      context,
-      Uri.parse(
-        'https://wa.me/${phone ?? ''}?text=${Uri.encodeComponent(message)}',
-      ),
-    );
+    await openWhatsAppChat(context, number: phone ?? '', text: message, anyContact: true);
   }
 
   Future<void> _shareViaEmail() async {

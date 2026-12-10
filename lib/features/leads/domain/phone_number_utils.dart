@@ -42,19 +42,19 @@ String sanitizeLocalNumber(String rawNumber) {
 /// `phoneCountryCode` is stored (legacy leads created before that field
 /// existed).
 String formatWhatsAppNumber(String phone, String? countryCode) {
-  final cleanedPhone = phone.replaceAll(RegExp(r'[^0-9]'), '');
+  // Leading zeros are trunk prefixes (09847487777), never part of an international number.
+  final cleanedPhone = phone.replaceAll(RegExp(r'[^0-9]'), '').replaceFirst(RegExp(r'^0+'), '');
   if (cleanedPhone.isEmpty) return '';
 
   final cleanedCc = (countryCode ?? '').replaceAll(RegExp(r'[^0-9]'), '');
+  String result;
   if (cleanedCc.isNotEmpty) {
-    if (cleanedPhone.startsWith(cleanedCc) && cleanedPhone.length > 10) {
-      return cleanedPhone;
-    }
-    return '$cleanedCc$cleanedPhone';
+    result = (cleanedPhone.startsWith(cleanedCc) && cleanedPhone.length > 10) ? cleanedPhone : '$cleanedCc$cleanedPhone';
+  } else if (cleanedPhone.length == 10 && RegExp(r'^[6-9]').hasMatch(cleanedPhone)) {
+    result = '91$cleanedPhone';
+  } else {
+    result = cleanedPhone;
   }
-
-  if (cleanedPhone.length == 10 && RegExp(r'^[6-9]').hasMatch(cleanedPhone)) {
-    return '91$cleanedPhone';
-  }
-  return cleanedPhone;
+  // WhatsApp rejects anything that is not a full international number (8-15 digits)
+  return result.length >= 8 && result.length <= 15 ? result : '';
 }
