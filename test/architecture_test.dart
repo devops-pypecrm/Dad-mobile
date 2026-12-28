@@ -22,11 +22,13 @@ import 'package:flutter_test/flutter_test.dart';
 /// calls as parameters, so both former entries are gone. Keep it empty.
 const _coreToFeatureDebt = <String>{};
 
-/// Presentation files that still import their feature's `data/` layer
-/// directly instead of going through a provider. Each needs a small provider
-/// wrapper; until then they are pinned here so no new one appears.
+/// Presentation files that still import a `data/` layer directly instead of
+/// going through a provider.
+///
+/// Empty: every screen and widget reaches data through a provider now. Keep
+/// it empty; a new entry needs a reason in review and should not survive the
+/// change that adds it.
 const _presentationToDataDebt = <String>{
-  'lib/features/leads/presentation/widgets/lead_activity_tabs.dart',
 };
 
 class _Location {

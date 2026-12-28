@@ -59,6 +59,11 @@ core->feature debt list is empty.
 
 - A screen file holds one public screen class plus, at most, small private
   helpers that only that screen uses.
+- When a widget group is genuinely one unit but outgrew a file (the lead
+  activity tabs: 1,388 lines, 23 declarations), split it with `part`/`part of`
+  into `presentation/widgets/<group>/`. The library keeps its private classes
+  private, which making them public across files would not; the host file
+  keeps the imports and the `part` directives.
 - A widget used by two or more screens moves to `lib/core/widgets/` (feature
   agnostic) or to the owning feature's `presentation/widgets/`.
 - Private duplicates with the same name in different screens are a smell: they
