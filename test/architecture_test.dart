@@ -26,14 +26,11 @@ const _coreToFeatureDebt = <String>{};
 /// directly instead of going through a provider. Each needs a small provider
 /// wrapper; until then they are pinned here so no new one appears.
 const _presentationToDataDebt = <String>{
-  'lib/features/calls/presentation/widgets/call_log_card.dart',
   'lib/features/checkins/presentation/screens/checkin_form_screen.dart',
-  'lib/features/dialer_setup/presentation/dialer_setup_checker.dart',
   'lib/features/field_operations/presentation/screens/field_operations_screen.dart',
   'lib/features/leads/presentation/widgets/lead_activity_tabs.dart',
   'lib/features/leads/presentation/widgets/lead_products_editor_sheet.dart',
   'lib/features/opportunities/presentation/screens/opportunities_list_screen.dart',
-  'lib/features/products/presentation/widgets/product_share_sheet.dart',
 };
 
 class _Location {

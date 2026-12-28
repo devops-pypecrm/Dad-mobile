@@ -6,7 +6,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/url_launch_helper.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../leads/domain/phone_number_utils.dart';
-import '../../data/products_repository.dart';
+import '../../providers/product_share_actions.dart';
 
 /// "Share" bottom sheet for a catalog product — same WhatsApp/Email/Copy
 /// Link options as Dad-frontend's `ProductShareDropdown`, generating (or
@@ -62,7 +62,7 @@ class _ProductShareSheetState extends ConsumerState<_ProductShareSheet> {
   Future<String?> _getLink() async {
     setState(() => _loading = true);
     try {
-      final link = await ref.read(productsRepositoryProvider).generateShareLink(
+      final link = await ref.read(productShareActionsProvider).generateShareLink(
             widget.productId,
             leadId: widget.leadId,
           );
