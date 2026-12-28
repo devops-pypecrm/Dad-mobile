@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/router/app_router.dart';
+import '../../../../app/router/app_router.dart';
 import '../widgets/settings_row.dart';
 
 /// "Privacy & Security" section, reached from Settings — today this only

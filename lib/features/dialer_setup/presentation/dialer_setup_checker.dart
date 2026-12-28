@@ -3,7 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_updates/providers/apk_download_controller.dart';
 import '../../app_updates/providers/apk_download_state.dart';
-import '../data/dialer_companion.dart';
+import '../domain/dialer_status.dart';
+import '../providers/dialer_setup_actions.dart';
 
 /// Invisible — lives in `AppShell`'s outer `Stack` next to `UpdateChecker`.
 /// On launch, and every time the app comes back to the foreground, checks
@@ -42,7 +43,7 @@ class _DialerSetupCheckerState extends ConsumerState<DialerSetupChecker> with Wi
   }
 
   Future<void> _check() async {
-    final status = await ref.read(dialerCompanionProvider).status();
+    final status = await ref.read(dialerSetupActionsProvider).status();
     if (!mounted || status == null) return;
     _status.value = status;
     final ready = status.installed && status.isDefault;
@@ -124,7 +125,7 @@ class _DialerSetupSheet extends ConsumerWidget {
                 const SizedBox(height: 20),
                 if (installed)
                   FilledButton(
-                    onPressed: () => ref.read(dialerCompanionProvider).open(),
+                    onPressed: () => ref.read(dialerSetupActionsProvider).open(),
                     child: const Text('Open Pype Dialer'),
                   )
                 else

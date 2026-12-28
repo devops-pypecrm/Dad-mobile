@@ -10,10 +10,13 @@ import '../../../../core/widgets/list_skeleton.dart';
 import '../../../auth/providers/session_provider.dart';
 import '../../../users/domain/hierarchy_user.dart';
 import '../../../users/providers/users_provider.dart';
-import '../../data/opportunities_repository.dart';
+import '../../providers/lost_approval_actions.dart';
 import '../../providers/opportunities_list_provider.dart';
 import '../widgets/opportunities_filter_sheet.dart';
 import '../widgets/opportunity_card.dart';
+import '../../../../core/widgets/app_filter_chip.dart';
+import '../../../../core/widgets/square_icon_button.dart';
+import '../../../../core/widgets/load_more_footer.dart';
 
 // Matches the green accent used across the rest of the app's tab-root
 // screens (see Leads' `Theme.of(context).colorScheme.primary` in leads_list_screen.dart) — the
@@ -46,7 +49,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
 
   Future<void> _loadPendingLostApprovals() async {
     try {
-      final list = await ref.read(opportunitiesRepositoryProvider).getPendingLostApprovals();
+      final list = await ref.read(lostApprovalActionsProvider).pending();
       if (mounted) setState(() => _pendingLostApprovals = list);
     } catch (_) {
       // Ignore if not a manager or offline
@@ -99,7 +102,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
                               children: [
                                 FilledButton.icon(
                                   onPressed: () async {
-                                    await ref.read(opportunitiesRepositoryProvider).approveLostOpportunity(opp['id'].toString());
+                                    await ref.read(lostApprovalActionsProvider).approve(opp['id'].toString());
                                     if (!mounted) return;
                                     setState(() => _pendingLostApprovals = _pendingLostApprovals.where((e) => e['id'] != opp['id']).toList());
                                     setSheetState(() {});
@@ -112,7 +115,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
                                 const SizedBox(width: 8),
                                 OutlinedButton.icon(
                                   onPressed: () async {
-                                    await ref.read(opportunitiesRepositoryProvider).rejectLostOpportunity(opp['id'].toString());
+                                    await ref.read(lostApprovalActionsProvider).reject(opp['id'].toString());
                                     if (!mounted) return;
                                     setState(() => _pendingLostApprovals = _pendingLostApprovals.where((e) => e['id'] != opp['id']).toList());
                                     setSheetState(() {});
@@ -288,7 +291,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
                   ),
                 ),
                 const SizedBox(width: 8),
-                _SquareIconButton(
+                SquareIconButton(
                   tooltip: 'Filters',
                   icon: Icons.tune,
                   badgeCount: data?.hasActiveFilters ?? false ? 1 : null,
@@ -425,7 +428,11 @@ class _OpportunitiesListSection extends ConsumerWidget {
         itemCount: data.opportunities.length + 1,
         itemBuilder: (context, index) {
           if (index >= data.opportunities.length) {
-            return _LoadMoreFooter(data: data);
+            return LoadMoreFooter(
+              hasMore: data.hasMore,
+              loading: data.isLoadingMore,
+              onLoadMore: () => ref.read(opportunitiesListProvider.notifier).loadMore(),
+            );
           }
           final opportunity = data.opportunities[index];
           return OpportunityCard(
@@ -433,79 +440,6 @@ class _OpportunitiesListSection extends ConsumerWidget {
             onTap: () => context.push('/opportunities/${opportunity.id}'),
           );
         },
-      ),
-    );
-  }
-}
-
-class _LoadMoreFooter extends ConsumerWidget {
-  const _LoadMoreFooter({required this.data});
-
-  final OpportunitiesListState data;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (!data.hasMore) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Center(
-        child: OutlinedButton.icon(
-          onPressed: data.isLoadingMore ? null : () => ref.read(opportunitiesListProvider.notifier).loadMore(),
-          icon: data.isLoadingMore
-              ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Icon(Icons.keyboard_arrow_down, size: 18),
-          label: const Text('Load more'),
-        ),
-      ),
-    );
-  }
-}
-
-class _SquareIconButton extends StatelessWidget {
-  const _SquareIconButton({required this.icon, required this.tooltip, required this.onTap, this.badgeCount});
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-  final int? badgeCount;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
-            border: Border.all(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Center(child: Icon(icon, color: Theme.of(context).colorScheme.primary)),
-              if (badgeCount != null)
-                Positioned(
-                  top: -6,
-                  right: -6,
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
-                    constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
-                    child: Text(
-                      '$badgeCount',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -536,15 +470,15 @@ class _ActiveFilterChips extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           children: [
             if (data.stage != null)
-              _FilterChip(label: 'Stage: ${_stageLabels[data.stage!] ?? data.stage!}', onDeleted: () => onClear(stage: true)),
+              AppFilterChip(label: 'Stage: ${_stageLabels[data.stage!] ?? data.stage!}', onDeleted: () => onClear(stage: true)),
             if (data.type != null)
-              _FilterChip(label: 'Type: ${_typeLabels[data.type!] ?? data.type!}', onDeleted: () => onClear(type: true)),
+              AppFilterChip(label: 'Type: ${_typeLabels[data.type!] ?? data.type!}', onDeleted: () => onClear(type: true)),
             if (data.leadSource != null)
-              _FilterChip(label: 'Source: ${humanizeSnakeCase(data.leadSource!)}', onDeleted: () => onClear(source: true)),
+              AppFilterChip(label: 'Source: ${humanizeSnakeCase(data.leadSource!)}', onDeleted: () => onClear(source: true)),
             if (data.ownerId != null)
-              _FilterChip(label: 'Owner: ${_ownerLabel(data.ownerId!)}', onDeleted: () => onClear(owner: true)),
+              AppFilterChip(label: 'Owner: ${_ownerLabel(data.ownerId!)}', onDeleted: () => onClear(owner: true)),
             if (data.startDate != null || data.endDate != null)
-              _FilterChip(label: 'Date Range', onDeleted: () => onClear(dateRange: true)),
+              AppFilterChip(label: 'Date Range', onDeleted: () => onClear(dateRange: true)),
           ],
         ),
       ),
@@ -552,21 +486,3 @@ class _ActiveFilterChips extends StatelessWidget {
   }
 }
 
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({required this.label, required this.onDeleted});
-
-  final String label;
-  final VoidCallback onDeleted;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: InputChip(
-        label: Text(label, overflow: TextOverflow.ellipsis),
-        onDeleted: onDeleted,
-        visualDensity: VisualDensity.compact,
-      ),
-    );
-  }
-}

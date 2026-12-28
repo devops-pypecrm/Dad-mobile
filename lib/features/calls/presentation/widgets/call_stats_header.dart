@@ -41,14 +41,14 @@ class CallStatsHeader extends ConsumerWidget {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [
-                _StatCard(label: 'Total Calls', value: '${stats.totalCalls}', icon: Icons.phone_outlined),
-                _StatCard(
+                _CompactStatTile(label: 'Total Calls', value: '${stats.totalCalls}', icon: Icons.phone_outlined),
+                _CompactStatTile(
                   label: 'Avg Duration',
                   value: '${stats.avgDuration.toStringAsFixed(1)}m',
                   icon: Icons.timer_outlined,
                 ),
-                _StatCard(label: 'Missed', value: '${stats.missedCalls}', icon: Icons.phone_missed_outlined),
-                _StatCard(label: 'Recordings', value: '${stats.callsWithRecording}', icon: Icons.mic_outlined),
+                _CompactStatTile(label: 'Missed', value: '${stats.missedCalls}', icon: Icons.phone_missed_outlined),
+                _CompactStatTile(label: 'Recordings', value: '${stats.callsWithRecording}', icon: Icons.mic_outlined),
               ],
             ),
             loading: () => const Center(child: CircularProgressIndicator(strokeWidth: 2)),
@@ -60,8 +60,8 @@ class CallStatsHeader extends ConsumerWidget {
   }
 }
 
-class _StatCard extends StatelessWidget {
-  const _StatCard({required this.label, required this.value, required this.icon});
+class _CompactStatTile extends StatelessWidget {
+  const _CompactStatTile({required this.label, required this.value, required this.icon});
 
   final String label;
   final String value;

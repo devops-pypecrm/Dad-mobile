@@ -15,6 +15,41 @@ class LocationPermissionDeniedException implements Exception {
   final bool isPermanent;
 }
 
+/// Why a location read failed, with the sentence the UI shows for it.
+///
+/// The message lives next to the condition that produces it so the two cannot
+/// drift, and the screens stop re-deriving copy from exception types. Same
+/// strings the check-in form used before, now written once.
+enum LocationFailureReason { serviceOff, denied, deniedForever, unknown }
+
+class LocationFailure {
+  const LocationFailure(this.reason, this.message);
+
+  factory LocationFailure.from(Object error) {
+    if (error is LocationServicesOffException) {
+      return const LocationFailure(
+        LocationFailureReason.serviceOff,
+        'Location services are turned off on this device.',
+      );
+    }
+    if (error is LocationPermissionDeniedException) {
+      return error.isPermanent
+          ? const LocationFailure(
+              LocationFailureReason.deniedForever,
+              'Location permission was permanently denied. Enable it from device Settings to check in.',
+            )
+          : const LocationFailure(
+              LocationFailureReason.denied,
+              'Location permission denied — check-in will be submitted without GPS coordinates.',
+            );
+    }
+    return LocationFailure(LocationFailureReason.unknown, "Couldn't get location: $error");
+  }
+
+  final LocationFailureReason reason;
+  final String message;
+}
+
 /// Thin wrapper around `geolocator`. Callers are expected to show an
 /// explanatory dialog BEFORE calling this — see .claude/skills/field-force.md's
 /// "Common Mistakes: requesting location permissions without explaining why".

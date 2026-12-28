@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/utils/role_utils.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../auth/providers/session_provider.dart';
-import '../../data/calls_repository.dart';
+import '../../providers/call_recording_actions.dart';
 import '../../domain/call_log.dart';
 import '../../providers/call_logs_list_provider.dart';
 import 'call_recording_player_sheet.dart';
@@ -79,7 +79,7 @@ class CallLogCard extends ConsumerWidget {
     );
     if (confirmed != true) return;
     try {
-      await ref.read(callsRepositoryProvider).deleteRecording(call.id);
+      await ref.read(callRecordingActionsProvider).deleteRecording(call.id);
       ref.read(callLogsListProvider.notifier).removeRecordingLocally(call.id);
       if (context.mounted) showAppSnackBar(context, 'Recording deleted');
     } catch (_) {

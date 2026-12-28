@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/config/play_build.dart';
-import '../../../core/router/app_router.dart';
+import '../../../app/router/app_router.dart';
 import '../../../core/startup/app_bootstrap.dart';
 import '../../app_updates/providers/app_update_provider.dart';
 import '../../followups/providers/followups_list_controller.dart';

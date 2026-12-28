@@ -7,7 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/error_state_view.dart';
-import '../../../checkins/data/location_service.dart';
+import '../../../../core/platform/location_service.dart';
 import '../../../checkins/domain/checkin.dart';
 import '../../../checkins/domain/checkin_type_label.dart';
 import '../../../checkins/domain/pending_checkin.dart';

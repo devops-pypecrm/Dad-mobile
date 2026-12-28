@@ -9,6 +9,7 @@ import '../../../dashboard/domain/dashboard_date_range.dart';
 import '../../providers/lead_health_list_provider.dart';
 import '../widgets/lead_card.dart';
 import '../widgets/lead_health_filter_sheet.dart';
+import '../../../../core/widgets/load_more_footer.dart';
 
 /// Destination screen for the Dashboard's "Unattended Leads"/"No Activity
 /// Leads" tiles — reached via `/leads/unattended` and `/leads/no-activity`
@@ -130,7 +131,7 @@ class _LeadHealthListScreenState extends ConsumerState<LeadHealthListScreen> {
               itemCount: data.leads.length + 1,
               itemBuilder: (context, index) {
                 if (index >= data.leads.length) {
-                  return _LoadMoreFooter(
+                  return LoadMoreFooter(
                     hasMore: data.hasMore,
                     loading: data.isLoadingMore,
                     onLoadMore: () => ref.read(provider.notifier).loadMore(),
@@ -152,27 +153,3 @@ class _LeadHealthListScreenState extends ConsumerState<LeadHealthListScreen> {
   }
 }
 
-class _LoadMoreFooter extends StatelessWidget {
-  const _LoadMoreFooter({required this.hasMore, required this.loading, required this.onLoadMore});
-
-  final bool hasMore;
-  final bool loading;
-  final VoidCallback onLoadMore;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!hasMore) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Center(
-        child: OutlinedButton.icon(
-          onPressed: loading ? null : onLoadMore,
-          icon: loading
-              ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Icon(Icons.keyboard_arrow_down, size: 18),
-          label: const Text('Load more'),
-        ),
-      ),
-    );
-  }
-}

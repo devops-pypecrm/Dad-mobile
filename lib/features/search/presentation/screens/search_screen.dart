@@ -9,11 +9,12 @@ import '../../../../core/utils/relative_date.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_state_view.dart';
-import '../../../../core/widgets/global_app_bar.dart';
+import '../../../../app/widgets/global_app_bar.dart';
 import '../../../../core/widgets/list_skeleton.dart';
 import '../../../auth/providers/session_provider.dart';
 import '../../domain/search_result.dart';
 import '../../providers/search_controller.dart';
+import '../../../../core/widgets/section_header.dart';
 
 
 /// Same type -> icon/color mapping as `getIcon` in
@@ -172,7 +173,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       math.max(MediaQuery.paddingOf(context).bottom + 12, 95),
                     ),
                     children: [
-                      const _SectionHeader('Suggestions'),
+                      const SectionHeader('Suggestions', dense: true),
                       const SizedBox(height: 12),
                       for (final s in state.suggestions)
                         _SimpleResultTile(
@@ -200,7 +201,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     math.max(MediaQuery.paddingOf(context).bottom + 12, 95),
                   ),
                   children: [
-                    const _SectionHeader('Recent Searches'),
+                    const SectionHeader('Recent Searches', dense: true),
                     const SizedBox(height: 12),
                     for (final q in state.recent)
                       _SimpleResultTile(
@@ -220,40 +221,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Section title + a short brand-color underline accent — same pattern as
-/// Reports' `_SectionHeader`, reused here for visual consistency across
-/// the app.
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          title,
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 4),
-        Container(
-          width: 24,
-          height: 3,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -365,8 +332,9 @@ class _ResultsList extends StatelessWidget {
         if (index == 0) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: _SectionHeader(
+            child: SectionHeader(
               '${results.length} Result${results.length == 1 ? '' : 's'}',
+              dense: true,
             ),
           );
         }

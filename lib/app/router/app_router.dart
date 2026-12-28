@@ -293,7 +293,7 @@ GoRouter goRouter(Ref ref) {
           child: const NotificationsScreen(),
         ),
       ),
-      // Sidebar-only destinations (see core/widgets/app_drawer.dart) — no
+      // Sidebar-only destinations (see app/widgets/app_drawer.dart) — no
       // existing bottom tab or dashboard shortcut covers these.
       GoRoute(path: AppRoutes.products, builder: (context, state) => const ProductsListScreen()),
       GoRoute(path: AppRoutes.reEnquiries, builder: (context, state) => const ReEnquiriesScreen()),

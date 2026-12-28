@@ -1,11 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/config/app_config.dart';
-import '../../../../core/network/dio_provider.dart';
+import '../../../../core/media/authenticated_image_repository.dart';
 
 /// `photoUrl` on a CheckIn is a relative `/api/documents/:id/download` path
 /// requiring the same JWT as everything else, so a plain `Image.network`
@@ -19,11 +17,10 @@ class AuthenticatedThumbnail extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dio = ref.watch(dioProvider);
-    final url = path.startsWith('http') ? path : '${AppConfig.instance.apiOrigin}$path';
+    final images = ref.watch(authenticatedImageRepositoryProvider);
 
-    return FutureBuilder<Response<List<int>>>(
-      future: dio.getUri<List<int>>(Uri.parse(url), options: Options(responseType: ResponseType.bytes)),
+    return FutureBuilder<Uint8List?>(
+      future: images.fetchBytes(path),
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
           return SizedBox(
@@ -32,7 +29,7 @@ class AuthenticatedThumbnail extends ConsumerWidget {
             child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
           );
         }
-        final bytes = snapshot.data?.data;
+        final bytes = snapshot.data;
         if (snapshot.hasError || bytes == null) {
           return SizedBox(
             width: size,
@@ -43,7 +40,7 @@ class AuthenticatedThumbnail extends ConsumerWidget {
         return ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: Image.memory(
-            Uint8List.fromList(bytes),
+            bytes,
             width: size,
             height: size,
             fit: BoxFit.cover,

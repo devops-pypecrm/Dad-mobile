@@ -6,8 +6,8 @@ import 'package:geolocator/geolocator.dart';
 
 import '../../../../core/utils/safe_bottom_padding.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../data/location_service.dart';
-import '../../data/photo_service.dart';
+import '../../../../core/platform/location_service.dart';
+import '../../../../core/platform/photo_service.dart';
 import '../../domain/checkin_type_label.dart';
 import '../../domain/pending_checkin.dart';
 import '../../providers/checkin_sync_controller.dart';
@@ -91,25 +91,11 @@ class _CheckInFormScreenState extends ConsumerState<CheckInFormScreen> {
         _position = position;
         _isFetchingLocation = false;
       });
-    } on LocationServicesOffException {
+    } catch (error) {
       if (!mounted) return;
       setState(() {
         _isFetchingLocation = false;
-        _locationError = 'Location services are turned off on this device.';
-      });
-    } on LocationPermissionDeniedException catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _isFetchingLocation = false;
-        _locationError = e.isPermanent
-            ? 'Location permission was permanently denied. Enable it from device Settings to check in.'
-            : 'Location permission denied — check-in will be submitted without GPS coordinates.';
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _isFetchingLocation = false;
-        _locationError = "Couldn't get location: $e";
+        _locationError = LocationFailure.from(error).message;
       });
     }
   }

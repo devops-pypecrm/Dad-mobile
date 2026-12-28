@@ -1,11 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/config/app_config.dart';
-import '../../../../core/network/dio_provider.dart';
+import '../../../../core/media/authenticated_image_repository.dart';
 
 /// Circular profile photo, fetched through the authenticated [Dio] instance
 /// — `User.profileImage` is a relative `/api/documents/:id/download` path
@@ -27,19 +25,18 @@ class AuthenticatedAvatar extends ConsumerWidget {
     final path = imageUrl;
     if (path == null || path.isEmpty) return _fallback(context);
 
-    final dio = ref.watch(dioProvider);
-    final url = path.startsWith('http') ? path : '${AppConfig.instance.apiOrigin}$path';
+    final images = ref.watch(authenticatedImageRepositoryProvider);
 
-    return FutureBuilder<Response<List<int>>>(
-      future: dio.getUri<List<int>>(Uri.parse(url), options: Options(responseType: ResponseType.bytes)),
+    return FutureBuilder<Uint8List?>(
+      future: images.fetchBytes(path),
       builder: (context, snapshot) {
-        final bytes = snapshot.data?.data;
+        final bytes = snapshot.data;
         if (snapshot.connectionState != ConnectionState.done || bytes == null) {
           return _fallback(context);
         }
         return CircleAvatar(
           radius: size / 2,
-          backgroundImage: MemoryImage(Uint8List.fromList(bytes)),
+          backgroundImage: MemoryImage(bytes),
         );
       },
     );

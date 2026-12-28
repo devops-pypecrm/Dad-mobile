@@ -8,7 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/utils/text_format.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_state_view.dart';
-import '../../../../core/widgets/global_app_bar.dart';
+import '../../../../app/widgets/global_app_bar.dart';
 import '../../../../core/widgets/list_skeleton.dart';
 import '../../../auth/providers/session_provider.dart';
 import '../../../dashboard/providers/dashboard_provider.dart';
@@ -19,6 +19,9 @@ import '../widgets/bulk_lead_action_bar.dart';
 import '../widgets/lead_card.dart';
 import '../widgets/leads_filter_sheet.dart';
 import 'create_lead_screen.dart';
+import '../../../../core/widgets/app_filter_chip.dart';
+import '../../../../core/widgets/square_icon_button.dart';
+import '../../../../core/widgets/load_more_footer.dart';
 
 
 const _sortOptions = [
@@ -211,7 +214,7 @@ class _LeadsListScreenState extends ConsumerState<LeadsListScreen> {
                       // filter/sort buttons beside it.
                       filled: true,
                       fillColor: Theme.of(context).colorScheme.surface,
-                      // Radius matches _SquareIconButton's 14 (filter/sort
+                      // Radius matches SquareIconButton's 14 (filter/sort
                       // buttons beside it) instead of a pill shape, so the
                       // whole row reads as one consistent button style.
                       border: OutlineInputBorder(
@@ -228,14 +231,14 @@ class _LeadsListScreenState extends ConsumerState<LeadsListScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                _SquareIconButton(
+                SquareIconButton(
                   tooltip: 'Filters',
                   icon: Icons.tune,
                   badgeCount: data?.hasActiveFilters ?? false ? 1 : null,
                   onTap: () => showLeadsFilterSheet(context, ref),
                 ),
                 const SizedBox(width: 8),
-                _SquareIconButton(
+                SquareIconButton(
                   tooltip: 'Sort',
                   icon: Icons.filter_list,
                   onTap: () async {
@@ -375,7 +378,13 @@ class _LeadsListSection extends ConsumerWidget {
         itemCount: data.leads.length + 1,
         itemBuilder: (context, index) {
           if (index >= data.leads.length) {
-            return _LoadMoreFooter(data: data);
+            return LoadMoreFooter(
+              hasMore: data.hasMore,
+              loading: data.isLoadingMore,
+              onLoadMore: () => ref.read(leadsListProvider.notifier).loadMore(),
+              expand: true,
+              summary: 'Showing 1–${data.leads.length} of ${data.total} leads',
+            );
           }
           final lead = data.leads[index];
           return LeadCard(
@@ -387,120 +396,6 @@ class _LeadsListSection extends ConsumerWidget {
             onSelectToggle: () => onToggleSelected(lead.id),
           );
         },
-      ),
-    );
-  }
-}
-
-class _SquareIconButton extends StatelessWidget {
-  const _SquareIconButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onTap,
-    this.badgeCount,
-  });
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-  final int? badgeCount;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Tooltip(
-      message: tooltip,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            border: Border.all(color: theme.colorScheme.outlineVariant),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Center(
-                child: Icon(icon, color: theme.colorScheme.onSurfaceVariant),
-              ),
-              if (badgeCount != null)
-                Positioned(
-                  top: -6,
-                  right: -6,
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primary,
-                      shape: BoxShape.circle,
-                    ),
-                    constraints: const BoxConstraints(
-                      minWidth: 18,
-                      minHeight: 18,
-                    ),
-                    child: Text(
-                      '$badgeCount',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// "Showing 1–N of Total leads" + a manual "Load more" button — replaces
-/// the previous auto-load-on-scroll behavior so pagination is an explicit,
-/// visible action instead of a silent background fetch.
-class _LoadMoreFooter extends ConsumerWidget {
-  const _LoadMoreFooter({required this.data});
-
-  final LeadsListState data;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (data.hasMore) ...[
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: data.isLoadingMore
-                    ? null
-                    : () => ref.read(leadsListProvider.notifier).loadMore(),
-                icon: data.isLoadingMore
-                    ? const SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.keyboard_arrow_down, size: 18),
-                label: const Text('Load more'),
-              ),
-            ),
-            const SizedBox(height: 8),
-          ],
-          Text(
-            'Showing 1–${data.leads.length} of ${data.total} leads',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -553,27 +448,27 @@ class _ActiveFilterChips extends ConsumerWidget {
           scrollDirection: Axis.horizontal,
           children: [
             if (data.status != null)
-              _FilterChip(
+              AppFilterChip(
                 label: 'Status: ${statusLabel(data.status!)}',
                 onDeleted: () => onClear(status: true),
               ),
             if (data.source != null)
-              _FilterChip(
+              AppFilterChip(
                 label: 'Source: ${humanizeSnakeCase(data.source!)}',
                 onDeleted: () => onClear(source: true),
               ),
             if (data.assignedTo != null)
-              _FilterChip(
+              AppFilterChip(
                 label: 'Owner: ${ownerLabel(data.assignedTo!)}',
                 onDeleted: () => onClear(owner: true),
               ),
             if (data.branchId != null)
-              _FilterChip(
+              AppFilterChip(
                 label: 'Branch: ${branchLabel(data.branchId!)}',
                 onDeleted: () => onClear(branch: true),
               ),
             if (data.startDate != null || data.endDate != null)
-              _FilterChip(
+              AppFilterChip(
                 label: 'Date Range',
                 onDeleted: () => onClear(dateRange: true),
               ),
@@ -584,21 +479,3 @@ class _ActiveFilterChips extends ConsumerWidget {
   }
 }
 
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({required this.label, required this.onDeleted});
-
-  final String label;
-  final VoidCallback onDeleted;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: InputChip(
-        label: Text(label, overflow: TextOverflow.ellipsis),
-        onDeleted: onDeleted,
-        visualDensity: VisualDensity.compact,
-      ),
-    );
-  }
-}
