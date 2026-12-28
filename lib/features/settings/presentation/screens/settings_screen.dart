@@ -151,7 +151,14 @@ class SettingsScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
-                _LogOutRow(onTap: () => confirmAndLogout(context, ref)),
+                _LogOutRow(
+                  onTap: () => confirmAndLogout(
+                    context,
+                    hasOtherSavedAccounts: () async =>
+                        (await ref.read(sessionControllerProvider.notifier).loadSavedAccounts()).isNotEmpty,
+                    logout: () => ref.read(sessionControllerProvider.notifier).logout(),
+                  ),
+                ),
               ],
             ),
     );

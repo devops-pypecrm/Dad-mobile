@@ -47,6 +47,14 @@ authenticated document (`/api/documents/:id/download`) ask
 Errors cross the data boundary as `ApiException`, so presentation never sees
 `DioException`.
 
+The session is the one thing the network layer needs that belongs to a
+feature, so it is inverted: `core/network/auth_token_source.dart` defines
+`AuthTokenSource` (current token, on-unauthorized) and the auth feature
+implements it in `features/auth/data/session_auth_token_source.dart`. The
+binding happens at the composition root (`main_dev.dart`, `main_prod.dart`).
+`core/` therefore reaches no feature at all, and the architecture test's
+core->feature debt list is empty.
+
 ## Widgets and files
 
 - A screen file holds one public screen class plus, at most, small private

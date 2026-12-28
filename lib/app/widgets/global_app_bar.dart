@@ -7,6 +7,7 @@ import '../../features/notifications/providers/notification_panel_provider.dart'
 import '../router/app_router.dart';
 import '../../core/utils/logout_helper.dart';
 import 'profile_menu_button.dart';
+import '../../features/auth/providers/session_provider.dart';
 
 /// The one top bar shape used on every tab-root screen (Dashboard, Leads,
 /// Follow Ups, Search, Reports) — same leading avatar, same Accounts/
@@ -93,7 +94,12 @@ class GlobalAppBar extends ConsumerWidget implements PreferredSizeWidget {
           collapsed: isPanelOpen,
           child: IconButton(
             icon: const Icon(Icons.logout),
-            onPressed: () => confirmAndLogout(context, ref),
+            onPressed: () => confirmAndLogout(
+              context,
+              hasOtherSavedAccounts: () async =>
+                  (await ref.read(sessionControllerProvider.notifier).loadSavedAccounts()).isNotEmpty,
+              logout: () => ref.read(sessionControllerProvider.notifier).logout(),
+            ),
           ),
         ),
       ],

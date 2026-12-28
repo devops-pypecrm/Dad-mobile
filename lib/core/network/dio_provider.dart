@@ -5,10 +5,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../features/auth/providers/session_provider.dart';
 import '../config/app_config.dart';
-import '../storage/secure_storage_service.dart';
-import 'secure_storage_provider.dart';
+import 'auth_token_source.dart';
 
 part 'dio_provider.g.dart';
 
@@ -16,7 +14,7 @@ part 'dio_provider.g.dart';
 /// Dio directly — go through a Repository (see .claude/skills/architecture.md).
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
-  final storage = ref.watch(secureStorageServiceProvider);
+  final tokenSource = ref.watch(authTokenSourceProvider);
   final dio = Dio(
     BaseOptions(
       baseUrl: AppConfig.instance.apiBaseUrl,
@@ -26,7 +24,7 @@ Dio dio(Ref ref) {
     ),
   );
 
-  dio.interceptors.add(_AuthInterceptor(storage, ref));
+  dio.interceptors.add(_AuthInterceptor(tokenSource));
   dio.interceptors.add(_ConnectionRetryInterceptor(dio));
   // One compact line per request/response so you can see what the app is
   // calling while developing, without flooding the console. Gated on
@@ -95,18 +93,13 @@ class _CompactLogInterceptor extends Interceptor {
 /// There is no refresh-token flow on the backend, so 401 always means
 /// "log the user out and send them back to the login screen".
 class _AuthInterceptor extends Interceptor {
-  _AuthInterceptor(this._storage, this._ref);
+  _AuthInterceptor(this._tokens);
 
-  final SecureStorageService _storage;
-  final Ref _ref;
+  final AuthTokenSource _tokens;
 
   @override
   Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
-    String? token;
-    try {
-      token = await _storage.readToken();
-    } catch (_) {}
-    token ??= _ref.read(sessionControllerProvider).value?.token;
+    final token = await _tokens.currentToken();
     if (token != null && token.isNotEmpty) {
       options.headers['Authorization'] = 'Bearer $token';
     }
@@ -121,16 +114,12 @@ class _AuthInterceptor extends Interceptor {
       // Only force-logout if the 401 actually belongs to the currently active
       // session's token — prevents an in-flight pre-login or stale background
       // request from wiping a brand-new login and bouncing back to /login.
-      String? activeToken;
-      try {
-        activeToken = await _storage.readToken();
-      } catch (_) {}
-      activeToken ??= _ref.read(sessionControllerProvider).value?.token;
+      final activeToken = await _tokens.currentToken();
 
       final sentHeader = err.requestOptions.headers['Authorization'] as String?;
       final matchesActive = activeToken != null && sentHeader == 'Bearer $activeToken';
       if (matchesActive) {
-        await _ref.read(sessionControllerProvider.notifier).forceLogout();
+        await _tokens.onUnauthorized();
       }
     }
     handler.next(err);

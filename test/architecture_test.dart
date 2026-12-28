@@ -15,16 +15,12 @@ import 'package:flutter_test/flutter_test.dart';
 /// Files in `lib/core/` that may import a feature.
 ///
 /// `lib/app/` is the composition root (router, shell, app chrome) and is
-/// allowed to wire features together; it is not covered by this rule. What is
-/// left here is core-level code that still reaches into a feature:
-/// - `dio_provider` reads the session for the JWT until the token source
-///   moves behind `core/network`.
-/// - `logout_helper` runs the shared log-out confirm flow, which is session
-///   state; it moves to `lib/app/` or behind a session callback.
-const _coreToFeatureDebt = <String>{
-  'lib/core/network/dio_provider.dart',
-  'lib/core/utils/logout_helper.dart',
-};
+/// allowed to wire features together; it is not covered by this rule.
+///
+/// Empty: core reaches features nowhere. The network layer asks
+/// `AuthTokenSource` for the JWT and `confirmAndLogout` takes the session
+/// calls as parameters, so both former entries are gone. Keep it empty.
+const _coreToFeatureDebt = <String>{};
 
 /// Presentation files that still import their feature's `data/` layer
 /// directly instead of going through a provider. Each needs a small provider
@@ -60,6 +56,11 @@ class _Location {
 _Location _locate(String path) {
   final parts = path.split('/');
   if (parts.length > 1 && parts[0] == 'lib' && parts[1] == 'app') {
+    return const _Location('app', '', '');
+  }
+  // Entrypoints at the top of lib/ (main.dart, main_dev.dart, app.dart) are
+  // composition root too: they build the ProviderScope and bind features.
+  if (parts.length == 2 && parts[0] == 'lib') {
     return const _Location('app', '', '');
   }
   final i = parts.indexOf('features');
