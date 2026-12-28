@@ -34,11 +34,11 @@ class _TeamTab extends ConsumerWidget {
               math.max(MediaQuery.paddingOf(context).bottom + 12, 95),
             ),
             children: [
-              const _SectionHeader('Team Summary'),
+              const SectionHeader('Team Summary'),
               const SizedBox(height: 12),
               _TeamSummaryCard(entries: entries),
               const SizedBox(height: 24),
-              const _SectionHeader('Team Members'),
+              const SectionHeader('Team Members'),
               const SizedBox(height: 12),
               for (var i = 0; i < sorted.length; i++)
                 Padding(

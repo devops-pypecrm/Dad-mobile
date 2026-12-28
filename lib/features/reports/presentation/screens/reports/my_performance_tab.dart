@@ -33,7 +33,7 @@ class _MyPerformanceTab extends ConsumerWidget {
           math.max(MediaQuery.paddingOf(context).bottom + 12, 95),
         ),
         children: [
-          const _SectionHeader('My Performance'),
+          const SectionHeader('My Performance'),
           const SizedBox(height: 12),
           performanceAsync.when(
             data: (entries) {
@@ -127,7 +127,7 @@ class _MyPerformanceTab extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: 24),
-          const _SectionHeader('Lead Funnel'),
+          const SectionHeader('Lead Funnel'),
           const SizedBox(height: 12),
           Container(
             decoration: BoxDecoration(
@@ -154,7 +154,7 @@ class _MyPerformanceTab extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
-          _SectionHeader('Sales Book ($dateRangeLabel)'),
+          SectionHeader('Sales Book ($dateRangeLabel)'),
           const SizedBox(height: 12),
           salesBookAsync.when(
             data: (summary) => Container(

@@ -14,6 +14,7 @@ import '../../domain/user_performance.dart';
 import '../../providers/reports_providers.dart';
 import '../widgets/lead_funnel_chart.dart';
 import '../widgets/reports_date_range_filter.dart';
+import '../../../../core/widgets/section_header.dart';
 
 part 'reports/report_primitives.dart';
 part 'reports/report_entries.dart';

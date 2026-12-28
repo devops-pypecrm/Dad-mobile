@@ -2,37 +2,6 @@ part of '../reports_screen.dart';
 
 /// Section title + a short brand-purple underline accent, replacing a plain
 /// `Text(style: titleLarge)` throughout this screen.
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          title,
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 4),
-        Container(
-          width: 28,
-          height: 3,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 /// A small decorative sparkline (line graph + soft area fill, gradient
 /// tinted to the card's own accent color) tucked into a stat card's bottom-
 /// right corner — purely cosmetic, no real data behind the trend it draws.
