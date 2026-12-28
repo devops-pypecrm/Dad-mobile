@@ -27,7 +27,6 @@ const _coreToFeatureDebt = <String>{};
 /// wrapper; until then they are pinned here so no new one appears.
 const _presentationToDataDebt = <String>{
   'lib/features/leads/presentation/widgets/lead_activity_tabs.dart',
-  'lib/features/leads/presentation/widgets/lead_products_editor_sheet.dart',
 };
 
 class _Location {

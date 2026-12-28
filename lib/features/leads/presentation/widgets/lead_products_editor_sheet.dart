@@ -6,9 +6,9 @@ import '../../../../core/utils/role_utils.dart';
 import '../../../../core/utils/safe_bottom_padding.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../auth/providers/session_provider.dart';
-import '../../../products/data/products_repository.dart';
 import '../../../products/domain/product.dart' as catalog;
 import '../../domain/lead_product.dart';
+import '../../providers/lead_product_catalog.dart';
 import '../../providers/lead_products_controller.dart';
 
 /// Full-screen editor for a lead's product line items — matches Dad-frontend's
@@ -69,10 +69,7 @@ class _LeadProductsEditorState extends ConsumerState<_LeadProductsEditor> {
   Future<void> _search(String query) async {
     setState(() => _searching = true);
     try {
-      final repository = ref.read(productsRepositoryProvider);
-      final result = await repository.getProducts(
-        search: query.trim().isEmpty ? null : query.trim(),
-      );
+      final result = await ref.read(leadProductCatalogProvider).search(query);
       if (mounted) setState(() => _searchResults = result.products);
     } finally {
       if (mounted) setState(() => _searching = false);
@@ -154,7 +151,7 @@ class _LeadProductsEditorState extends ConsumerState<_LeadProductsEditor> {
     }
 
     try {
-      final created = await ref.read(productsRepositoryProvider).createProduct(name: name, basePrice: price);
+      final created = await ref.read(leadProductCatalogProvider).create(name: name, basePrice: price);
       if (!mounted) return;
       _addProduct(created);
       await _search(_searchController.text);
