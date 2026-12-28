@@ -23,6 +23,7 @@ part 'opportunity_detail/stage_and_actions_card.dart';
 part 'opportunity_detail/owner_card.dart';
 part 'opportunity_detail/linked_lead_card.dart';
 part 'opportunity_detail/associated_products_section.dart';
+part 'opportunity_detail/actions.dart';
 part 'opportunity_detail/emi_schedule_section.dart';
 /// App brand color — matches the green theme used everywhere else (nav bar,
 /// FABs, Follow Ups stat cards). This screen previously used a leftover
@@ -48,209 +49,6 @@ class OpportunityDetailScreen extends ConsumerWidget {
   const OpportunityDetailScreen({super.key, required this.opportunityId});
 
   final String opportunityId;
-
-  Future<void> _pickStage(
-    BuildContext context,
-    WidgetRef ref,
-    Opportunity opportunity,
-  ) async {
-    final options =
-        (ref
-                    .read(sessionControllerProvider)
-                    .value
-                    ?.organisation
-                    .opportunityStages ??
-                const [])
-            .where((o) => !kTerminalOpportunityStages.contains(o.id))
-            .toList();
-    final stageIds = options.isNotEmpty
-        ? options.map((o) => o.label ?? o.id).toList()
-        : _kFallbackStages;
-    final idFor = {for (final o in options) (o.label ?? o.id): o.id};
-
-    final selectedLabel = await showModalBottomSheet<String>(
-      context: context,
-      builder: (context) => SafeArea(
-        bottom: false,
-        child: ListView(
-          shrinkWrap: true,
-          padding: EdgeInsets.only(bottom: safeBottomInset(context)),
-          children: stageIds
-              .map(
-                (label) => ListTile(
-                  title: Text(label),
-                  onTap: () => Navigator.of(context).pop(label),
-                ),
-              )
-              .toList(),
-        ),
-      ),
-    );
-    if (selectedLabel == null) return;
-    if (!context.mounted) return;
-
-    final confirmed = await showConfirmDialog(
-      context,
-      title: 'Change stage?',
-      message: 'Move this opportunity to "$selectedLabel"?',
-    );
-    if (!confirmed) return;
-
-    await ref
-        .read(opportunityActionsControllerProvider(opportunityId).notifier)
-        .updateStage(idFor[selectedLabel] ?? selectedLabel);
-  }
-
-  Future<void> _delete(
-    BuildContext context,
-    WidgetRef ref,
-  ) async {
-    final confirmed = await showConfirmDialog(
-      context,
-      title: 'Delete opportunity?',
-      message: 'This cannot be undone.',
-      confirmLabel: 'Delete',
-      destructive: true,
-    );
-    if (!confirmed) return;
-
-    final success = await ref.read(opportunityActionsControllerProvider(opportunityId).notifier).delete();
-    if (!context.mounted || !success) return;
-    context.pop();
-  }
-
-  Future<void> _editDetails(
-    BuildContext context,
-    WidgetRef ref,
-    Opportunity opportunity,
-  ) async {
-    final amountController = TextEditingController(
-      text: opportunity.amount.toStringAsFixed(0),
-    );
-    final probabilityController = TextEditingController(
-      text: opportunity.probability.toStringAsFixed(0),
-    );
-    var closeDate = opportunity.closeDate;
-
-    final saved = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setSheetState) => Padding(
-          padding: EdgeInsets.only(
-            bottom: sheetBottomPadding(context, extra: 0),
-            left: 20,
-            right: 20,
-            top: 20,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Edit Opportunity',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: amountController,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: const InputDecoration(labelText: 'Amount'),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: probabilityController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Probability (%)'),
-              ),
-              const SizedBox(height: 12),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Close Date'),
-                subtitle: Text(
-                  closeDate != null ? '${closeDate!.toLocal()}'.split(' ').first : 'Not set',
-                ),
-                trailing: const Icon(Icons.calendar_today_outlined),
-                onTap: () async {
-                  final picked = await showDatePicker(
-                    context: context,
-                    firstDate: DateTime.now().subtract(const Duration(days: 365)),
-                    lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
-                    initialDate: closeDate ?? DateTime.now(),
-                  );
-                  if (picked != null) setSheetState(() => closeDate = picked);
-                },
-              ),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.primary),
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: const Text('Save'),
-                ),
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (saved != true) return;
-
-    await ref
-        .read(opportunityActionsControllerProvider(opportunityId).notifier)
-        .updateDetails(
-          amount: double.tryParse(amountController.text.trim()),
-          probability: double.tryParse(probabilityController.text.trim()),
-          closeDate: closeDate,
-        );
-  }
-
-  Future<void> _pickLeadStatus(
-    BuildContext context,
-    WidgetRef ref,
-    String? current,
-  ) async {
-    final options = ref.read(sessionControllerProvider).value?.organisation.leadStatuses;
-    final statusIds = (options != null && options.isNotEmpty)
-        ? options.map((o) => o.label ?? o.id).toList()
-        : const ['new', 'contacted', 'qualified', 'converted', 'lost'];
-    final idFor = {for (final o in (options ?? const [])) (o.label ?? o.id): o.id};
-
-    final selectedLabel = await showModalBottomSheet<String>(
-      context: context,
-      builder: (context) => SafeArea(
-        bottom: false,
-        child: ListView(
-          shrinkWrap: true,
-          padding: EdgeInsets.only(bottom: safeBottomInset(context)),
-          children: statusIds
-              .map(
-                (label) => ListTile(
-                  title: Text(label),
-                  onTap: () => Navigator.of(context).pop(label),
-                ),
-              )
-              .toList(),
-        ),
-      ),
-    );
-    if (selectedLabel == null) return;
-    if (!context.mounted) return;
-
-    final confirmed = await showConfirmDialog(
-      context,
-      title: 'Change lead status?',
-      message: 'Set this lead\'s status to "$selectedLabel"?',
-    );
-    if (!confirmed) return;
-
-    await ref
-        .read(opportunityActionsControllerProvider(opportunityId).notifier)
-        .updateLeadStatus(idFor[selectedLabel] ?? selectedLabel);
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -283,13 +81,13 @@ class OpportunityDetailScreen extends ConsumerWidget {
                 icon: const Icon(Icons.edit_outlined),
                 onPressed: actionState.isLoading
                     ? null
-                    : () => _editDetails(context, ref, opportunityAsync.value!),
+                    : () => showEditOpportunitySheet(context, ref, opportunityId, opportunityAsync.value!),
               ),
             if (opportunityAsync.hasValue)
               IconButton(
                 tooltip: 'Delete',
                 icon: const Icon(Icons.delete_outline),
-                onPressed: actionState.isLoading ? null : () => _delete(context, ref),
+                onPressed: actionState.isLoading ? null : () => confirmDeleteOpportunity(context, ref, opportunityId),
               ),
           ],
           bottom: TabBar(
@@ -318,7 +116,7 @@ class OpportunityDetailScreen extends ConsumerWidget {
                     _StageAndActionsCard(
                       opportunity: opportunity,
                       actionState: actionState,
-                      onChangeStage: () => _pickStage(context, ref, opportunity),
+                      onChangeStage: () => pickOpportunityStage(context, ref, opportunityId, opportunity),
                     ),
                     const SizedBox(height: 16),
                     _ValueAndCloseDateRow(opportunity: opportunity, currency: currency),
@@ -332,7 +130,7 @@ class OpportunityDetailScreen extends ConsumerWidget {
                         opportunity: opportunity,
                         actionState: actionState,
                         onChangeLeadStatus: () =>
-                            _pickLeadStatus(context, ref, opportunity.lead!.status),
+                            pickOpportunityLeadStatus(context, ref, opportunityId, opportunity.lead!.status),
                       ),
                     ],
                     if (opportunity.description != null && opportunity.description!.isNotEmpty) ...[
