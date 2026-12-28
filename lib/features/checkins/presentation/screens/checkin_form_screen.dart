@@ -91,25 +91,11 @@ class _CheckInFormScreenState extends ConsumerState<CheckInFormScreen> {
         _position = position;
         _isFetchingLocation = false;
       });
-    } on LocationServicesOffException {
+    } catch (error) {
       if (!mounted) return;
       setState(() {
         _isFetchingLocation = false;
-        _locationError = 'Location services are turned off on this device.';
-      });
-    } on LocationPermissionDeniedException catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _isFetchingLocation = false;
-        _locationError = e.isPermanent
-            ? 'Location permission was permanently denied. Enable it from device Settings to check in.'
-            : 'Location permission denied — check-in will be submitted without GPS coordinates.';
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _isFetchingLocation = false;
-        _locationError = "Couldn't get location: $e";
+        _locationError = LocationFailure.from(error).message;
       });
     }
   }
