@@ -55,7 +55,7 @@ class _StatusGrid extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notifier = ref.read(followUpsListControllerProvider.notifier);
-    // `_StatCard` uses a `Spacer()` internally to push its value/label to
+    // `_SelectableStatCard` uses a `Spacer()` internally to push its value/label to
     // the bottom — that needs a genuinely bounded height to work (an
     // unbounded Row/Column throws), which a plain `Row` alone doesn't
     // provide once nothing above imposes a fixed height on the whole grid.
@@ -67,7 +67,7 @@ class _StatusGrid extends ConsumerWidget {
           child: Row(
             children: [
               Expanded(
-                child: _StatCard(
+                child: _SelectableStatCard(
                   label: 'Active',
                   value: counts.active,
                   icon: Icons.show_chart,
@@ -80,7 +80,7 @@ class _StatusGrid extends ConsumerWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: _StatCard(
+                child: _SelectableStatCard(
                   label: 'Overdue',
                   value: counts.overdue,
                   icon: Icons.access_time_filled,
@@ -100,7 +100,7 @@ class _StatusGrid extends ConsumerWidget {
           child: Row(
             children: [
               Expanded(
-                child: _StatCard(
+                child: _SelectableStatCard(
                   label: 'Today',
                   value: counts.today,
                   icon: Icons.calendar_today,
@@ -114,7 +114,7 @@ class _StatusGrid extends ConsumerWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: _StatCard(
+                child: _SelectableStatCard(
                   label: 'Upcoming',
                   value: counts.upcoming,
                   icon: Icons.event_available,

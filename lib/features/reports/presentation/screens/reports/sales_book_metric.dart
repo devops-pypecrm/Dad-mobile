@@ -19,7 +19,7 @@ class _SalesBookMetric extends StatelessWidget {
     // Row, just looked like a stray slanted squiggle floating under the
     // label instead of a graph pinned to a corner. A `Stack` +
     // `Positioned(right: 0, bottom: 0, ...)` anchors it to this metric's own
-    // bottom-right corner instead, matching `_StatCard`'s pattern.
+    // bottom-right corner instead, matching `_SparklineStatCard`'s pattern.
     return Stack(
       clipBehavior: Clip.none,
       alignment: Alignment.topCenter,

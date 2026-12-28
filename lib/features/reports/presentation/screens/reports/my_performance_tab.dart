@@ -52,31 +52,31 @@ class _MyPerformanceTab extends ConsumerWidget {
               }
               return TwoColumnGrid(
                 children: [
-                  _StatCard(
+                  _SparklineStatCard(
                     label: 'Leads Assigned',
                     value: '${metrics.leadsAssigned}',
                     icon: Icons.person_outline,
                     color: Theme.of(context).colorScheme.primary,
                   ),
-                  _StatCard(
+                  _SparklineStatCard(
                     label: 'Leads Converted',
                     value: '${metrics.leadsConverted}',
                     icon: Icons.trending_up,
                     color: const Color(0xFF9654B5),
                   ),
-                  _StatCard(
+                  _SparklineStatCard(
                     label: 'Conversion Rate',
                     value: '${metrics.conversionRate.toStringAsFixed(1)}%',
                     icon: Icons.pie_chart_outline,
                     color: const Color(0xFFF5B82E),
                   ),
-                  _StatCard(
+                  _SparklineStatCard(
                     label: 'Calls Made',
                     value: '${metrics.callsMade}',
                     icon: Icons.call_outlined,
                     color: const Color(0xFF00A8D6),
                   ),
-                  _StatCard(
+                  _SparklineStatCard(
                     label: 'Meetings Held',
                     value: '${metrics.meetingsHeld}',
                     icon: Icons.calendar_today_outlined,

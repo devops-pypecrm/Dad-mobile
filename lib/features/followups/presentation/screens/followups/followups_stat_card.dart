@@ -1,7 +1,7 @@
 part of '../followups_screen.dart';
 
-class _StatCard extends StatelessWidget {
-  const _StatCard({
+class _SelectableStatCard extends StatelessWidget {
+  const _SelectableStatCard({
     required this.label,
     required this.value,
     required this.icon,

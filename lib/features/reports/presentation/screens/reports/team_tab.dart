@@ -89,37 +89,37 @@ class _TeamSummaryCard extends StatelessWidget {
 
     return TwoColumnGrid(
       children: [
-        _StatCard(
+        _SparklineStatCard(
           label: 'Team Size',
           value: '${entries.length}',
           icon: Icons.groups_outlined,
           color: Theme.of(context).colorScheme.primary,
         ),
-        _StatCard(
+        _SparklineStatCard(
           label: 'Leads Assigned',
           value: '$totalAssigned',
           icon: Icons.person_outline,
           color: Theme.of(context).colorScheme.primary,
         ),
-        _StatCard(
+        _SparklineStatCard(
           label: 'Leads Converted',
           value: '$totalConverted',
           icon: Icons.trending_up,
           color: const Color(0xFF9654B5),
         ),
-        _StatCard(
+        _SparklineStatCard(
           label: 'Conversion Rate',
           value: '${overallRate.toStringAsFixed(1)}%',
           icon: Icons.pie_chart_outline,
           color: const Color(0xFFF5B82E),
         ),
-        _StatCard(
+        _SparklineStatCard(
           label: 'Calls Made',
           value: '$totalCalls',
           icon: Icons.call_outlined,
           color: const Color(0xFF00A8D6),
         ),
-        _StatCard(
+        _SparklineStatCard(
           label: 'Meetings Held',
           value: '$totalMeetings',
           icon: Icons.calendar_today_outlined,

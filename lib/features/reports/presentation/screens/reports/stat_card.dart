@@ -1,7 +1,7 @@
 part of '../reports_screen.dart';
 
-class _StatCard extends StatelessWidget {
-  const _StatCard({
+class _SparklineStatCard extends StatelessWidget {
+  const _SparklineStatCard({
     required this.label,
     required this.value,
     required this.icon,

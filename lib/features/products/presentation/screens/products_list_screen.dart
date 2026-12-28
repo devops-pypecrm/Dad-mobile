@@ -199,7 +199,7 @@ class _StatsRow extends StatelessWidget {
         data: (stats) => Row(
           children: [
             Expanded(
-              child: _StatCard(
+              child: _TintedStatCard(
                 label: 'Total Products',
                 value: '${stats.totalProducts}',
                 icon: Icons.inventory_2_outlined,
@@ -207,7 +207,7 @@ class _StatsRow extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _StatCard(
+              child: _TintedStatCard(
                 label: 'Catalog Value',
                 value: CurrencyFormatter.compact(stats.totalValue, currency),
                 icon: Icons.payments_outlined,
@@ -215,7 +215,7 @@ class _StatsRow extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _StatCard(
+              child: _TintedStatCard(
                 label: 'Active',
                 value: '${stats.activeCount}',
                 icon: Icons.check_circle_outline,
@@ -233,8 +233,8 @@ class _StatsRow extends StatelessWidget {
   }
 }
 
-class _StatCard extends StatelessWidget {
-  const _StatCard({
+class _TintedStatCard extends StatelessWidget {
+  const _TintedStatCard({
     required this.label,
     required this.value,
     required this.icon,
