@@ -10,7 +10,7 @@ import '../../../../core/widgets/list_skeleton.dart';
 import '../../../auth/providers/session_provider.dart';
 import '../../../users/domain/hierarchy_user.dart';
 import '../../../users/providers/users_provider.dart';
-import '../../data/opportunities_repository.dart';
+import '../../providers/lost_approval_actions.dart';
 import '../../providers/opportunities_list_provider.dart';
 import '../widgets/opportunities_filter_sheet.dart';
 import '../widgets/opportunity_card.dart';
@@ -49,7 +49,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
 
   Future<void> _loadPendingLostApprovals() async {
     try {
-      final list = await ref.read(opportunitiesRepositoryProvider).getPendingLostApprovals();
+      final list = await ref.read(lostApprovalActionsProvider).pending();
       if (mounted) setState(() => _pendingLostApprovals = list);
     } catch (_) {
       // Ignore if not a manager or offline
@@ -102,7 +102,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
                               children: [
                                 FilledButton.icon(
                                   onPressed: () async {
-                                    await ref.read(opportunitiesRepositoryProvider).approveLostOpportunity(opp['id'].toString());
+                                    await ref.read(lostApprovalActionsProvider).approve(opp['id'].toString());
                                     if (!mounted) return;
                                     setState(() => _pendingLostApprovals = _pendingLostApprovals.where((e) => e['id'] != opp['id']).toList());
                                     setSheetState(() {});
@@ -115,7 +115,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
                                 const SizedBox(width: 8),
                                 OutlinedButton.icon(
                                   onPressed: () async {
-                                    await ref.read(opportunitiesRepositoryProvider).rejectLostOpportunity(opp['id'].toString());
+                                    await ref.read(lostApprovalActionsProvider).reject(opp['id'].toString());
                                     if (!mounted) return;
                                     setState(() => _pendingLostApprovals = _pendingLostApprovals.where((e) => e['id'] != opp['id']).toList());
                                     setSheetState(() {});

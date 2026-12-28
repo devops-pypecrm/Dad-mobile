@@ -30,7 +30,6 @@ const _presentationToDataDebt = <String>{
   'lib/features/field_operations/presentation/screens/field_operations_screen.dart',
   'lib/features/leads/presentation/widgets/lead_activity_tabs.dart',
   'lib/features/leads/presentation/widgets/lead_products_editor_sheet.dart',
-  'lib/features/opportunities/presentation/screens/opportunities_list_screen.dart',
 };
 
 class _Location {
