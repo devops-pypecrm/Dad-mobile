@@ -6,8 +6,8 @@ import 'package:geolocator/geolocator.dart';
 
 import '../../../../core/utils/safe_bottom_padding.dart';
 import '../../../../core/widgets/app_snackbar.dart';
-import '../../data/location_service.dart';
-import '../../data/photo_service.dart';
+import '../../../../core/platform/location_service.dart';
+import '../../../../core/platform/photo_service.dart';
 import '../../domain/checkin_type_label.dart';
 import '../../domain/pending_checkin.dart';
 import '../../providers/checkin_sync_controller.dart';
