@@ -47,8 +47,8 @@ class _PillButton extends StatelessWidget {
   }
 }
 
-class _ActiveFilterChips extends ConsumerWidget {
-  const _ActiveFilterChips({required this.state});
+class _FollowUpFilterChips extends ConsumerWidget {
+  const _FollowUpFilterChips({required this.state});
 
   final FollowUpsListState state;
 

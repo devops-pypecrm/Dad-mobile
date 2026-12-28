@@ -51,7 +51,7 @@ class _IconLine extends StatelessWidget {
   }
 }
 
-/// One icon+label / value row inside a [_SectionCard] — a thin divider
+/// One icon+label / value row inside a [_LeadSectionCard] — a thin divider
 /// trails every row except the last one in its card.
 class _DetailRow extends StatelessWidget {
   const _DetailRow({

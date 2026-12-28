@@ -45,7 +45,7 @@ class _BranchPill extends ConsumerWidget {
     final matches = branches.where((b) => b.id == selected);
     final label = selected == null || matches.isEmpty ? 'All Branches' : matches.first.name;
 
-    return _Pill(
+    return _FilterPill(
       icon: Icons.business_outlined,
       label: label,
       onTap: () async {
@@ -63,7 +63,7 @@ class _DateRangePill extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final selected = ref.watch(dashboardDateRangeProvider);
 
-    return _Pill(
+    return _FilterPill(
       icon: Icons.calendar_today_outlined,
       label: selected.label,
       onTap: () async {
@@ -74,8 +74,8 @@ class _DateRangePill extends ConsumerWidget {
   }
 }
 
-class _Pill extends StatelessWidget {
-  const _Pill({required this.icon, required this.label, required this.onTap});
+class _FilterPill extends StatelessWidget {
+  const _FilterPill({required this.icon, required this.label, required this.onTap});
 
   final IconData icon;
   final String label;

@@ -76,7 +76,7 @@ class _SettingsForm extends ConsumerWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 16, 16, safeBottomInset(context) + 16),
       children: [
-        _SectionCard(
+        _SettingsSectionCard(
           title: 'Recording Options',
           children: [
             SwitchListTile(
@@ -125,7 +125,7 @@ class _SettingsForm extends ConsumerWidget {
             ),
           ],
         ),
-        _SectionCard(
+        _SettingsSectionCard(
           title: 'Storage & Retention',
           children: [
             const Text('Storage Location'),
@@ -179,7 +179,7 @@ class _SettingsForm extends ConsumerWidget {
             ),
           ],
         ),
-        _SectionCard(
+        _SettingsSectionCard(
           title: 'Contact Synchronization',
           children: [
             SwitchListTile(
@@ -195,7 +195,7 @@ class _SettingsForm extends ConsumerWidget {
             ),
           ],
         ),
-        _SectionCard(
+        _SettingsSectionCard(
           title: 'Notifications & Follow-ups',
           children: [
             SwitchListTile(
@@ -257,8 +257,8 @@ class _SettingsForm extends ConsumerWidget {
   }
 }
 
-class _SectionCard extends StatelessWidget {
-  const _SectionCard({required this.title, required this.children});
+class _SettingsSectionCard extends StatelessWidget {
+  const _SettingsSectionCard({required this.title, required this.children});
 
   final String title;
   final List<Widget> children;

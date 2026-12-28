@@ -237,7 +237,7 @@ class LeadDetailScreen extends ConsumerWidget {
                 const SizedBox(height: 20),
 
                 // --- Details ------------------------------------------------
-                _SectionCard(
+                _LeadSectionCard(
                   icon: Icons.description_outlined,
                   title: 'Details',
                   children: [
@@ -285,7 +285,7 @@ class LeadDetailScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
 
                 // --- Status + follow-up -------------------------------------
-                _SectionCard(
+                _LeadSectionCard(
                   icon: Icons.flag_outlined,
                   title: 'Status',
                   trailing: Container(
@@ -424,7 +424,7 @@ class LeadDetailScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
 
                 // --- Products -------------------------------------------------
-                _SectionCard(
+                _LeadSectionCard(
                   icon: Icons.inventory_2_outlined,
                   title: 'Products',
                   trailing: TextButton.icon(

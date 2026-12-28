@@ -192,7 +192,7 @@ class _FollowUpsScreenState extends ConsumerState<FollowUpsScreen> {
                     ],
                   ),
                 ),
-                if (state.hasActiveFilters) _ActiveFilterChips(state: state),
+                if (state.hasActiveFilters) _FollowUpFilterChips(state: state),
                 // A slim inline indicator for an in-flight search/filter
                 // refetch — replaces the old full-page skeleton swap so the
                 // section above never remounts while the user is typing.

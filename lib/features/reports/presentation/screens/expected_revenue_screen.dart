@@ -243,14 +243,14 @@ class _DealCard extends StatelessWidget {
             spacing: 8,
             runSpacing: 6,
             children: [
-              _Pill(icon: Icons.person_outline, label: deal.ownerName),
-              if (deal.branchName != 'N/A') _Pill(icon: Icons.apartment_outlined, label: deal.branchName),
-              _Pill(
+              _MetaLabel(icon: Icons.person_outline, label: deal.ownerName),
+              if (deal.branchName != 'N/A') _MetaLabel(icon: Icons.apartment_outlined, label: deal.branchName),
+              _MetaLabel(
                 icon: Icons.flag_outlined,
                 label: deal.stage.replaceAll('_', ' '),
               ),
               if (deal.closeDate != null)
-                _Pill(icon: Icons.event_outlined, label: _closeDateFormat.format(deal.closeDate!)),
+                _MetaLabel(icon: Icons.event_outlined, label: _closeDateFormat.format(deal.closeDate!)),
             ],
           ),
           const SizedBox(height: 10),
@@ -271,8 +271,8 @@ class _DealCard extends StatelessWidget {
   }
 }
 
-class _Pill extends StatelessWidget {
-  const _Pill({required this.icon, required this.label});
+class _MetaLabel extends StatelessWidget {
+  const _MetaLabel({required this.icon, required this.label});
 
   final IconData icon;
   final String label;

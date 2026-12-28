@@ -305,7 +305,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
             ),
           ),
           if (data?.hasActiveFilters ?? false)
-            _ActiveFilterChips(data: data!, users: hierarchyUsers, onClear: _clearFilter),
+            _OpportunityFilterChips(data: data!, users: hierarchyUsers, onClear: _clearFilter),
           if (data == null)
             Expanded(
               child: state.when(
@@ -448,8 +448,8 @@ class _OpportunitiesListSection extends ConsumerWidget {
 const _stageLabels = {'expected': 'Expected', 'closed_won': 'Closed Won', 'closed_lost': 'Closed Lost'};
 const _typeLabels = {'NEW_BUSINESS': 'New Business', 'UPSALE': 'Upsale'};
 
-class _ActiveFilterChips extends StatelessWidget {
-  const _ActiveFilterChips({required this.data, required this.users, required this.onClear});
+class _OpportunityFilterChips extends StatelessWidget {
+  const _OpportunityFilterChips({required this.data, required this.users, required this.onClear});
 
   final OpportunitiesListState data;
   final List<HierarchyUser> users;

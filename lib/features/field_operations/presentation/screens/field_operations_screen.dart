@@ -167,14 +167,14 @@ class _FieldOperationsScreenState extends ConsumerState<FieldOperationsScreen> {
           ],
         ),
         const SizedBox(height: 20),
-        _SectionCard(
+        _FieldSectionCard(
           title: 'Live Team Locations',
           subtitle: "Real-time tracking of your field team",
           icon: Icons.map_outlined,
           child: SizedBox(height: 280, child: TeamLocationsMap(members: snapshot.mappable)),
         ),
         const SizedBox(height: 20),
-        _SectionCard(
+        _FieldSectionCard(
           title: 'Team Activity',
           subtitle: 'Live status updates',
           icon: Icons.groups_outlined,
@@ -195,8 +195,8 @@ class _FieldOperationsScreenState extends ConsumerState<FieldOperationsScreen> {
   }
 }
 
-class _SectionCard extends StatelessWidget {
-  const _SectionCard({
+class _FieldSectionCard extends StatelessWidget {
+  const _FieldSectionCard({
     required this.title,
     required this.subtitle,
     required this.icon,
@@ -309,7 +309,7 @@ class _CheckInHistorySection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final historyAsync = ref.watch(checkInHistoryProvider);
 
-    return _SectionCard(
+    return _FieldSectionCard(
       title: 'Check-in History',
       subtitle: 'Latest field activities',
       icon: Icons.history,

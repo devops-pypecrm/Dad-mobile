@@ -277,7 +277,7 @@ class _LeadsListScreenState extends ConsumerState<LeadsListScreen> {
             ),
           ),
           if (data?.hasActiveFilters ?? false)
-            _ActiveFilterChips(data: data!, onClear: _clearFilter),
+            _LeadFilterChips(data: data!, onClear: _clearFilter),
           if (data != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -401,8 +401,8 @@ class _LeadsListSection extends ConsumerWidget {
   }
 }
 
-class _ActiveFilterChips extends ConsumerWidget {
-  const _ActiveFilterChips({required this.data, required this.onClear});
+class _LeadFilterChips extends ConsumerWidget {
+  const _LeadFilterChips({required this.data, required this.onClear});
 
   final LeadsListState data;
   final void Function({

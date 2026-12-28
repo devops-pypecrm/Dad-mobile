@@ -4,8 +4,8 @@ part of '../lead_detail_screen.dart';
 /// trailing widget, e.g. the status pill or "Edit"/"Add Note" action) —
 /// the shared shell for the Details/Status/Products cards and (via its own
 /// near-identical header, see that file) the Notes section.
-class _SectionCard extends StatelessWidget {
-  const _SectionCard({
+class _LeadSectionCard extends StatelessWidget {
+  const _LeadSectionCard({
     required this.icon,
     required this.title,
     required this.children,

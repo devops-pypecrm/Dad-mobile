@@ -104,11 +104,11 @@ class _AuditLogsScreenState extends ConsumerState<AuditLogsScreen> {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: _SummaryTile(label: 'Created', value: report.summary.creates)),
+                        Expanded(child: _AuditSummaryTile(label: 'Created', value: report.summary.creates)),
                         const SizedBox(width: 8),
-                        Expanded(child: _SummaryTile(label: 'Updated', value: report.summary.updates)),
+                        Expanded(child: _AuditSummaryTile(label: 'Updated', value: report.summary.updates)),
                         const SizedBox(width: 8),
-                        Expanded(child: _SummaryTile(label: 'Deleted', value: report.summary.deletes)),
+                        Expanded(child: _AuditSummaryTile(label: 'Deleted', value: report.summary.deletes)),
                       ],
                     ),
                     const SizedBox(height: 16),
@@ -168,8 +168,8 @@ class _FilterDropdown extends StatelessWidget {
   }
 }
 
-class _SummaryTile extends StatelessWidget {
-  const _SummaryTile({required this.label, required this.value});
+class _AuditSummaryTile extends StatelessWidget {
+  const _AuditSummaryTile({required this.label, required this.value});
 
   final String label;
   final int value;

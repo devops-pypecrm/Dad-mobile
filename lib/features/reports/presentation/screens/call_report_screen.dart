@@ -491,14 +491,14 @@ class _SummaryGrid extends StatelessWidget {
       itemCount: tiles.length,
       itemBuilder: (context, index) {
         final (icon, label, value, sub, color) = tiles[index];
-        return _SummaryTile(icon: icon, label: label, value: value, subValue: sub, color: color);
+        return _CallReportSummaryTile(icon: icon, label: label, value: value, subValue: sub, color: color);
       },
     );
   }
 }
 
-class _SummaryTile extends StatelessWidget {
-  const _SummaryTile({required this.icon, required this.label, required this.value, required this.color, this.subValue});
+class _CallReportSummaryTile extends StatelessWidget {
+  const _CallReportSummaryTile({required this.icon, required this.label, required this.value, required this.color, this.subValue});
 
   final IconData icon;
   final String label;
