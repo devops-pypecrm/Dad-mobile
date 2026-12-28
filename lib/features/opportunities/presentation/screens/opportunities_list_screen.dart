@@ -16,6 +16,7 @@ import '../widgets/opportunities_filter_sheet.dart';
 import '../widgets/opportunity_card.dart';
 import '../../../../core/widgets/app_filter_chip.dart';
 import '../../../../core/widgets/square_icon_button.dart';
+import '../../../../core/widgets/load_more_footer.dart';
 
 // Matches the green accent used across the rest of the app's tab-root
 // screens (see Leads' `Theme.of(context).colorScheme.primary` in leads_list_screen.dart) — the
@@ -427,7 +428,11 @@ class _OpportunitiesListSection extends ConsumerWidget {
         itemCount: data.opportunities.length + 1,
         itemBuilder: (context, index) {
           if (index >= data.opportunities.length) {
-            return _LoadMoreFooter(data: data);
+            return LoadMoreFooter(
+              hasMore: data.hasMore,
+              loading: data.isLoadingMore,
+              onLoadMore: () => ref.read(opportunitiesListProvider.notifier).loadMore(),
+            );
           }
           final opportunity = data.opportunities[index];
           return OpportunityCard(
@@ -435,29 +440,6 @@ class _OpportunitiesListSection extends ConsumerWidget {
             onTap: () => context.push('/opportunities/${opportunity.id}'),
           );
         },
-      ),
-    );
-  }
-}
-
-class _LoadMoreFooter extends ConsumerWidget {
-  const _LoadMoreFooter({required this.data});
-
-  final OpportunitiesListState data;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (!data.hasMore) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Center(
-        child: OutlinedButton.icon(
-          onPressed: data.isLoadingMore ? null : () => ref.read(opportunitiesListProvider.notifier).loadMore(),
-          icon: data.isLoadingMore
-              ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Icon(Icons.keyboard_arrow_down, size: 18),
-          label: const Text('Load more'),
-        ),
       ),
     );
   }

@@ -21,6 +21,7 @@ import '../widgets/leads_filter_sheet.dart';
 import 'create_lead_screen.dart';
 import '../../../../core/widgets/app_filter_chip.dart';
 import '../../../../core/widgets/square_icon_button.dart';
+import '../../../../core/widgets/load_more_footer.dart';
 
 
 const _sortOptions = [
@@ -377,7 +378,13 @@ class _LeadsListSection extends ConsumerWidget {
         itemCount: data.leads.length + 1,
         itemBuilder: (context, index) {
           if (index >= data.leads.length) {
-            return _LoadMoreFooter(data: data);
+            return LoadMoreFooter(
+              hasMore: data.hasMore,
+              loading: data.isLoadingMore,
+              onLoadMore: () => ref.read(leadsListProvider.notifier).loadMore(),
+              expand: true,
+              summary: 'Showing 1–${data.leads.length} of ${data.total} leads',
+            );
           }
           final lead = data.leads[index];
           return LeadCard(
@@ -389,53 +396,6 @@ class _LeadsListSection extends ConsumerWidget {
             onSelectToggle: () => onToggleSelected(lead.id),
           );
         },
-      ),
-    );
-  }
-}
-
-/// "Showing 1–N of Total leads" + a manual "Load more" button — replaces
-/// the previous auto-load-on-scroll behavior so pagination is an explicit,
-/// visible action instead of a silent background fetch.
-class _LoadMoreFooter extends ConsumerWidget {
-  const _LoadMoreFooter({required this.data});
-
-  final LeadsListState data;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (data.hasMore) ...[
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: data.isLoadingMore
-                    ? null
-                    : () => ref.read(leadsListProvider.notifier).loadMore(),
-                icon: data.isLoadingMore
-                    ? const SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.keyboard_arrow_down, size: 18),
-                label: const Text('Load more'),
-              ),
-            ),
-            const SizedBox(height: 8),
-          ],
-          Text(
-            'Showing 1–${data.leads.length} of ${data.total} leads',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
       ),
     );
   }

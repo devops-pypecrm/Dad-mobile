@@ -416,7 +416,7 @@ class _MyPerformanceTab extends ConsumerWidget {
         // Bottom padding clears the floating bottom nav bar (see AppShell —
         // its ~75px bar + 8px margin isn't accounted for by this screen's
         // own Scaffold), same value Dashboard's main list uses.
-        // See Leads' `_LoadMoreFooter` comment — a flat 100 falls short of
+        // See `LoadMoreFooter` in core/widgets — a flat 100 falls short of
         // AppShell's floating nav bar once its own safety floor pushes it
         // taller on affected OEM skins; this tracks the bar's real height.
         padding: EdgeInsets.fromLTRB(
@@ -628,7 +628,7 @@ class _TeamTab extends ConsumerWidget {
           onRefresh: () => ref.refresh(teamPerformanceProvider.future),
           child: ListView(
             // Same bottom clearance as the Me tab above — see its comment.
-            // See Leads' `_LoadMoreFooter` comment — a flat 100 falls short of
+            // See `LoadMoreFooter` in core/widgets — a flat 100 falls short of
             // AppShell's floating nav bar once its own safety floor pushes it
             // taller on affected OEM skins; this tracks the bar's real height.
             padding: EdgeInsets.fromLTRB(
