@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/providers/saved_accounts_unread_provider.dart';
 import '../../features/auth/providers/session_provider.dart';
 import '../router/app_router.dart';
-import '../theme/app_theme.dart';
-import '../utils/role_utils.dart';
-import '../config/play_build.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/utils/role_utils.dart';
+import '../../core/config/play_build.dart';
 
 /// Grouped app-wide navigation drawer. Reference structure only, not a
 /// literal port, from Dad-frontend/src/components/shared/Sidebar.tsx's

@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_state_view.dart';
-import '../../../../core/widgets/global_app_bar.dart';
+import '../../../../app/widgets/global_app_bar.dart';
 import '../../../../core/widgets/list_skeleton.dart';
 import '../../domain/followups_list_state.dart';
 import '../../domain/followups_page.dart';

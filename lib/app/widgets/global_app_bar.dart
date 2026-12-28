@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/notifications/presentation/widgets/notification_bell_button.dart';
 import '../../features/notifications/providers/notification_panel_provider.dart';
 import '../router/app_router.dart';
-import '../utils/logout_helper.dart';
+import '../../core/utils/logout_helper.dart';
 import 'profile_menu_button.dart';
 
 /// The one top bar shape used on every tab-root screen (Dashboard, Leads,

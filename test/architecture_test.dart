@@ -14,18 +14,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Files in `lib/core/` that may import a feature.
 ///
-/// The router and the app shell are the composition root: they exist to wire
-/// features together. `dio_provider` reads the session for the JWT until the
-/// token source moves into `core/`. The three widgets are app-chrome that
-/// embed feature widgets; they move to `lib/app/` next.
+/// `lib/app/` is the composition root (router, shell, app chrome) and is
+/// allowed to wire features together; it is not covered by this rule. What is
+/// left here is core-level code that still reaches into a feature:
+/// - `dio_provider` reads the session for the JWT until the token source
+///   moves behind `core/network`.
+/// - `logout_helper` runs the shared log-out confirm flow, which is session
+///   state; it moves to `lib/app/` or behind a session callback.
 const _coreToFeatureDebt = <String>{
   'lib/core/network/dio_provider.dart',
-  'lib/core/router/app_router.dart',
-  'lib/core/router/app_shell.dart',
   'lib/core/utils/logout_helper.dart',
-  'lib/core/widgets/app_drawer.dart',
-  'lib/core/widgets/global_app_bar.dart',
-  'lib/core/widgets/profile_menu_button.dart',
 };
 
 /// Presentation files that still import their feature's `data/` layer
@@ -45,7 +43,7 @@ const _presentationToDataDebt = <String>{
 class _Location {
   const _Location(this.kind, this.feature, this.layer);
 
-  /// `core` or `feature`.
+  /// `core`, `app` (composition root) or `feature`.
   final String kind;
 
   /// Feature name, empty for core.
@@ -55,11 +53,15 @@ class _Location {
   final String layer;
 
   bool get isCore => kind == 'core';
+  bool get isApp => kind == 'app';
   bool get isPresentation => layer == 'presentation';
 }
 
 _Location _locate(String path) {
   final parts = path.split('/');
+  if (parts.length > 1 && parts[0] == 'lib' && parts[1] == 'app') {
+    return const _Location('app', '', '');
+  }
   final i = parts.indexOf('features');
   if (i == -1) return const _Location('core', '', '');
   return _Location(
@@ -103,7 +105,7 @@ void main() {
     expect(files, isNotEmpty);
     for (final path in files) {
       final loc = _locate(path);
-      if (!loc.isCore) {
+      if (!loc.isCore && !loc.isApp) {
         expect(loc.feature, isNotEmpty, reason: '$path is not inside a feature folder');
         expect(
           const {'domain', 'data', 'providers', 'presentation'},
@@ -143,7 +145,8 @@ void main() {
       for (final match in _importPattern.allMatches(source)) {
         final resolved = _resolve(path, match.group(1)!);
         if (resolved == null) continue;
-        if (!_locate(resolved).isCore) {
+        final target = _locate(resolved);
+        if (!target.isCore && !target.isApp) {
           violations.add('$path -> $resolved');
         }
       }

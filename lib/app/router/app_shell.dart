@@ -8,9 +8,9 @@ import '../../features/app_updates/presentation/widgets/update_checker.dart';
 import '../../features/notifications/presentation/widgets/notification_panel.dart';
 import '../../features/notifications/presentation/widgets/push_reliability_checker.dart';
 import '../widgets/app_drawer.dart';
-import '../widgets/curved_nav_bar/curved_navigation_bar.dart';
+import '../../core/widgets/curved_nav_bar/curved_navigation_bar.dart';
 import 'app_router.dart';
-import '../config/play_build.dart';
+import '../../core/config/play_build.dart';
 
 /// A blanket floor here (tried and reverted — see git history) forced a
 /// visible dead gap under the bar on any device correctly reporting a

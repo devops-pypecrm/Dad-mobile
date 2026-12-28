@@ -9,7 +9,7 @@ import '../../../../core/utils/relative_date.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_state_view.dart';
-import '../../../../core/widgets/global_app_bar.dart';
+import '../../../../app/widgets/global_app_bar.dart';
 import '../../../../core/widgets/list_skeleton.dart';
 import '../../../auth/providers/session_provider.dart';
 import '../../domain/search_result.dart';

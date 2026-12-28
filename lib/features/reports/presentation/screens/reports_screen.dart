@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/router/app_router.dart';
+import '../../../../app/router/app_router.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_state_view.dart';
-import '../../../../core/widgets/global_app_bar.dart';
+import '../../../../app/widgets/global_app_bar.dart';
 import '../../../../core/widgets/two_column_grid.dart';
 import '../../../auth/providers/session_provider.dart';
 import '../../domain/user_performance.dart';

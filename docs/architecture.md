@@ -18,18 +18,24 @@ Each feature under `lib/features/<feature>/` is split by responsibility:
 Dependency direction is one-way: presentation -> providers -> data -> domain.
 Nothing lower ever imports something higher.
 
+## Composition root
+
+`lib/app/` wires features together: the router, the shell, the drawer, the
+global app bar and the profile menu. It is the only place allowed to import
+several features at once, and nothing outside it may depend on it.
+
 ## Core
 
 `lib/core/` is feature-agnostic infrastructure: config, network (the single
-`Dio` instance and its interceptors), storage, theme, router, media, shared
-widgets and pure utilities. **Core must not import a feature.** When a shared
+`Dio` instance and its interceptors), storage, theme, media, shared widgets
+and pure utilities. **Core must not import a feature.** When a shared
 widget needs feature state, the feature passes it in (callback or parameter)
 instead of the widget reaching into the feature.
 
-The current exceptions are listed as a debt register in the architecture test:
-the router and the app shell are the composition root, and `dio_provider`
-needs the session to read the JWT. Those shrink as the session boundary moves
-behind a token source in `core/`.
+The two remaining exceptions are listed as a debt register in the architecture
+test: `dio_provider` needs the session to read the JWT until a token source
+sits behind `core/network`, and `logout_helper` runs the session's log-out
+flow. Both shrink as the session boundary moves.
 
 ## HTTP
 
