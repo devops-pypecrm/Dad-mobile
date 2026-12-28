@@ -14,6 +14,8 @@ import '../../data/opportunities_repository.dart';
 import '../../providers/opportunities_list_provider.dart';
 import '../widgets/opportunities_filter_sheet.dart';
 import '../widgets/opportunity_card.dart';
+import '../../../../core/widgets/app_filter_chip.dart';
+import '../../../../core/widgets/square_icon_button.dart';
 
 // Matches the green accent used across the rest of the app's tab-root
 // screens (see Leads' `Theme.of(context).colorScheme.primary` in leads_list_screen.dart) — the
@@ -288,7 +290,7 @@ class _OpportunitiesListScreenState extends ConsumerState<OpportunitiesListScree
                   ),
                 ),
                 const SizedBox(width: 8),
-                _SquareIconButton(
+                SquareIconButton(
                   tooltip: 'Filters',
                   icon: Icons.tune,
                   badgeCount: data?.hasActiveFilters ?? false ? 1 : null,
@@ -461,56 +463,6 @@ class _LoadMoreFooter extends ConsumerWidget {
   }
 }
 
-class _SquareIconButton extends StatelessWidget {
-  const _SquareIconButton({required this.icon, required this.tooltip, required this.onTap, this.badgeCount});
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-  final int? badgeCount;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
-            border: Border.all(color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Center(child: Icon(icon, color: Theme.of(context).colorScheme.primary)),
-              if (badgeCount != null)
-                Positioned(
-                  top: -6,
-                  right: -6,
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary, shape: BoxShape.circle),
-                    constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
-                    child: Text(
-                      '$badgeCount',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 const _stageLabels = {'expected': 'Expected', 'closed_won': 'Closed Won', 'closed_lost': 'Closed Lost'};
 const _typeLabels = {'NEW_BUSINESS': 'New Business', 'UPSALE': 'Upsale'};
 
@@ -536,15 +488,15 @@ class _ActiveFilterChips extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           children: [
             if (data.stage != null)
-              _FilterChip(label: 'Stage: ${_stageLabels[data.stage!] ?? data.stage!}', onDeleted: () => onClear(stage: true)),
+              AppFilterChip(label: 'Stage: ${_stageLabels[data.stage!] ?? data.stage!}', onDeleted: () => onClear(stage: true)),
             if (data.type != null)
-              _FilterChip(label: 'Type: ${_typeLabels[data.type!] ?? data.type!}', onDeleted: () => onClear(type: true)),
+              AppFilterChip(label: 'Type: ${_typeLabels[data.type!] ?? data.type!}', onDeleted: () => onClear(type: true)),
             if (data.leadSource != null)
-              _FilterChip(label: 'Source: ${humanizeSnakeCase(data.leadSource!)}', onDeleted: () => onClear(source: true)),
+              AppFilterChip(label: 'Source: ${humanizeSnakeCase(data.leadSource!)}', onDeleted: () => onClear(source: true)),
             if (data.ownerId != null)
-              _FilterChip(label: 'Owner: ${_ownerLabel(data.ownerId!)}', onDeleted: () => onClear(owner: true)),
+              AppFilterChip(label: 'Owner: ${_ownerLabel(data.ownerId!)}', onDeleted: () => onClear(owner: true)),
             if (data.startDate != null || data.endDate != null)
-              _FilterChip(label: 'Date Range', onDeleted: () => onClear(dateRange: true)),
+              AppFilterChip(label: 'Date Range', onDeleted: () => onClear(dateRange: true)),
           ],
         ),
       ),
@@ -552,21 +504,3 @@ class _ActiveFilterChips extends StatelessWidget {
   }
 }
 
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({required this.label, required this.onDeleted});
-
-  final String label;
-  final VoidCallback onDeleted;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: InputChip(
-        label: Text(label, overflow: TextOverflow.ellipsis),
-        onDeleted: onDeleted,
-        visualDensity: VisualDensity.compact,
-      ),
-    );
-  }
-}

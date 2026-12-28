@@ -1,0 +1,66 @@
+# Dad-mobile architecture
+
+The rules below describe the target structure for this app and are enforced by
+`test/architecture_test.dart`. Run `flutter test test/architecture_test.dart`
+after moving files; it fails with the exact offending import.
+
+## Layers
+
+Each feature under `lib/features/<feature>/` is split by responsibility:
+
+| Folder | Holds | May import |
+|---|---|---|
+| `domain/` | Immutable models, value objects, pure helpers (parsing, labels, filters). No Flutter widgets, no HTTP, no Riverpod. | `dart:*`, other `domain/` |
+| `data/` | Repositories and platform services. Owns the shape of every HTTP call and every storage access. | `domain/`, `core/` |
+| `providers/` | Riverpod providers and controllers: page state, pagination, form state, side effects. Calls `data/`. | `domain/`, `data/`, `providers/`, `core/` |
+| `presentation/` | Screens and widgets. Renders state and forwards user intent. | `domain/`, `providers/`, `core/`, other features' `domain/` |
+
+Dependency direction is one-way: presentation -> providers -> data -> domain.
+Nothing lower ever imports something higher.
+
+## Core
+
+`lib/core/` is feature-agnostic infrastructure: config, network (the single
+`Dio` instance and its interceptors), storage, theme, router, media, shared
+widgets and pure utilities. **Core must not import a feature.** When a shared
+widget needs feature state, the feature passes it in (callback or parameter)
+instead of the widget reaching into the feature.
+
+The current exceptions are listed as a debt register in the architecture test:
+the router and the app shell are the composition root, and `dio_provider`
+needs the session to read the JWT. Those shrink as the session boundary moves
+behind a token source in `core/`.
+
+## HTTP
+
+Exactly one `Dio` is built in `lib/core/network/dio_provider.dart`. Only
+`data/` (and `core/media/`) may depend on `package:dio`. Widgets that need an
+authenticated document (`/api/documents/:id/download`) ask
+`AuthenticatedImageRepository` for bytes; they never hold a `Dio`.
+
+Errors cross the data boundary as `ApiException`, so presentation never sees
+`DioException`.
+
+## Widgets and files
+
+- A screen file holds one public screen class plus, at most, small private
+  helpers that only that screen uses.
+- A widget used by two or more screens moves to `lib/core/widgets/` (feature
+  agnostic) or to the owning feature's `presentation/widgets/`.
+- Private duplicates with the same name in different screens are a smell: they
+  drift. `_FilterChip`, `_SquareIconButton` and friends were collapsed into
+  `core/widgets` for that reason.
+
+## Generated code
+
+`*.freezed.dart`, `*.g.dart` are committed. After changing a `@freezed` model
+or a `@riverpod` provider run `dart run build_runner build -d` and commit the
+output with the change.
+
+## Adding a feature
+
+1. `lib/features/<name>/{domain,data,providers,presentation}`.
+2. Model in `domain/`, repository in `data/` returning `ApiException` on
+   failure, provider in `providers/`, screen in `presentation/screens/`.
+3. Register the route in `lib/core/router/app_router.dart`.
+4. Add a test under `test/` for any non-trivial pure logic you add.
